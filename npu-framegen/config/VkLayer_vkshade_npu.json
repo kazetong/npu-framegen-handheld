@@ -1,0 +1,16 @@
+{
+  "file_format_version": "1.0.0",
+  "layer": {
+    "name": "VK_LAYER_VKSHADE_npu",
+    "type": "GLOBAL",
+    "library_path": "/home/armada/.local/lib/libvkshade.so",
+    "api_version": "1.3.0",
+    "implementation_version": "1",
+    "description": "vkShade-based NPU frame generation layer",
+    "functions": {
+      "vkGetInstanceProcAddr": "vkShade_GetInstanceProcAddr",
+      "vkGetDeviceProcAddr": "vkShade_GetDeviceProcAddr"
+    },
+    "disable_environment": { "DISABLE_VKSHADE": "1" }
+  }
+}

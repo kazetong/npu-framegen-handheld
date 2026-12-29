@@ -1,0 +1,217 @@
+--- src/hooks/hooks_swapchain.cpp.bak-pre-lsfg-1055	2026-11-27 10:55:52.575502674 +0800
++++ src/hooks/hooks_swapchain.cpp	2026-11-27 10:59:26.134705172 +0800
+@@ -86,6 +86,36 @@
+ static long           g_nRecvRes = 0;
+ static double         g_sendMs   = 0;
+ 
++// 插帧 pacing 用：原帧 present 的时刻与实测周期。
++// 原帧 present 由 RecordOrigPresent() 在应用 present 时写，插帧 present 读。
++static std::atomic<double> g_lastOrigPresentMs{ 0.0 };
++static std::atomic<double> g_origPeriodMs{ 16.667 };
++
++static inline double NowMs()
++{
++    struct timespec tn;
++    clock_gettime( CLOCK_MONOTONIC, &tn );
++    return tn.tv_sec * 1000.0 + tn.tv_nsec / 1e6;
++}
++
++// 必须在「原帧 present 之前」调用，插帧靠这个时间点算半个周期后的目标时刻。
++static inline void RecordOrigPresent()
++{
++    const double now = NowMs();
++    const double prev = g_lastOrigPresentMs.load();
++    if ( prev > 0.0 )
++    {
++        const double dt = now - prev;
++        // 只信任 8~200ms（切场景、加载、卡顿都不参与估计）
++        if ( dt > 8.0 && dt < 200.0 )
++        {
++            const double est = g_origPeriodMs.load() * 0.9 + dt * 0.1;
++            g_origPeriodMs.store( est );
++        }
++    }
++    g_lastOrigPresentMs.store( now );
++}
++
+ 
+ void vkShade::FramegenDestroyCaptureSemaphore( VulkanDevice& dev )
+ {
+@@ -660,6 +690,7 @@
+     VkDeviceMemory imgMem   = VK_NULL_HANDLE;
+     long           inserted = 0;
+     long           skipped  = 0;
++    bool           fencePending = false;   // Reset 过但还没 submit，bail 时要补回信号态
+ };
+ static InsertRes s_ins;
+ 
+@@ -746,7 +777,11 @@
+ }
+ 
+ // 在送出原帧之前额外 present 一帧插值结果。失败一律跳过：宁可少插一帧，也不能卡住 present。
+-static void TryInsertFused( VulkanDevice &dev, VkQueue queue, VkSwapchainKHR swapchain, VkExtent2D extent )
++// 参考 lsfg-vk（binary 逆向确认）：生成帧直接复用应用传进来的 swapchain image，
++// 不做 AcquireNextImageKHR；imageIndex 全程取自 pPresentInfo，靠 fence + pacing
++// 保证合成器不会同时持有同一张图的两个 present。
++static void TryInsertFused( VulkanDevice &dev, VkQueue queue, VkSwapchainKHR swapchain,
++                            VkExtent2D extent, uint32_t appImageIndex )
+ {
+     if ( !g_bFusedData.load() ) return;
+     if ( s_ins.failed )
+@@ -772,11 +807,17 @@
+         return;
+     }
+     dev.dispatch.ResetFences( d, 1, &s_ins.fence );
++    s_ins.fencePending = true;
+ 
+-    // 提前返回时必须让 fence 回到已信号状态，否则下一帧白等 100ms
++    // 提前返回时必须让 fence 回到已信号状态，否则下一帧白等 100ms。
++    // 用空 submit 带 fence：Vulkan 规范里 submit 完成（包括 0 个命令缓冲）就会 signal。
+     auto bail = [ & ]()
+     {
+-        dev.dispatch.QueueSubmit( queue, 0, nullptr, s_ins.fence );
++        if ( s_ins.fencePending )
++        {
++            dev.dispatch.QueueSubmit( queue, 0, nullptr, s_ins.fence );
++            s_ins.fencePending = false;
++        }
+         s_ins.skipped++;
+     };
+ 
+@@ -790,34 +831,14 @@
+     }
+ 
+     const uint32_t slot = s_ins.rr++ & 3;
+-    VkSemaphore semAcq = s_ins.semAcq[ slot ];
+     VkSemaphore semDone = s_ins.semDone[ slot ];
+ 
+     static int s_nDbg = 0;
+     const bool bDbg = ( s_nDbg++ < 6 );
+ 
+-    uint32_t imgIndex = 0;
+-    // 参考 lsfg-vk：这里就用「等图像」当 pacing —— 拿到空闲图像意味着上一次 present
+-    // 已被合成器消费，此时插入的帧才会落在正确的 vblank 上。
+-    // 但要**有限等**：图像全被合成器占着时无限等会把这条队列堵死（之前用
+-    // 100ms 超时，队列一堵就拿不到图像 → 每次都超时 → 两帧真帧之间只能塞 1 帧，
+-    // 应用帧率被压到底就只有 30FPS）。1ms 足够覆盖正常排队，又不会堵死队列。
+-    VkResult ar = dev.dispatch.AcquireNextImageKHR( d, swapchain, 1000000ULL, semAcq, VK_NULL_HANDLE, &imgIndex );
+-    if ( ar != VK_SUCCESS && ar != VK_TIMEOUT )
+-    {
+-        vkShade::Logger::warn( "[insert] acquire rc={} timeout={}ms", (int)ar, 1 );
+-        bail();
+-        return;
+-    }
+-    if ( ar != VK_SUCCESS )
+-    {
+-        static int s_nTo = 0;
+-        if ( s_nTo++ < 5 ) vkShade::Logger::warn( "[insert] acquire timeout #{}", s_nTo );
+-        // 超时：信号量没被置位也没消耗，丢弃本批结果，别把队列卡住。
+-        g_bFusedData = false;
+-        s_ins.skipped++;
+-        return;
+-    }
++    // 不 acquire：合成器把这张图交给应用渲染时，应用已经在上面画完原帧了。
++    // 我们只是再往同一张图上写一帧插值结果，然后连着 present 两次。
++    const uint32_t imgIndex = appImageIndex;
+ 
+     VkImage dst = VK_NULL_HANDLE;
+     {
+@@ -884,11 +905,12 @@
+ 
+     dev.dispatch.EndCommandBuffer( s_ins.cmd );
+ 
+-    VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_TRANSFER_BIT;
+     VkSubmitInfo si{ VK_STRUCTURE_TYPE_SUBMIT_INFO };
+-    si.waitSemaphoreCount = 1;
+-    si.pWaitSemaphores = &semAcq;
+-    si.pWaitDstStageMask = &waitStage;
++    // 没做 acquire，就没有「等图像可用」的信号量要等；原帧的渲染完成由
++    // 应用自己 submit 时排在前面的队列保证，这里只等 transfer 阶段。
++    si.waitSemaphoreCount = 0;
++    si.pWaitSemaphores = nullptr;
++    si.pWaitDstStageMask = nullptr;
+     si.commandBufferCount = 1;
+     si.pCommandBuffers = &s_ins.cmd;
+     si.signalSemaphoreCount = 1;
+@@ -898,6 +920,7 @@
+         bail();
+         return;
+     }
++    s_ins.fencePending = false;   // fence 已交给这次 submit，下次 WaitForFences 能正常等
+ 
+     VkPresentInfoKHR pi{ VK_STRUCTURE_TYPE_PRESENT_INFO_KHR };
+     pi.waitSemaphoreCount = 1;
+@@ -905,6 +928,26 @@
+     pi.swapchainCount = 1;
+     pi.pSwapchains = &swapchain;
+     pi.pImageIndices = &imgIndex;
++
++    // pacing（参考 lsfg-vk 的 pacingSleepUntil）：插帧帧必须落在「原帧 present 之后、
++    // 下一张原帧之前」的 vblank 里。两张图挤在同一 vblank 提交，合成器只显示一张，
++    // 表现为 inserted 计数正常涨、画面却只有一半 —— 这是纯软件层面查日志发现不了的。
++    // 原帧周期由 RecordOrigPresent() 在应用 present 时记录，不在本函数里估。
++    {
++        const double nowMs = NowMs();
++        const double origMs = g_lastOrigPresentMs.load();
++        const double targetMs = origMs + g_origPeriodMs.load() * 0.5;
++        const double remainMs = targetMs - nowMs;
++        // 只等「还没到点」且差距合理的情况；睡太久说明机器卡了，宁可不睡
++        if ( remainMs > 0.2 && remainMs < 12.0 )
++        {
++            struct timespec req;
++            req.tv_sec = 0;
++            req.tv_nsec = (long)( remainMs * 1e6 );
++            nanosleep( &req, nullptr );
++        }
++    }
++
+     VkResult prc = dev.dispatch.QueuePresentKHR( queue, &pi );
+     if ( bDbg ) vkShade::Logger::info( "[insert] ok idx={} rc={}", imgIndex, (int)prc );
+ 
+@@ -1160,6 +1203,14 @@
+     static const bool s_bInsertMode = FgEnvOn( "FG_INSERT" );
+     if ( s_bInsertMode )
+     {
++        // LSFG 的真实顺序（二进制 confirmed）：先把**原帧** present 下去，
++        // 再往同一张 image 上写插帧、present 第二次。
++        // 因为原帧已经在途中，改写时不会丢内容；反过来（先写插帧再 present 原帧）
++        // 就会把原帧画面覆盖掉。这就是我们之前「只有卡顿、没翻倍」的另一半原因。
++        // 插帧 pacing 的时间基准：原帧 present 的这一刻。
++        RecordOrigPresent();
++        VkResult origRc = thisDevice.dispatch.QueuePresentKHR( queue, pPresentInfo );
++
+         VkExtent2D ext{};
+         {
+             std::lock_guard<std::mutex> lock( g_runtimeMutex );
+@@ -1168,15 +1219,25 @@
+                 ext = it->second->extent();
+         }
+         if ( ext.width > 0 )
+-            TryInsertFused( thisDevice, queue, pPresentInfo->pSwapchains[ 0 ], ext );
++            TryInsertFused( thisDevice, queue, pPresentInfo->pSwapchains[ 0 ], ext,
++                pPresentInfo->pImageIndices[ 0 ] );
+         else
+             g_bFusedData = false;   // 拿不到 swapchain 尺寸就直接丢弃，别把发送卡死
++
++        SendIpcRequest();
++
++        {
++            static int s_nApp = 0;
++            if ( ++s_nApp % 30 == 0 )
++                vkShade::Logger::info( "[dbg] presents={} send={} recv={} inserted={} skipped={} pend={} has={} sock={}",
++                    s_nApp, g_nSendReq, g_nRecvRes, s_ins.inserted, s_ins.skipped,
++                    s_pending, (int)g_bFusedData, s_sock );
++        }
++        return origRc;
+     }
+-    else
+-    {
+-        TryReplaceFused( thisDevice, queue, pPresentInfo->pSwapchains[ 0 ],
+-            pPresentInfo->pImageIndices[ 0 ], pPresentInfo->swapchainCount );
+-    }
++
++    TryReplaceFused( thisDevice, queue, pPresentInfo->pSwapchains[ 0 ],
++        pPresentInfo->pImageIndices[ 0 ], pPresentInfo->swapchainCount );
+ 
+     // 插帧/写回都已消费掉上批结果，这里立刻补发下一批
+     SendIpcRequest();

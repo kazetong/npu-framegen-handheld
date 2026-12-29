@@ -1,0 +1,13 @@
+# local build artefacts / caches
+*.log
+*.o
+__pycache__/
+*.pyc
+.DS_Store
+
+# vendor SDK headers are not redistributed (QNN / QAIRT)
+npu-fg/inc247/
+
+# large archived tarballs are shipped as GitHub Release assets
+*.tar.gz
+*.tgz

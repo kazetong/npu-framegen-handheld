@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.deckyframework.dev/plugin.schema.json",
+  "name": "NPU 插帧",
+  "author": "Armada",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility"],
+    "description": "用 NPU 光流做游戏画面插帧（IFRNet）",
+    "image": ""
+  }
+}

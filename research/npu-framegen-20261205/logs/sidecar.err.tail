@@ -1,0 +1,2000 @@
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x1200 (full capture res)
+[fuse] initialized (1920x1200 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] client idle 2s, dropping
+[fg] client connected
+[fg] client idle 2s, dropping
+[fg] client connected
+[fg] incoming fd=29 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=31 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=31 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] inst0 hvx=2 graphSetConfig rc=0x0 (primary)
+[fg] OUT[0] name=flow rank=4 fmt=0 dims=1 60 104 2  bytes=12480
+[fg] IN[0] name=frames rank=4 fmt=0 dims=1 240 416 6  bytes=599040
+[fg] QNN ready
+[fg] fuse canvas 1920x720 (full capture res)
+[fuse] initialized (1920x720 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] downscale=area flowScale=0.50
+[fg] sidecar v2 (416x240) loading QNN: ctx=/var/home/armada/npu-fg/fuse/attnflow_p16_ctx.bin lib=/usr/lib64/vela-npu
+[QNN2]  <W> Initializing HtpProvider
+[fg] graph=qnn_attnflow_p16 inputs=1 outputs=1
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] IN[0] frames rank=4 dims=1 240 416 6  bytes=599040
+[fg] OUT[0] flow rank=4 dims=1 60 104 2  bytes=12480
+[fg] quant in: scale=0.00392156886 off=0 | out: scale=0.000491876563 off=-110
+[fg] QNN ready
+[fg] GPU fuse disabled by env -> CPU fuse
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock (CPU fuse 416x240)
+[fg] downscale=area flowScale=0.50
+[fg] sidecar v2 (416x240) loading QNN: ctx=/var/home/armada/npu-fg/fuse/attnflow_p16_ctx.bin lib=/usr/lib64/vela-npu
+[QNN2]  <W> Initializing HtpProvider
+[fg] graph=qnn_attnflow_p16 inputs=1 outputs=1
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] IN[0] frames rank=4 dims=1 240 416 6  bytes=599040
+[fg] OUT[0] flow rank=4 dims=1 60 104 2  bytes=12480
+[fg] quant in: scale=0.00392156886 off=0 | out: scale=0.000491876563 off=-110
+[fg] QNN ready
+[fg] GPU fuse disabled by env -> CPU fuse
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock (CPU fuse 416x240)
+[fg] downscale=area flowScale=0.50
+[fg] sidecar v2 (416x240) loading QNN: ctx=/var/home/armada/npu-fg/fuse/attnflow_p16_ctx.bin lib=/usr/lib64/vela-npu
+[QNN2]  <W> Initializing HtpProvider
+[fg] graph=qnn_attnflow_p16 inputs=1 outputs=1
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] IN[0] frames rank=4 dims=1 240 416 6  bytes=599040
+[fg] OUT[0] flow rank=4 dims=1 60 104 2  bytes=12480
+[fg] quant in: scale=0.00392156886 off=0 | out: scale=0.000491876563 off=-110
+[fg] QNN ready
+[fg] GPU fuse disabled by env -> CPU fuse
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock (CPU fuse 416x240)
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] client disconnected
+[fg] client connected
+[fg] client disconnected
+[fg] client connected
+[fg] client disconnected
+[fg] client connected
+[fg] client disconnected
+[fg] client connected
+[fg] client disconnected
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] input fd sizes cur=399360 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] dumped fused early
+[fg] dumped fused 399360
+[fg] breakdown: total=1.53 sync=0.01 quant=1.51 infer=6.41
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=399360 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=1.07 sync=0.01 quant=1.06 infer=3.63
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=399360 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=1.14 sync=0.01 quant=1.14 infer=3.51
+[fg] frames=5 dropped=0 quant=1.16 infer=4.13 fuse=2.36 outcopy=4.76 ms
+[fg] frames=10 dropped=0 quant=1.04 infer=3.55 fuse=0.36 outcopy=2.07 ms
+[fg] dumped flow=12480
+[fg] client disconnected
+[fg] client connected
+[fg] frame stalled (same content), skipping flow
+[fg] frames=5 dropped=0 quant=1.22 infer=3.71 fuse=0.74 outcopy=2.66 ms
+[fg] client disconnected
+[fg] client connected
+[fg] frames=5 dropped=0 quant=0.67 infer=3.65 fuse=0.36 outcopy=20.78 ms
+[fg] frames=10 dropped=0 quant=0.99 infer=3.67 fuse=0.26 outcopy=105.09 ms
+[fg] frames=15 dropped=0 quant=0.66 infer=3.50 fuse=0.34 outcopy=0.93 ms
+[fg] client disconnected
+[fg] client connected
+[fg] frames=5 dropped=0 quant=0.90 infer=3.75 fuse=0.30 outcopy=1.53 ms
+[fg] frames=10 dropped=0 quant=0.70 infer=3.55 fuse=0.34 outcopy=1.69 ms
+[fg] frames=15 dropped=0 quant=0.67 infer=3.53 fuse=0.34 outcopy=1.70 ms
+[fg] frames=20 dropped=0 quant=0.72 infer=3.69 fuse=0.34 outcopy=1.69 ms
+[fg] client disconnected
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] dumped fused early
+[fg] dumped fused 399360
+[fg] breakdown: total=1.31 sync=0.01 quant=1.30 infer=5.03
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.71 sync=0.01 quant=0.70 infer=3.57
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.72 sync=0.01 quant=0.71 infer=3.60
+[fg] frames=5 dropped=0 quant=0.84 infer=3.84 fuse=0.34 outcopy=2.37 ms
+[fg] frames=10 dropped=0 quant=0.73 infer=3.47 fuse=0.53 outcopy=1.90 ms
+[fg] dumped flow=12480
+[fg] frames=15 dropped=0 quant=0.73 infer=3.51 fuse=0.26 outcopy=1.63 ms
+[fg] frames=20 dropped=0 quant=0.73 infer=3.49 fuse=0.23 outcopy=1.61 ms
+[fg] frames=25 dropped=0 quant=0.79 infer=3.47 fuse=0.25 outcopy=1.60 ms
+[fg] frames=30 dropped=0 quant=0.71 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=35 dropped=0 quant=0.69 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=40 dropped=0 quant=0.73 infer=3.51 fuse=0.29 outcopy=1.62 ms
+[fg] frames=45 dropped=0 quant=0.70 infer=3.49 fuse=0.23 outcopy=1.55 ms
+[fg] frames=50 dropped=0 quant=0.69 infer=3.48 fuse=0.27 outcopy=1.60 ms
+[fg] frames=55 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=60 dropped=0 quant=0.71 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=65 dropped=0 quant=0.71 infer=3.51 fuse=0.26 outcopy=1.60 ms
+[fg] frames=70 dropped=0 quant=0.71 infer=3.49 fuse=0.23 outcopy=1.58 ms
+[fg] frames=75 dropped=0 quant=0.71 infer=3.64 fuse=0.25 outcopy=1.58 ms
+[fg] frames=80 dropped=0 quant=0.89 infer=3.52 fuse=0.25 outcopy=1.59 ms
+[fg] frames=85 dropped=0 quant=0.70 infer=3.47 fuse=0.27 outcopy=1.60 ms
+[fg] frames=90 dropped=0 quant=0.69 infer=3.48 fuse=0.23 outcopy=1.57 ms
+[fg] frames=95 dropped=0 quant=0.70 infer=3.49 fuse=0.26 outcopy=1.58 ms
+[fg] frames=100 dropped=0 quant=0.70 infer=3.46 fuse=0.23 outcopy=1.56 ms
+[fg] frames=105 dropped=0 quant=0.67 infer=3.49 fuse=0.27 outcopy=1.61 ms
+[fg] frames=110 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=115 dropped=0 quant=0.68 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=120 dropped=0 quant=0.72 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=125 dropped=0 quant=0.67 infer=3.47 fuse=0.23 outcopy=1.56 ms
+[fg] frames=130 dropped=0 quant=0.72 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=135 dropped=0 quant=0.72 infer=3.49 fuse=0.24 outcopy=1.57 ms
+[fg] frames=140 dropped=0 quant=0.81 infer=3.48 fuse=0.27 outcopy=1.61 ms
+[fg] frames=145 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.61 ms
+[fg] frames=150 dropped=0 quant=0.76 infer=3.49 fuse=0.27 outcopy=1.61 ms
+[fg] frames=155 dropped=0 quant=0.73 infer=3.48 fuse=0.23 outcopy=1.57 ms
+[fg] frames=160 dropped=0 quant=0.70 infer=3.49 fuse=0.29 outcopy=1.62 ms
+[fg] frames=165 dropped=0 quant=0.75 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=170 dropped=0 quant=0.67 infer=3.51 fuse=0.28 outcopy=1.61 ms
+[fg] frames=175 dropped=0 quant=0.82 infer=3.49 fuse=0.27 outcopy=1.61 ms
+[fg] frames=180 dropped=0 quant=0.73 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=185 dropped=0 quant=0.71 infer=3.45 fuse=0.24 outcopy=1.57 ms
+[fg] frames=190 dropped=0 quant=0.74 infer=3.49 fuse=0.24 outcopy=1.59 ms
+[fg] frames=195 dropped=0 quant=0.73 infer=3.49 fuse=0.29 outcopy=1.61 ms
+[fg] frames=200 dropped=0 quant=0.76 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=205 dropped=0 quant=0.89 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=210 dropped=0 quant=0.76 infer=3.52 fuse=0.23 outcopy=1.66 ms
+[fg] frames=215 dropped=0 quant=0.72 infer=3.44 fuse=0.23 outcopy=1.60 ms
+[fg] frames=220 dropped=0 quant=0.78 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=225 dropped=0 quant=0.69 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=230 dropped=0 quant=0.73 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=235 dropped=0 quant=0.71 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=240 dropped=0 quant=0.78 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=245 dropped=0 quant=0.67 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=250 dropped=0 quant=0.73 infer=3.50 fuse=0.24 outcopy=1.57 ms
+[fg] frames=255 dropped=0 quant=0.73 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=260 dropped=0 quant=0.70 infer=3.49 fuse=0.27 outcopy=1.59 ms
+[fg] frames=265 dropped=0 quant=0.70 infer=3.50 fuse=0.26 outcopy=1.59 ms
+[fg] frames=270 dropped=0 quant=0.68 infer=3.46 fuse=0.25 outcopy=1.56 ms
+[fg] frames=275 dropped=0 quant=0.77 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=280 dropped=0 quant=0.69 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=285 dropped=0 quant=0.73 infer=3.48 fuse=0.26 outcopy=1.58 ms
+[fg] frames=290 dropped=0 quant=0.69 infer=3.63 fuse=0.23 outcopy=1.57 ms
+[fg] frames=295 dropped=0 quant=0.71 infer=3.47 fuse=0.26 outcopy=1.61 ms
+[fg] frames=300 dropped=0 quant=0.71 infer=3.51 fuse=0.25 outcopy=1.59 ms
+[fg] frames=305 dropped=0 quant=0.77 infer=3.49 fuse=0.27 outcopy=1.60 ms
+[fg] frames=310 dropped=0 quant=0.70 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=315 dropped=0 quant=0.74 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=320 dropped=0 quant=0.72 infer=3.48 fuse=0.27 outcopy=1.62 ms
+[fg] frames=325 dropped=0 quant=0.73 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=330 dropped=0 quant=0.71 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=335 dropped=0 quant=0.65 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=340 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=345 dropped=0 quant=0.68 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=350 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.57 ms
+[fg] frames=355 dropped=0 quant=0.74 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=360 dropped=0 quant=0.75 infer=3.51 fuse=0.28 outcopy=1.62 ms
+[fg] frames=365 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=370 dropped=0 quant=0.68 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=375 dropped=0 quant=0.79 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=380 dropped=0 quant=0.70 infer=3.49 fuse=0.27 outcopy=1.61 ms
+[fg] frames=385 dropped=0 quant=0.73 infer=3.47 fuse=0.25 outcopy=1.60 ms
+[fg] frames=390 dropped=0 quant=0.68 infer=3.49 fuse=0.24 outcopy=1.57 ms
+[fg] frames=395 dropped=0 quant=0.75 infer=3.48 fuse=0.28 outcopy=1.60 ms
+[fg] frames=400 dropped=0 quant=0.68 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=405 dropped=0 quant=0.70 infer=3.51 fuse=0.28 outcopy=1.60 ms
+[fg] frames=410 dropped=0 quant=0.70 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=415 dropped=0 quant=0.77 infer=3.46 fuse=0.30 outcopy=1.62 ms
+[fg] frames=420 dropped=0 quant=0.74 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=425 dropped=0 quant=0.82 infer=3.49 fuse=0.26 outcopy=1.58 ms
+[fg] frames=430 dropped=0 quant=0.71 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=435 dropped=0 quant=0.69 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=440 dropped=0 quant=0.69 infer=3.49 fuse=0.26 outcopy=1.59 ms
+[fg] frames=445 dropped=0 quant=0.70 infer=3.47 fuse=0.25 outcopy=1.61 ms
+[fg] frames=450 dropped=0 quant=0.80 infer=3.96 fuse=0.25 outcopy=1.61 ms
+[fg] frames=455 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.59 ms
+[fg] frames=460 dropped=0 quant=0.72 infer=3.48 fuse=0.27 outcopy=1.60 ms
+[fg] frames=465 dropped=0 quant=0.68 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=470 dropped=0 quant=0.73 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=475 dropped=0 quant=0.75 infer=3.48 fuse=0.27 outcopy=1.60 ms
+[fg] frames=480 dropped=0 quant=0.70 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=485 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.57 ms
+[fg] frames=490 dropped=0 quant=0.70 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=495 dropped=0 quant=0.73 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=500 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.62 ms
+[fg] frames=505 dropped=0 quant=0.75 infer=3.64 fuse=0.27 outcopy=1.66 ms
+[fg] frames=510 dropped=0 quant=0.71 infer=3.51 fuse=0.25 outcopy=1.61 ms
+[fg] frames=515 dropped=0 quant=0.71 infer=3.50 fuse=0.26 outcopy=1.63 ms
+[fg] frames=520 dropped=0 quant=0.73 infer=3.47 fuse=0.24 outcopy=1.59 ms
+[fg] frames=525 dropped=0 quant=0.69 infer=3.49 fuse=0.26 outcopy=1.58 ms
+[fg] frames=530 dropped=0 quant=0.69 infer=3.52 fuse=0.25 outcopy=1.59 ms
+[fg] frames=535 dropped=0 quant=0.73 infer=3.50 fuse=0.25 outcopy=1.59 ms
+[fg] frames=540 dropped=0 quant=0.72 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=545 dropped=0 quant=0.64 infer=3.46 fuse=0.23 outcopy=1.56 ms
+[fg] frames=550 dropped=0 quant=0.70 infer=3.45 fuse=0.26 outcopy=1.59 ms
+[fg] frames=555 dropped=0 quant=0.67 infer=3.46 fuse=0.25 outcopy=1.59 ms
+[fg] frames=560 dropped=0 quant=0.72 infer=3.49 fuse=0.26 outcopy=1.58 ms
+[fg] frames=565 dropped=0 quant=0.74 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=570 dropped=0 quant=0.67 infer=3.54 fuse=0.27 outcopy=1.59 ms
+[fg] frames=575 dropped=0 quant=0.76 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=580 dropped=0 quant=0.70 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=585 dropped=0 quant=0.72 infer=3.49 fuse=0.26 outcopy=1.59 ms
+[fg] frames=590 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=595 dropped=0 quant=0.75 infer=3.52 fuse=0.27 outcopy=1.60 ms
+[fg] frames=600 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=605 dropped=0 quant=0.73 infer=3.50 fuse=0.27 outcopy=1.61 ms
+[fg] frames=610 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.60 ms
+[fg] frames=615 dropped=0 quant=0.72 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=620 dropped=0 quant=0.76 infer=3.46 fuse=0.28 outcopy=1.61 ms
+[fg] frames=625 dropped=0 quant=0.71 infer=3.47 fuse=0.25 outcopy=1.61 ms
+[fg] frames=630 dropped=0 quant=0.71 infer=3.46 fuse=0.25 outcopy=1.59 ms
+[fg] frames=635 dropped=0 quant=0.73 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=640 dropped=0 quant=0.73 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=645 dropped=0 quant=0.77 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=650 dropped=0 quant=0.76 infer=3.48 fuse=0.26 outcopy=1.58 ms
+[fg] frames=655 dropped=0 quant=0.71 infer=3.45 fuse=0.25 outcopy=1.61 ms
+[fg] frames=660 dropped=0 quant=0.72 infer=3.48 fuse=0.28 outcopy=1.61 ms
+[fg] frames=665 dropped=0 quant=0.72 infer=3.45 fuse=0.24 outcopy=1.57 ms
+[fg] frames=670 dropped=0 quant=0.74 infer=3.44 fuse=0.25 outcopy=1.58 ms
+[fg] frames=675 dropped=0 quant=0.75 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=680 dropped=0 quant=0.81 infer=3.44 fuse=0.25 outcopy=1.59 ms
+[fg] frames=685 dropped=0 quant=0.80 infer=3.48 fuse=0.24 outcopy=1.61 ms
+[fg] frames=690 dropped=0 quant=0.72 infer=3.48 fuse=0.25 outcopy=1.64 ms
+[fg] frames=695 dropped=0 quant=0.76 infer=3.51 fuse=0.25 outcopy=1.65 ms
+[fg] frames=700 dropped=0 quant=0.73 infer=3.46 fuse=0.24 outcopy=1.64 ms
+[fg] frames=705 dropped=0 quant=0.77 infer=3.52 fuse=0.25 outcopy=1.59 ms
+[fg] frames=710 dropped=0 quant=0.74 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=715 dropped=0 quant=0.76 infer=3.51 fuse=0.25 outcopy=1.59 ms
+[fg] frames=720 dropped=0 quant=0.81 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=725 dropped=0 quant=0.75 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=730 dropped=0 quant=0.72 infer=3.48 fuse=0.26 outcopy=1.60 ms
+[fg] frames=735 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=740 dropped=0 quant=0.70 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=745 dropped=0 quant=0.82 infer=3.48 fuse=0.23 outcopy=1.56 ms
+[fg] frames=750 dropped=0 quant=0.74 infer=3.47 fuse=0.23 outcopy=1.57 ms
+[fg] frames=755 dropped=0 quant=0.72 infer=3.48 fuse=0.25 outcopy=1.59 ms
+[fg] frames=760 dropped=0 quant=0.81 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=765 dropped=0 quant=0.67 infer=3.45 fuse=0.24 outcopy=1.58 ms
+[fg] frames=770 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=775 dropped=0 quant=0.74 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=780 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=785 dropped=0 quant=0.68 infer=3.46 fuse=0.25 outcopy=1.57 ms
+[fg] frames=790 dropped=0 quant=0.69 infer=3.64 fuse=0.24 outcopy=1.56 ms
+[fg] frames=795 dropped=0 quant=0.77 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=800 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=805 dropped=0 quant=0.72 infer=3.49 fuse=0.29 outcopy=1.61 ms
+[fg] frames=810 dropped=0 quant=0.69 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=815 dropped=0 quant=0.69 infer=3.46 fuse=0.24 outcopy=1.60 ms
+[fg] frames=820 dropped=0 quant=0.73 infer=3.45 fuse=0.26 outcopy=1.60 ms
+[fg] frames=825 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=830 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=835 dropped=0 quant=0.71 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=840 dropped=0 quant=0.74 infer=3.51 fuse=0.26 outcopy=1.59 ms
+[fg] frames=845 dropped=0 quant=0.69 infer=3.46 fuse=0.23 outcopy=1.58 ms
+[fg] frames=850 dropped=0 quant=0.74 infer=3.52 fuse=0.26 outcopy=1.60 ms
+[fg] frames=855 dropped=0 quant=0.75 infer=3.46 fuse=0.24 outcopy=1.63 ms
+[fg] frames=860 dropped=0 quant=0.71 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=865 dropped=0 quant=0.69 infer=3.51 fuse=0.24 outcopy=1.60 ms
+[fg] frames=870 dropped=0 quant=0.71 infer=3.51 fuse=0.26 outcopy=1.59 ms
+[fg] frames=875 dropped=0 quant=0.80 infer=3.51 fuse=0.25 outcopy=1.58 ms
+[fg] frames=880 dropped=0 quant=0.74 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=885 dropped=0 quant=0.70 infer=3.49 fuse=0.26 outcopy=1.58 ms
+[fg] frames=890 dropped=0 quant=0.71 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=895 dropped=0 quant=0.73 infer=3.46 fuse=0.28 outcopy=1.60 ms
+[fg] frames=900 dropped=0 quant=0.71 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=905 dropped=0 quant=0.72 infer=3.49 fuse=0.24 outcopy=1.57 ms
+[fg] frames=910 dropped=0 quant=0.73 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=915 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=920 dropped=0 quant=0.73 infer=3.46 fuse=0.25 outcopy=1.61 ms
+[fg] frames=925 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=1.62 ms
+[fg] frames=930 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=935 dropped=0 quant=0.79 infer=3.49 fuse=0.23 outcopy=1.57 ms
+[fg] frames=940 dropped=0 quant=0.70 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=945 dropped=0 quant=0.71 infer=3.46 fuse=0.25 outcopy=1.59 ms
+[fg] frames=950 dropped=0 quant=0.78 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=955 dropped=0 quant=0.77 infer=3.46 fuse=0.23 outcopy=1.57 ms
+[fg] frames=960 dropped=0 quant=0.70 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=965 dropped=0 quant=0.70 infer=3.53 fuse=0.26 outcopy=1.60 ms
+[fg] frames=970 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=975 dropped=0 quant=0.81 infer=3.44 fuse=0.24 outcopy=1.57 ms
+[fg] frames=980 dropped=0 quant=0.73 infer=3.44 fuse=0.25 outcopy=1.60 ms
+[fg] frames=985 dropped=0 quant=0.79 infer=3.44 fuse=0.25 outcopy=1.59 ms
+[fg] frames=990 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=995 dropped=0 quant=0.74 infer=3.52 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1000 dropped=0 quant=0.69 infer=3.44 fuse=0.25 outcopy=1.60 ms
+[fg] frames=1005 dropped=0 quant=0.72 infer=3.47 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1010 dropped=0 quant=0.81 infer=3.48 fuse=0.26 outcopy=1.61 ms
+[fg] frames=1015 dropped=0 quant=0.70 infer=3.48 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1020 dropped=0 quant=0.72 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1025 dropped=0 quant=0.72 infer=3.48 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1030 dropped=0 quant=0.67 infer=3.47 fuse=0.28 outcopy=1.61 ms
+[fg] frames=1035 dropped=0 quant=0.67 infer=3.45 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1040 dropped=0 quant=0.72 infer=3.46 fuse=0.24 outcopy=1.56 ms
+[fg] frames=1045 dropped=0 quant=0.75 infer=3.44 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1050 dropped=0 quant=0.69 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1055 dropped=0 quant=0.70 infer=3.48 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1060 dropped=0 quant=0.72 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1065 dropped=0 quant=0.70 infer=3.45 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1070 dropped=0 quant=0.84 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1075 dropped=0 quant=0.74 infer=3.62 fuse=0.27 outcopy=1.59 ms
+[fg] frames=1080 dropped=0 quant=0.66 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1085 dropped=0 quant=0.71 infer=3.47 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1090 dropped=0 quant=0.70 infer=3.43 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1095 dropped=0 quant=0.71 infer=3.46 fuse=0.29 outcopy=1.61 ms
+[fg] frames=1100 dropped=0 quant=0.73 infer=3.44 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1105 dropped=0 quant=0.83 infer=3.48 fuse=0.26 outcopy=1.61 ms
+[fg] frames=1110 dropped=0 quant=0.71 infer=3.44 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1115 dropped=0 quant=0.67 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1120 dropped=0 quant=0.72 infer=3.48 fuse=0.27 outcopy=1.61 ms
+[fg] frames=1125 dropped=0 quant=0.68 infer=3.43 fuse=0.24 outcopy=1.56 ms
+[fg] frames=1130 dropped=0 quant=0.85 infer=3.45 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1135 dropped=0 quant=0.69 infer=3.46 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1140 dropped=0 quant=0.77 infer=3.45 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1145 dropped=0 quant=0.75 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1150 dropped=0 quant=0.71 infer=3.44 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1155 dropped=0 quant=0.73 infer=3.45 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1160 dropped=0 quant=1.03 infer=3.49 fuse=0.27 outcopy=1.72 ms
+[fg] frames=1165 dropped=0 quant=0.78 infer=3.51 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1170 dropped=0 quant=0.70 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1175 dropped=0 quant=0.70 infer=3.47 fuse=0.27 outcopy=1.59 ms
+[fg] frames=1180 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1185 dropped=0 quant=0.74 infer=3.49 fuse=0.29 outcopy=1.62 ms
+[fg] frames=1190 dropped=0 quant=0.74 infer=3.48 fuse=0.23 outcopy=1.56 ms
+[fg] frames=1195 dropped=0 quant=0.72 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1200 dropped=0 quant=0.71 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1205 dropped=0 quant=0.73 infer=3.46 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1210 dropped=0 quant=0.75 infer=3.46 fuse=0.27 outcopy=1.61 ms
+[fg] frames=1215 dropped=0 quant=0.71 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1220 dropped=0 quant=0.71 infer=3.45 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1225 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1230 dropped=0 quant=0.73 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1235 dropped=0 quant=0.66 infer=3.44 fuse=0.23 outcopy=1.56 ms
+[fg] frames=1240 dropped=0 quant=0.79 infer=3.46 fuse=0.28 outcopy=1.60 ms
+[fg] frames=1245 dropped=0 quant=0.72 infer=3.45 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1250 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1255 dropped=0 quant=0.76 infer=3.45 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1260 dropped=0 quant=0.72 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1265 dropped=0 quant=0.76 infer=3.45 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1270 dropped=0 quant=0.67 infer=3.52 fuse=0.37 outcopy=2.00 ms
+[fg] frames=1275 dropped=0 quant=0.71 infer=3.49 fuse=0.27 outcopy=1.76 ms
+[fg] frames=1280 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1285 dropped=0 quant=0.73 infer=3.63 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1290 dropped=0 quant=0.70 infer=3.47 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1295 dropped=0 quant=0.70 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1300 dropped=0 quant=0.66 infer=3.48 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1305 dropped=0 quant=0.70 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1310 dropped=0 quant=0.73 infer=3.48 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1315 dropped=0 quant=0.67 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1320 dropped=0 quant=0.69 infer=3.45 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1325 dropped=0 quant=0.81 infer=3.49 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1330 dropped=0 quant=0.70 infer=3.45 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1335 dropped=0 quant=0.75 infer=3.45 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1340 dropped=0 quant=0.70 infer=3.45 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1345 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.61 ms
+[fg] frames=1350 dropped=0 quant=0.69 infer=3.47 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1355 dropped=0 quant=0.71 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1360 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1365 dropped=0 quant=0.75 infer=3.48 fuse=0.25 outcopy=1.60 ms
+[fg] frames=1370 dropped=0 quant=0.69 infer=3.48 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1375 dropped=0 quant=0.78 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1380 dropped=0 quant=0.74 infer=3.46 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1385 dropped=0 quant=0.73 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1390 dropped=0 quant=0.69 infer=3.45 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1395 dropped=0 quant=0.74 infer=3.49 fuse=0.25 outcopy=1.60 ms
+[fg] frames=1400 dropped=0 quant=0.87 infer=3.50 fuse=0.26 outcopy=1.64 ms
+[fg] frames=1405 dropped=0 quant=0.70 infer=3.45 fuse=0.25 outcopy=1.56 ms
+[fg] frames=1410 dropped=0 quant=0.75 infer=3.46 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1415 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1420 dropped=0 quant=0.72 infer=3.49 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1425 dropped=0 quant=0.78 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1430 dropped=0 quant=0.73 infer=3.45 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1435 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1440 dropped=0 quant=0.72 infer=3.46 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1445 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1450 dropped=0 quant=0.73 infer=3.48 fuse=0.30 outcopy=1.63 ms
+[fg] frames=1455 dropped=0 quant=0.67 infer=3.45 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1460 dropped=0 quant=0.68 infer=3.47 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1465 dropped=0 quant=0.72 infer=3.47 fuse=0.27 outcopy=1.61 ms
+[fg] frames=1470 dropped=0 quant=0.67 infer=3.47 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1475 dropped=0 quant=0.86 infer=3.46 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1480 dropped=0 quant=0.67 infer=3.51 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1485 dropped=0 quant=0.73 infer=3.51 fuse=0.29 outcopy=1.62 ms
+[fg] frames=1490 dropped=0 quant=0.67 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1495 dropped=0 quant=0.72 infer=3.46 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1500 dropped=0 quant=0.70 infer=3.62 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1505 dropped=0 quant=0.73 infer=3.50 fuse=0.28 outcopy=1.64 ms
+[fg] frames=1510 dropped=0 quant=0.70 infer=3.48 fuse=0.23 outcopy=1.70 ms
+[fg] frames=1515 dropped=0 quant=1.11 infer=3.50 fuse=0.23 outcopy=1.74 ms
+[fg] frames=1520 dropped=0 quant=0.83 infer=4.10 fuse=0.66 outcopy=2.22 ms
+[fg] frames=1525 dropped=0 quant=0.74 infer=3.52 fuse=0.89 outcopy=2.49 ms
+[fg] frames=1530 dropped=0 quant=0.76 infer=3.50 fuse=0.26 outcopy=1.62 ms
+[fg] frames=1535 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1540 dropped=0 quant=0.74 infer=3.50 fuse=0.25 outcopy=1.64 ms
+[fg] frames=1545 dropped=0 quant=0.71 infer=3.49 fuse=0.26 outcopy=1.66 ms
+[fg] frames=1550 dropped=0 quant=0.69 infer=3.52 fuse=0.24 outcopy=1.60 ms
+[fg] frames=1555 dropped=0 quant=0.66 infer=3.68 fuse=0.25 outcopy=1.62 ms
+[fg] frames=1560 dropped=0 quant=0.67 infer=3.48 fuse=0.27 outcopy=1.74 ms
+[fg] frames=1565 dropped=0 quant=0.68 infer=3.48 fuse=0.25 outcopy=1.64 ms
+[fg] frames=1570 dropped=0 quant=0.66 infer=3.49 fuse=0.23 outcopy=1.61 ms
+[fg] frames=1575 dropped=0 quant=0.68 infer=3.49 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1580 dropped=0 quant=0.68 infer=3.46 fuse=0.24 outcopy=1.62 ms
+[fg] frames=1585 dropped=0 quant=0.70 infer=3.50 fuse=0.25 outcopy=1.61 ms
+[fg] frames=1590 dropped=0 quant=0.69 infer=3.55 fuse=0.25 outcopy=1.63 ms
+[fg] frames=1595 dropped=0 quant=0.66 infer=3.50 fuse=0.26 outcopy=1.66 ms
+[fg] frames=1600 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.65 ms
+[fg] frames=1605 dropped=0 quant=0.67 infer=3.46 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1610 dropped=0 quant=0.66 infer=3.48 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1615 dropped=0 quant=0.67 infer=3.48 fuse=0.23 outcopy=1.58 ms
+[fg] frames=1620 dropped=0 quant=0.68 infer=3.46 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1625 dropped=0 quant=0.69 infer=3.49 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1630 dropped=0 quant=0.67 infer=3.51 fuse=0.32 outcopy=1.67 ms
+[fg] frames=1635 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.63 ms
+[fg] frames=1640 dropped=0 quant=0.68 infer=3.48 fuse=0.25 outcopy=1.65 ms
+[fg] frames=1645 dropped=0 quant=0.66 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1650 dropped=0 quant=0.68 infer=3.46 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1655 dropped=0 quant=0.68 infer=3.47 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1660 dropped=0 quant=0.69 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1665 dropped=0 quant=0.68 infer=3.48 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1670 dropped=0 quant=0.70 infer=3.51 fuse=0.25 outcopy=1.61 ms
+[fg] frames=1675 dropped=0 quant=0.66 infer=3.49 fuse=0.29 outcopy=1.68 ms
+[fg] frames=1680 dropped=0 quant=0.68 infer=3.45 fuse=0.25 outcopy=1.65 ms
+[fg] frames=1685 dropped=0 quant=0.67 infer=3.51 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1690 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1695 dropped=0 quant=0.68 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1700 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1705 dropped=0 quant=0.71 infer=3.50 fuse=0.24 outcopy=1.62 ms
+[fg] frames=1710 dropped=0 quant=0.70 infer=3.51 fuse=0.27 outcopy=1.69 ms
+[fg] frames=1715 dropped=0 quant=0.69 infer=3.54 fuse=0.26 outcopy=1.69 ms
+[fg] frames=1720 dropped=0 quant=0.70 infer=3.48 fuse=0.25 outcopy=1.68 ms
+[fg] frames=1725 dropped=0 quant=0.67 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1730 dropped=0 quant=0.67 infer=3.46 fuse=0.23 outcopy=1.58 ms
+[fg] frames=1735 dropped=0 quant=0.67 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1740 dropped=0 quant=0.66 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1745 dropped=0 quant=0.67 infer=3.51 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1750 dropped=0 quant=0.68 infer=3.51 fuse=0.36 outcopy=1.79 ms
+[fg] frames=1755 dropped=0 quant=0.67 infer=3.46 fuse=0.27 outcopy=1.69 ms
+[fg] frames=1760 dropped=0 quant=0.69 infer=3.48 fuse=0.25 outcopy=1.62 ms
+[fg] frames=1765 dropped=0 quant=0.76 infer=3.47 fuse=0.24 outcopy=1.65 ms
+[fg] frames=1770 dropped=0 quant=0.75 infer=3.48 fuse=0.25 outcopy=1.64 ms
+[fg] frames=1775 dropped=0 quant=0.67 infer=3.50 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1780 dropped=0 quant=0.68 infer=3.48 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1785 dropped=0 quant=0.69 infer=3.56 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1790 dropped=0 quant=0.69 infer=3.55 fuse=0.32 outcopy=1.98 ms
+[fg] frames=1795 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.66 ms
+[fg] frames=1800 dropped=0 quant=0.67 infer=3.49 fuse=0.25 outcopy=1.70 ms
+[fg] frames=1805 dropped=0 quant=0.77 infer=3.49 fuse=0.26 outcopy=1.67 ms
+[fg] frames=1810 dropped=0 quant=0.73 infer=3.48 fuse=0.24 outcopy=1.61 ms
+[fg] frames=1815 dropped=0 quant=0.69 infer=3.45 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1820 dropped=0 quant=0.69 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1825 dropped=0 quant=0.69 infer=3.54 fuse=0.26 outcopy=1.64 ms
+[fg] frames=1830 dropped=0 quant=0.69 infer=3.52 fuse=0.27 outcopy=1.69 ms
+[fg] frames=1835 dropped=0 quant=0.67 infer=3.47 fuse=0.24 outcopy=1.77 ms
+[fg] frames=1840 dropped=0 quant=0.66 infer=3.47 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1845 dropped=0 quant=0.67 infer=3.48 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1850 dropped=0 quant=0.66 infer=3.49 fuse=0.25 outcopy=1.60 ms
+[fg] frames=1855 dropped=0 quant=0.67 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1860 dropped=0 quant=0.68 infer=3.47 fuse=1.00 outcopy=2.42 ms
+[fg] frames=1865 dropped=0 quant=0.68 infer=3.57 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1870 dropped=0 quant=0.67 infer=3.49 fuse=0.26 outcopy=1.64 ms
+[fg] frames=1875 dropped=0 quant=0.67 infer=3.46 fuse=0.24 outcopy=1.62 ms
+[fg] frames=1880 dropped=0 quant=0.68 infer=3.49 fuse=0.26 outcopy=1.60 ms
+[fg] frames=1885 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1890 dropped=0 quant=0.68 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1895 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=1.58 ms
+[fg] frames=1900 dropped=0 quant=0.69 infer=3.50 fuse=0.27 outcopy=1.60 ms
+[fg] frames=1905 dropped=0 quant=0.69 infer=3.64 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1910 dropped=0 quant=0.69 infer=3.48 fuse=0.26 outcopy=1.68 ms
+[fg] frames=1915 dropped=0 quant=0.69 infer=3.52 fuse=0.26 outcopy=1.66 ms
+[fg] frames=1920 dropped=0 quant=0.68 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1925 dropped=0 quant=0.69 infer=3.49 fuse=0.24 outcopy=1.59 ms
+[fg] frames=1930 dropped=0 quant=0.67 infer=3.49 fuse=0.25 outcopy=1.57 ms
+[fg] frames=1935 dropped=0 quant=0.67 infer=3.51 fuse=0.26 outcopy=1.59 ms
+[fg] frames=1940 dropped=0 quant=0.67 infer=3.54 fuse=0.25 outcopy=1.58 ms
+[fg] frames=1945 dropped=0 quant=0.70 infer=3.62 fuse=0.26 outcopy=1.68 ms
+[fg] frames=1950 dropped=0 quant=0.77 infer=4.02 fuse=1.27 outcopy=3.77 ms
+[fg] frames=1955 dropped=0 quant=0.69 infer=3.50 fuse=0.25 outcopy=1.61 ms
+[fg] frames=1960 dropped=0 quant=0.71 infer=3.50 fuse=0.24 outcopy=1.57 ms
+[fg] frames=1965 dropped=0 quant=0.68 infer=3.50 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1970 dropped=0 quant=0.69 infer=3.49 fuse=0.23 outcopy=1.57 ms
+[fg] frames=1975 dropped=0 quant=0.75 infer=3.50 fuse=0.24 outcopy=1.63 ms
+[fg] frames=1980 dropped=0 quant=0.68 infer=3.52 fuse=0.25 outcopy=1.59 ms
+[fg] frames=1985 dropped=0 quant=0.68 infer=3.54 fuse=0.25 outcopy=1.60 ms
+[fg] frames=1990 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.65 ms
+[fg] frames=1995 dropped=0 quant=0.69 infer=3.50 fuse=0.25 outcopy=1.62 ms
+[fg] frames=2000 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.60 ms
+[fg] frames=2005 dropped=0 quant=0.69 infer=3.50 fuse=0.27 outcopy=1.60 ms
+[fg] frames=2010 dropped=0 quant=0.66 infer=3.50 fuse=0.26 outcopy=1.59 ms
+[fg] frames=2015 dropped=0 quant=0.66 infer=3.48 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2020 dropped=0 quant=0.67 infer=3.57 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2025 dropped=0 quant=0.66 infer=3.61 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2030 dropped=0 quant=0.68 infer=3.50 fuse=0.29 outcopy=1.73 ms
+[fg] frames=2035 dropped=0 quant=0.67 infer=3.49 fuse=0.27 outcopy=1.62 ms
+[fg] frames=2040 dropped=0 quant=0.67 infer=3.51 fuse=0.27 outcopy=1.59 ms
+[fg] frames=2045 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2050 dropped=0 quant=0.69 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2055 dropped=0 quant=0.70 infer=3.48 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2060 dropped=0 quant=0.69 infer=3.56 fuse=0.27 outcopy=1.63 ms
+[fg] frames=2065 dropped=0 quant=0.69 infer=3.56 fuse=0.27 outcopy=1.71 ms
+[fg] frames=2070 dropped=0 quant=0.69 infer=3.51 fuse=0.27 outcopy=1.68 ms
+[fg] frames=2075 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2080 dropped=0 quant=0.69 infer=3.50 fuse=0.26 outcopy=1.59 ms
+[fg] frames=2085 dropped=0 quant=0.68 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2090 dropped=0 quant=0.68 infer=3.50 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2095 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2100 dropped=0 quant=0.68 infer=3.56 fuse=0.26 outcopy=1.63 ms
+[fg] frames=2105 dropped=0 quant=0.66 infer=3.56 fuse=0.29 outcopy=1.66 ms
+[fg] frames=2110 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.64 ms
+[fg] frames=2115 dropped=0 quant=0.67 infer=3.48 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2120 dropped=0 quant=0.67 infer=3.50 fuse=0.27 outcopy=1.60 ms
+[fg] frames=2125 dropped=0 quant=0.67 infer=3.50 fuse=0.27 outcopy=1.61 ms
+[fg] frames=2130 dropped=0 quant=0.67 infer=3.71 fuse=0.24 outcopy=1.57 ms
+[fg] frames=2135 dropped=0 quant=0.69 infer=3.53 fuse=0.24 outcopy=1.57 ms
+[fg] frames=2140 dropped=0 quant=0.66 infer=3.58 fuse=0.35 outcopy=1.72 ms
+[fg] frames=2145 dropped=0 quant=0.66 infer=3.48 fuse=0.26 outcopy=1.69 ms
+[fg] frames=2150 dropped=0 quant=0.70 infer=3.48 fuse=0.25 outcopy=1.66 ms
+[fg] frames=2155 dropped=0 quant=0.67 infer=3.49 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2160 dropped=0 quant=0.66 infer=3.50 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2165 dropped=0 quant=0.66 infer=3.49 fuse=0.25 outcopy=1.60 ms
+[fg] frames=2170 dropped=0 quant=0.67 infer=3.50 fuse=0.25 outcopy=1.60 ms
+[fg] frames=2175 dropped=0 quant=0.68 infer=3.57 fuse=0.27 outcopy=1.61 ms
+[fg] frames=2180 dropped=0 quant=0.68 infer=3.53 fuse=0.31 outcopy=1.76 ms
+[fg] frames=2185 dropped=0 quant=1.57 infer=3.50 fuse=0.27 outcopy=1.72 ms
+[fg] frames=2190 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=1.61 ms
+[fg] frames=2195 dropped=0 quant=0.69 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2200 dropped=0 quant=0.66 infer=3.51 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2205 dropped=0 quant=0.71 infer=3.51 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2210 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2215 dropped=0 quant=0.67 infer=3.55 fuse=0.40 outcopy=1.75 ms
+[fg] frames=2220 dropped=0 quant=0.66 infer=3.55 fuse=0.24 outcopy=1.70 ms
+[fg] frames=2225 dropped=0 quant=0.69 infer=3.50 fuse=0.27 outcopy=2.16 ms
+[fg] frames=2230 dropped=0 quant=0.70 infer=3.50 fuse=0.26 outcopy=1.69 ms
+[fg] frames=2235 dropped=0 quant=0.70 infer=3.51 fuse=0.25 outcopy=1.67 ms
+[fg] frames=2240 dropped=0 quant=0.71 infer=3.49 fuse=0.25 outcopy=1.62 ms
+[fg] frames=2245 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=1.61 ms
+[fg] frames=2250 dropped=0 quant=0.70 infer=3.52 fuse=0.25 outcopy=1.63 ms
+[fg] frames=2255 dropped=0 quant=0.70 infer=4.07 fuse=0.24 outcopy=1.63 ms
+[fg] frames=2260 dropped=0 quant=0.70 infer=3.48 fuse=0.26 outcopy=1.79 ms
+[fg] frames=2265 dropped=0 quant=0.71 infer=3.50 fuse=0.25 outcopy=1.66 ms
+[fg] frames=2270 dropped=0 quant=0.68 infer=3.51 fuse=0.25 outcopy=1.62 ms
+[fg] frames=2275 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2280 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.61 ms
+[fg] frames=2285 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2290 dropped=0 quant=0.69 infer=3.52 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2295 dropped=0 quant=0.70 infer=3.51 fuse=0.24 outcopy=1.67 ms
+[fg] frames=2300 dropped=0 quant=0.68 infer=3.48 fuse=0.25 outcopy=1.71 ms
+[fg] frames=2305 dropped=0 quant=0.69 infer=3.52 fuse=0.25 outcopy=1.64 ms
+[fg] frames=2310 dropped=0 quant=0.67 infer=3.52 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2315 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.57 ms
+[fg] frames=2320 dropped=0 quant=0.70 infer=3.47 fuse=0.25 outcopy=1.59 ms
+[fg] frames=2325 dropped=0 quant=0.70 infer=3.48 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2330 dropped=0 quant=0.69 infer=3.56 fuse=0.25 outcopy=1.64 ms
+[fg] frames=2335 dropped=0 quant=0.66 infer=3.49 fuse=0.25 outcopy=1.64 ms
+[fg] frames=2340 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2345 dropped=0 quant=0.69 infer=3.49 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2350 dropped=0 quant=0.70 infer=3.50 fuse=0.27 outcopy=1.62 ms
+[fg] frames=2355 dropped=0 quant=0.68 infer=3.50 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2360 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2365 dropped=0 quant=0.68 infer=3.48 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2370 dropped=0 quant=0.66 infer=3.58 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2375 dropped=0 quant=0.67 infer=3.49 fuse=0.29 outcopy=1.66 ms
+[fg] frames=2380 dropped=0 quant=0.68 infer=3.49 fuse=0.26 outcopy=1.62 ms
+[fg] frames=2385 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2390 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2395 dropped=0 quant=0.69 infer=3.48 fuse=0.26 outcopy=1.59 ms
+[fg] frames=2400 dropped=0 quant=0.66 infer=3.50 fuse=0.27 outcopy=1.61 ms
+[fg] frames=2405 dropped=0 quant=0.66 infer=3.51 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2410 dropped=0 quant=0.68 infer=3.58 fuse=0.28 outcopy=1.64 ms
+[fg] frames=2415 dropped=0 quant=0.68 infer=3.49 fuse=0.24 outcopy=1.71 ms
+[fg] frames=2420 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.60 ms
+[fg] frames=2425 dropped=0 quant=0.67 infer=3.51 fuse=0.26 outcopy=1.61 ms
+[fg] frames=2430 dropped=0 quant=0.69 infer=3.53 fuse=0.25 outcopy=1.62 ms
+[fg] frames=2435 dropped=0 quant=0.71 infer=3.50 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2440 dropped=0 quant=0.71 infer=3.51 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2445 dropped=0 quant=0.68 infer=3.55 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2450 dropped=0 quant=0.67 infer=3.54 fuse=0.27 outcopy=1.69 ms
+[fg] frames=2455 dropped=0 quant=0.71 infer=3.48 fuse=0.26 outcopy=1.66 ms
+[fg] frames=2460 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.64 ms
+[fg] frames=2465 dropped=0 quant=0.68 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2470 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=2475 dropped=0 quant=0.68 infer=3.47 fuse=0.25 outcopy=1.60 ms
+[fg] frames=2480 dropped=0 quant=0.74 infer=3.50 fuse=0.26 outcopy=1.65 ms
+[fg] frames=2485 dropped=0 quant=0.75 infer=3.80 fuse=0.25 outcopy=1.63 ms
+[fg] frames=2490 dropped=0 quant=0.66 infer=3.51 fuse=0.29 outcopy=1.67 ms
+[fg] frames=2495 dropped=0 quant=0.67 infer=3.49 fuse=0.24 outcopy=1.62 ms
+[fg] frames=2500 dropped=0 quant=0.71 infer=3.49 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2505 dropped=0 quant=0.70 infer=3.47 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2510 dropped=0 quant=0.68 infer=3.50 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2515 dropped=0 quant=0.67 infer=3.48 fuse=0.26 outcopy=1.60 ms
+[fg] frames=2520 dropped=0 quant=0.68 infer=3.48 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2525 dropped=0 quant=0.66 infer=3.53 fuse=0.27 outcopy=1.61 ms
+[fg] frames=2530 dropped=0 quant=0.71 infer=3.53 fuse=0.30 outcopy=1.72 ms
+[fg] frames=2535 dropped=0 quant=0.66 infer=3.47 fuse=0.24 outcopy=1.63 ms
+[fg] frames=2540 dropped=0 quant=0.71 infer=3.50 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2545 dropped=0 quant=0.69 infer=3.52 fuse=0.25 outcopy=1.61 ms
+[fg] frames=2550 dropped=0 quant=0.68 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2555 dropped=0 quant=0.70 infer=3.51 fuse=0.25 outcopy=1.58 ms
+[fg] frames=2560 dropped=0 quant=0.71 infer=3.52 fuse=0.26 outcopy=1.62 ms
+[fg] frames=2565 dropped=0 quant=0.68 infer=3.65 fuse=0.26 outcopy=1.65 ms
+[fg] frames=2570 dropped=0 quant=0.69 infer=3.48 fuse=0.26 outcopy=1.67 ms
+[fg] frames=2575 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=1.61 ms
+[fg] frames=2580 dropped=0 quant=0.68 infer=3.50 fuse=0.24 outcopy=1.56 ms
+[fg] frames=2585 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.57 ms
+[fg] frames=2590 dropped=0 quant=0.70 infer=3.49 fuse=0.24 outcopy=1.58 ms
+[fg] frames=2595 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=1.63 ms
+[fg] frames=2600 dropped=0 quant=0.67 infer=3.53 fuse=0.20 outcopy=1.62 ms
+[fg] frames=2605 dropped=0 quant=0.68 infer=3.51 fuse=0.26 outcopy=1.63 ms
+[fg] frames=2610 dropped=0 quant=0.69 infer=3.53 fuse=0.24 outcopy=1.66 ms
+[fg] frames=2615 dropped=0 quant=0.71 infer=3.52 fuse=0.25 outcopy=1.76 ms
+[fg] frames=2620 dropped=0 quant=0.71 infer=3.61 fuse=0.60 outcopy=2.01 ms
+[fg] frames=2625 dropped=0 quant=0.71 infer=3.48 fuse=0.25 outcopy=1.76 ms
+[fg] frames=2630 dropped=0 quant=0.70 infer=3.50 fuse=0.26 outcopy=1.77 ms
+[fg] frames=2635 dropped=0 quant=0.77 infer=3.53 fuse=0.45 outcopy=1.88 ms
+[fg] frames=2640 dropped=0 quant=0.67 infer=3.48 fuse=0.21 outcopy=1.62 ms
+[fg] frames=2645 dropped=0 quant=0.70 infer=3.51 fuse=0.27 outcopy=1.69 ms
+[fg] frames=2650 dropped=0 quant=0.69 infer=3.52 fuse=0.30 outcopy=1.72 ms
+[fg] frames=2655 dropped=0 quant=0.71 infer=3.53 fuse=0.22 outcopy=1.67 ms
+[fg] frames=2660 dropped=0 quant=0.78 infer=3.52 fuse=0.23 outcopy=1.67 ms
+[fg] frames=2665 dropped=0 quant=0.74 infer=3.67 fuse=0.26 outcopy=1.77 ms
+[fg] frames=2670 dropped=0 quant=0.73 infer=3.57 fuse=0.27 outcopy=1.74 ms
+[fg] frames=2675 dropped=0 quant=1.01 infer=3.55 fuse=0.22 outcopy=1.80 ms
+[fg] frames=2680 dropped=0 quant=0.75 infer=3.56 fuse=0.68 outcopy=2.12 ms
+[fg] frames=2685 dropped=0 quant=1.53 infer=3.58 fuse=0.23 outcopy=1.74 ms
+[fg] frames=2690 dropped=0 quant=0.80 infer=3.55 fuse=0.26 outcopy=1.83 ms
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] dumped fused early
+[fg] dumped fused 399360
+[fg] breakdown: total=1.25 sync=0.01 quant=1.24 infer=5.09
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=2.10 sync=0.01 quant=2.09 infer=3.69
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.81 sync=0.01 quant=0.80 infer=3.57
+[fg] frames=5 dropped=0 quant=1.18 infer=3.91 fuse=5.25 outcopy=7.19 ms
+[fg] frames=10 dropped=0 quant=0.82 infer=3.63 fuse=6.06 outcopy=7.61 ms
+[fg] dumped flow=12480
+[fg] frames=15 dropped=0 quant=0.77 infer=3.66 fuse=6.09 outcopy=7.64 ms
+[fg] frames=20 dropped=0 quant=0.79 infer=3.60 fuse=6.15 outcopy=7.65 ms
+[fg] frames=25 dropped=0 quant=0.81 infer=3.57 fuse=6.00 outcopy=7.49 ms
+[fg] frames=30 dropped=0 quant=0.85 infer=3.56 fuse=6.50 outcopy=8.02 ms
+[fg] frames=35 dropped=0 quant=0.83 infer=3.59 fuse=6.79 outcopy=8.34 ms
+[fg] frames=40 dropped=0 quant=0.82 infer=3.76 fuse=6.83 outcopy=8.41 ms
+[fg] frames=45 dropped=0 quant=0.83 infer=3.64 fuse=6.24 outcopy=7.79 ms
+[fg] frames=50 dropped=0 quant=0.80 infer=3.64 fuse=6.03 outcopy=7.56 ms
+[fg] frames=55 dropped=0 quant=0.76 infer=3.64 fuse=5.91 outcopy=7.39 ms
+[fg] frames=60 dropped=0 quant=0.82 infer=3.57 fuse=5.85 outcopy=7.31 ms
+[fg] frames=65 dropped=0 quant=0.85 infer=3.62 fuse=5.73 outcopy=7.19 ms
+[fg] frames=70 dropped=0 quant=0.76 infer=3.66 fuse=5.94 outcopy=7.41 ms
+[fg] frames=75 dropped=0 quant=1.29 infer=3.64 fuse=5.01 outcopy=6.47 ms
+[fg] frames=80 dropped=0 quant=0.70 infer=3.72 fuse=5.24 outcopy=6.67 ms
+[fg] frames=85 dropped=0 quant=0.77 infer=3.65 fuse=5.22 outcopy=6.68 ms
+[fg] frames=90 dropped=0 quant=0.82 infer=3.59 fuse=4.88 outcopy=6.28 ms
+[fg] frames=95 dropped=0 quant=0.85 infer=3.59 fuse=4.65 outcopy=6.16 ms
+[fg] frames=100 dropped=0 quant=0.90 infer=3.55 fuse=4.57 outcopy=5.98 ms
+[fg] frames=105 dropped=0 quant=0.92 infer=3.58 fuse=4.40 outcopy=5.82 ms
+[fg] frames=110 dropped=0 quant=0.77 infer=3.62 fuse=4.55 outcopy=5.97 ms
+[fg] frames=115 dropped=0 quant=0.83 infer=3.61 fuse=4.41 outcopy=5.88 ms
+[fg] frames=120 dropped=0 quant=0.83 infer=3.60 fuse=4.28 outcopy=5.73 ms
+[fg] frames=125 dropped=0 quant=0.78 infer=3.65 fuse=4.13 outcopy=5.56 ms
+[fg] frames=130 dropped=0 quant=0.83 infer=3.59 fuse=3.97 outcopy=5.42 ms
+[fg] frames=135 dropped=0 quant=0.79 infer=3.63 fuse=4.01 outcopy=5.47 ms
+[fg] frames=140 dropped=0 quant=0.80 infer=3.60 fuse=4.00 outcopy=5.48 ms
+[fg] frames=145 dropped=0 quant=1.15 infer=3.68 fuse=3.82 outcopy=5.28 ms
+[fg] frames=150 dropped=0 quant=1.02 infer=3.56 fuse=3.96 outcopy=5.46 ms
+[fg] frames=155 dropped=0 quant=0.77 infer=3.63 fuse=3.83 outcopy=5.24 ms
+[fg] frames=160 dropped=0 quant=0.80 infer=3.56 fuse=3.72 outcopy=5.16 ms
+[fg] frames=165 dropped=0 quant=0.81 infer=3.56 fuse=3.78 outcopy=5.19 ms
+[fg] frames=170 dropped=0 quant=0.80 infer=3.61 fuse=3.81 outcopy=5.23 ms
+[fg] frames=175 dropped=0 quant=0.83 infer=3.59 fuse=5.38 outcopy=6.80 ms
+[fg] frames=180 dropped=0 quant=0.92 infer=3.57 fuse=3.82 outcopy=5.39 ms
+[fg] frames=185 dropped=0 quant=0.85 infer=3.73 fuse=3.62 outcopy=5.33 ms
+[fg] frames=190 dropped=0 quant=0.82 infer=3.53 fuse=3.80 outcopy=5.25 ms
+[fg] frames=195 dropped=0 quant=0.81 infer=3.57 fuse=3.85 outcopy=5.29 ms
+[fg] frames=200 dropped=0 quant=0.81 infer=3.58 fuse=3.85 outcopy=5.28 ms
+[fg] frames=205 dropped=0 quant=0.82 infer=3.56 fuse=3.62 outcopy=5.05 ms
+[fg] frames=210 dropped=0 quant=0.79 infer=3.61 fuse=3.48 outcopy=4.90 ms
+[fg] frames=215 dropped=0 quant=0.98 infer=3.57 fuse=3.37 outcopy=4.85 ms
+[fg] frames=220 dropped=0 quant=0.86 infer=3.64 fuse=3.39 outcopy=4.80 ms
+[fg] frames=225 dropped=0 quant=0.79 infer=3.63 fuse=3.57 outcopy=5.14 ms
+[fg] frames=230 dropped=0 quant=0.78 infer=3.56 fuse=3.30 outcopy=4.73 ms
+[fg] frames=235 dropped=0 quant=0.86 infer=3.52 fuse=3.53 outcopy=4.94 ms
+[fg] frames=240 dropped=0 quant=0.80 infer=3.58 fuse=3.60 outcopy=5.01 ms
+[fg] frames=245 dropped=0 quant=0.79 infer=3.60 fuse=3.59 outcopy=5.00 ms
+[fg] frames=250 dropped=0 quant=0.83 infer=3.54 fuse=3.64 outcopy=5.06 ms
+[fg] frames=255 dropped=0 quant=0.81 infer=3.57 fuse=3.70 outcopy=5.10 ms
+[fg] frames=260 dropped=0 quant=0.87 infer=3.58 fuse=3.71 outcopy=5.19 ms
+[fg] frames=265 dropped=0 quant=0.82 infer=3.61 fuse=3.62 outcopy=5.07 ms
+[fg] frames=270 dropped=0 quant=0.78 infer=3.60 fuse=3.74 outcopy=5.14 ms
+[fg] frames=275 dropped=0 quant=0.77 infer=3.56 fuse=3.60 outcopy=5.02 ms
+[fg] frames=280 dropped=0 quant=0.79 infer=3.60 fuse=3.54 outcopy=4.95 ms
+[fg] frames=285 dropped=0 quant=0.83 infer=3.59 fuse=3.52 outcopy=4.93 ms
+[fg] frames=290 dropped=0 quant=0.77 infer=3.63 fuse=3.54 outcopy=4.96 ms
+[fg] frames=295 dropped=0 quant=0.76 infer=3.60 fuse=3.56 outcopy=4.97 ms
+[fg] frames=300 dropped=0 quant=0.82 infer=3.57 fuse=3.56 outcopy=4.98 ms
+[fg] frames=305 dropped=0 quant=0.88 infer=3.53 fuse=3.56 outcopy=4.98 ms
+[fg] frames=310 dropped=0 quant=0.72 infer=3.68 fuse=3.63 outcopy=5.04 ms
+[fg] frames=315 dropped=0 quant=0.74 infer=3.65 fuse=3.53 outcopy=4.94 ms
+[fg] frames=320 dropped=0 quant=0.85 infer=3.53 fuse=3.48 outcopy=4.88 ms
+[fg] frames=325 dropped=0 quant=0.85 infer=3.59 fuse=3.47 outcopy=4.89 ms
+[fg] frames=330 dropped=0 quant=0.75 infer=3.66 fuse=3.54 outcopy=4.94 ms
+[fg] frames=335 dropped=0 quant=0.87 infer=3.54 fuse=3.50 outcopy=4.99 ms
+[fg] frames=340 dropped=0 quant=0.99 infer=3.53 fuse=3.17 outcopy=4.60 ms
+[fg] frames=345 dropped=0 quant=0.83 infer=3.50 fuse=3.33 outcopy=4.77 ms
+[fg] frames=350 dropped=0 quant=0.84 infer=3.53 fuse=3.59 outcopy=5.04 ms
+[fg] frames=355 dropped=0 quant=0.81 infer=3.58 fuse=3.66 outcopy=5.15 ms
+[fg] frames=360 dropped=0 quant=0.79 infer=3.66 fuse=3.60 outcopy=5.10 ms
+[fg] frames=365 dropped=0 quant=0.80 infer=3.59 fuse=3.51 outcopy=4.92 ms
+[fg] frames=370 dropped=0 quant=0.71 infer=3.63 fuse=3.58 outcopy=4.99 ms
+[fg] frames=375 dropped=0 quant=0.71 infer=3.59 fuse=3.58 outcopy=4.99 ms
+[fg] frames=380 dropped=0 quant=0.81 infer=3.57 fuse=3.50 outcopy=4.90 ms
+[fg] frames=385 dropped=0 quant=0.84 infer=3.55 fuse=3.52 outcopy=4.92 ms
+[fg] frames=390 dropped=0 quant=0.85 infer=3.52 fuse=3.47 outcopy=4.89 ms
+[fg] frames=395 dropped=0 quant=0.79 infer=3.58 fuse=3.50 outcopy=4.92 ms
+[fg] frames=400 dropped=0 quant=0.78 infer=3.59 fuse=3.48 outcopy=4.89 ms
+[fg] frames=405 dropped=0 quant=0.79 infer=3.61 fuse=3.64 outcopy=5.05 ms
+[fg] frames=410 dropped=0 quant=0.77 infer=3.61 fuse=3.46 outcopy=4.88 ms
+[fg] frames=415 dropped=0 quant=0.81 infer=3.57 fuse=3.49 outcopy=4.89 ms
+[fg] frames=420 dropped=0 quant=0.80 infer=3.58 fuse=3.52 outcopy=4.94 ms
+[fg] frames=425 dropped=0 quant=0.83 infer=3.54 fuse=3.52 outcopy=4.95 ms
+[fg] frames=430 dropped=0 quant=0.83 infer=3.58 fuse=3.58 outcopy=5.06 ms
+[fg] frames=435 dropped=0 quant=0.93 infer=3.57 fuse=3.74 outcopy=5.16 ms
+[fg] frames=440 dropped=0 quant=0.93 infer=3.74 fuse=3.68 outcopy=5.16 ms
+[fg] frames=445 dropped=0 quant=0.73 infer=3.64 fuse=3.53 outcopy=4.94 ms
+[fg] frames=450 dropped=0 quant=0.73 infer=3.64 fuse=3.51 outcopy=4.91 ms
+[fg] frames=455 dropped=0 quant=0.83 infer=3.55 fuse=3.87 outcopy=5.31 ms
+[fg] frames=460 dropped=0 quant=0.74 infer=3.68 fuse=3.45 outcopy=4.87 ms
+[fg] frames=465 dropped=0 quant=0.83 infer=3.55 fuse=3.39 outcopy=4.81 ms
+[fg] frames=470 dropped=0 quant=0.78 infer=3.63 fuse=3.49 outcopy=4.90 ms
+[fg] frames=475 dropped=0 quant=0.80 infer=3.58 fuse=3.52 outcopy=4.94 ms
+[fg] frames=480 dropped=0 quant=0.75 infer=3.62 fuse=3.49 outcopy=4.91 ms
+[fg] frames=485 dropped=0 quant=0.77 infer=3.63 fuse=3.43 outcopy=4.84 ms
+[fg] frames=490 dropped=0 quant=0.80 infer=3.57 fuse=3.37 outcopy=4.78 ms
+[fg] frames=495 dropped=0 quant=0.79 infer=3.57 fuse=3.39 outcopy=4.80 ms
+[fg] frames=500 dropped=0 quant=0.81 infer=3.54 fuse=3.33 outcopy=4.75 ms
+[fg] frames=505 dropped=0 quant=0.78 infer=3.64 fuse=3.38 outcopy=4.82 ms
+[fg] frames=510 dropped=0 quant=0.79 infer=3.75 fuse=3.27 outcopy=4.72 ms
+[fg] frames=515 dropped=0 quant=0.77 infer=3.56 fuse=3.66 outcopy=5.08 ms
+[fg] frames=520 dropped=0 quant=0.71 infer=3.56 fuse=3.53 outcopy=4.94 ms
+[fg] frames=525 dropped=0 quant=0.77 infer=3.52 fuse=3.45 outcopy=4.87 ms
+[fg] frames=530 dropped=0 quant=0.80 infer=3.56 fuse=3.32 outcopy=4.73 ms
+[fg] frames=535 dropped=0 quant=0.84 infer=3.53 fuse=3.31 outcopy=4.72 ms
+[fg] frames=540 dropped=0 quant=0.69 infer=3.55 fuse=3.58 outcopy=4.97 ms
+[fg] frames=545 dropped=0 quant=0.73 infer=3.76 fuse=3.31 outcopy=4.73 ms
+[fg] frames=550 dropped=0 quant=0.88 infer=3.54 fuse=3.35 outcopy=4.77 ms
+[fg] frames=555 dropped=0 quant=0.79 infer=3.60 fuse=3.38 outcopy=4.80 ms
+[fg] frames=560 dropped=0 quant=0.80 infer=3.59 fuse=3.35 outcopy=4.76 ms
+[fg] frames=565 dropped=0 quant=0.76 infer=3.61 fuse=3.40 outcopy=4.80 ms
+[fg] frames=570 dropped=0 quant=0.79 infer=3.58 fuse=3.57 outcopy=5.00 ms
+[fg] frames=575 dropped=0 quant=0.85 infer=3.54 fuse=3.41 outcopy=4.83 ms
+[fg] frames=580 dropped=0 quant=0.79 infer=3.65 fuse=3.35 outcopy=4.75 ms
+[fg] frames=585 dropped=0 quant=0.80 infer=3.56 fuse=3.56 outcopy=4.96 ms
+[fg] frames=590 dropped=0 quant=0.81 infer=3.56 fuse=4.40 outcopy=5.82 ms
+[fg] frames=595 dropped=0 quant=0.71 infer=3.56 fuse=4.77 outcopy=6.21 ms
+[fg] frames=600 dropped=0 quant=0.74 infer=3.58 fuse=4.92 outcopy=6.36 ms
+[fg] frames=605 dropped=0 quant=0.73 infer=3.61 fuse=5.22 outcopy=6.65 ms
+[fg] frames=610 dropped=0 quant=0.75 infer=3.56 fuse=5.71 outcopy=7.71 ms
+[fg] frames=615 dropped=0 quant=0.73 infer=3.57 fuse=5.83 outcopy=7.31 ms
+[fg] frames=620 dropped=0 quant=0.69 infer=3.58 fuse=5.79 outcopy=7.27 ms
+[fg] frames=625 dropped=0 quant=0.78 infer=3.61 fuse=5.39 outcopy=6.84 ms
+[fg] frames=630 dropped=0 quant=0.72 infer=3.54 fuse=5.12 outcopy=6.55 ms
+[fg] frames=635 dropped=0 quant=0.71 infer=3.59 fuse=4.79 outcopy=6.20 ms
+[fg] frames=640 dropped=0 quant=1.06 infer=3.60 fuse=5.31 outcopy=6.86 ms
+[fg] frames=645 dropped=0 quant=0.81 infer=3.58 fuse=5.98 outcopy=7.54 ms
+[fg] frames=650 dropped=0 quant=0.70 infer=3.69 fuse=5.94 outcopy=7.51 ms
+[fg] frames=655 dropped=0 quant=0.71 infer=3.77 fuse=5.73 outcopy=7.28 ms
+[fg] frames=660 dropped=0 quant=1.13 infer=3.57 fuse=5.26 outcopy=6.93 ms
+[fg] frames=665 dropped=0 quant=0.73 infer=3.60 fuse=6.39 outcopy=7.89 ms
+[fg] frames=670 dropped=0 quant=0.73 infer=3.55 fuse=6.29 outcopy=7.89 ms
+[fg] frames=675 dropped=0 quant=0.77 infer=3.63 fuse=6.83 outcopy=8.31 ms
+[fg] frames=680 dropped=0 quant=0.76 infer=3.56 fuse=7.86 outcopy=9.37 ms
+[fg] frames=685 dropped=0 quant=0.73 infer=3.60 fuse=8.37 outcopy=9.91 ms
+[fg] frames=690 dropped=0 quant=0.72 infer=3.62 fuse=8.55 outcopy=10.08 ms
+[fg] frames=695 dropped=0 quant=0.73 infer=4.35 fuse=7.56 outcopy=9.13 ms
+[fg] frames=700 dropped=0 quant=0.71 infer=3.57 fuse=8.07 outcopy=9.62 ms
+[fg] frames=705 dropped=0 quant=0.74 infer=3.65 fuse=7.47 outcopy=9.00 ms
+[fg] frames=710 dropped=0 quant=0.71 infer=3.55 fuse=7.39 outcopy=8.91 ms
+[fg] frames=715 dropped=0 quant=0.73 infer=3.62 fuse=7.34 outcopy=8.92 ms
+[fg] frames=720 dropped=0 quant=0.72 infer=3.60 fuse=7.71 outcopy=9.22 ms
+[fg] frames=725 dropped=0 quant=0.75 infer=3.57 fuse=7.82 outcopy=9.36 ms
+[fg] frames=730 dropped=0 quant=0.72 infer=3.57 fuse=7.64 outcopy=9.17 ms
+[fg] frames=735 dropped=0 quant=0.71 infer=3.61 fuse=7.31 outcopy=8.82 ms
+[fg] frames=740 dropped=0 quant=0.73 infer=3.64 fuse=7.20 outcopy=8.71 ms
+[fg] frames=745 dropped=0 quant=0.72 infer=3.66 fuse=6.95 outcopy=8.44 ms
+[fg] frames=750 dropped=0 quant=0.76 infer=3.61 fuse=6.52 outcopy=8.00 ms
+[fg] frames=755 dropped=0 quant=0.80 infer=3.62 fuse=6.33 outcopy=7.81 ms
+[fg] frames=760 dropped=0 quant=0.75 infer=3.63 fuse=6.46 outcopy=7.95 ms
+[fg] frames=765 dropped=0 quant=0.73 infer=3.67 fuse=6.33 outcopy=7.82 ms
+[fg] frames=770 dropped=0 quant=0.71 infer=3.59 fuse=5.56 outcopy=7.09 ms
+[fg] frames=775 dropped=0 quant=0.71 infer=3.59 fuse=5.66 outcopy=7.21 ms
+[fg] frames=780 dropped=0 quant=0.70 infer=3.58 fuse=5.59 outcopy=7.11 ms
+[fg] frames=785 dropped=0 quant=0.71 infer=3.59 fuse=5.44 outcopy=6.98 ms
+[fg] frames=790 dropped=0 quant=0.70 infer=3.57 fuse=5.59 outcopy=7.08 ms
+[fg] frames=795 dropped=0 quant=0.76 infer=3.58 fuse=5.71 outcopy=7.23 ms
+[fg] frames=800 dropped=0 quant=0.74 infer=3.58 fuse=5.51 outcopy=6.99 ms
+[fg] frames=805 dropped=0 quant=0.70 infer=3.60 fuse=5.42 outcopy=6.92 ms
+[fg] frames=810 dropped=0 quant=0.71 infer=3.62 fuse=5.23 outcopy=6.75 ms
+[fg] frames=815 dropped=0 quant=0.73 infer=3.56 fuse=5.16 outcopy=6.66 ms
+[fg] frames=820 dropped=0 quant=0.71 infer=3.57 fuse=5.00 outcopy=6.49 ms
+[fg] frames=825 dropped=0 quant=0.71 infer=3.58 fuse=4.84 outcopy=6.30 ms
+[fg] frames=830 dropped=0 quant=0.75 infer=3.56 fuse=4.94 outcopy=6.43 ms
+[fg] frames=835 dropped=0 quant=0.74 infer=3.59 fuse=5.04 outcopy=6.51 ms
+[fg] frames=840 dropped=0 quant=0.70 infer=3.61 fuse=5.36 outcopy=6.85 ms
+[fg] frames=845 dropped=0 quant=0.70 infer=3.60 fuse=4.93 outcopy=6.43 ms
+[fg] frames=850 dropped=0 quant=0.72 infer=3.56 fuse=4.83 outcopy=6.30 ms
+[fg] frames=855 dropped=0 quant=0.71 infer=3.62 fuse=5.32 outcopy=6.84 ms
+[fg] frames=860 dropped=0 quant=0.70 infer=3.58 fuse=4.72 outcopy=6.16 ms
+[fg] frames=865 dropped=0 quant=0.77 infer=3.61 fuse=4.71 outcopy=6.13 ms
+[fg] frames=870 dropped=0 quant=0.70 infer=3.60 fuse=4.70 outcopy=6.13 ms
+[fg] frames=875 dropped=0 quant=0.72 infer=3.57 fuse=4.98 outcopy=6.43 ms
+[fg] frames=880 dropped=0 quant=0.70 infer=3.58 fuse=5.11 outcopy=6.64 ms
+[fg] frames=885 dropped=0 quant=0.71 infer=3.60 fuse=4.89 outcopy=6.36 ms
+[fg] frames=890 dropped=0 quant=0.70 infer=3.56 fuse=4.91 outcopy=6.41 ms
+[fg] frames=895 dropped=0 quant=0.72 infer=3.61 fuse=4.78 outcopy=6.29 ms
+[fg] frames=900 dropped=0 quant=0.71 infer=3.60 fuse=4.89 outcopy=6.39 ms
+[fg] frames=905 dropped=0 quant=0.73 infer=3.57 fuse=4.92 outcopy=6.41 ms
+[fg] frames=910 dropped=0 quant=0.74 infer=3.56 fuse=4.93 outcopy=6.40 ms
+[fg] frames=915 dropped=0 quant=0.71 infer=3.57 fuse=4.70 outcopy=6.15 ms
+[fg] frames=920 dropped=0 quant=0.71 infer=3.61 fuse=4.90 outcopy=6.40 ms
+[fg] frames=925 dropped=0 quant=0.72 infer=3.61 fuse=4.50 outcopy=5.94 ms
+[fg] frames=930 dropped=0 quant=0.70 infer=3.57 fuse=4.80 outcopy=6.26 ms
+[fg] frames=935 dropped=0 quant=0.74 infer=3.60 fuse=5.09 outcopy=6.59 ms
+[fg] frames=940 dropped=0 quant=0.78 infer=3.71 fuse=4.07 outcopy=5.67 ms
+[fg] frames=945 dropped=0 quant=0.80 infer=3.59 fuse=4.27 outcopy=5.75 ms
+[fg] frames=950 dropped=0 quant=0.77 infer=3.56 fuse=4.37 outcopy=5.80 ms
+[fg] frames=955 dropped=0 quant=0.70 infer=3.56 fuse=4.34 outcopy=5.76 ms
+[fg] frames=960 dropped=0 quant=0.70 infer=3.57 fuse=4.24 outcopy=5.67 ms
+[fg] frames=965 dropped=0 quant=0.70 infer=3.56 fuse=4.36 outcopy=5.78 ms
+[fg] frames=970 dropped=0 quant=0.71 infer=3.57 fuse=4.31 outcopy=5.72 ms
+[fg] frames=975 dropped=0 quant=0.70 infer=3.55 fuse=4.35 outcopy=5.77 ms
+[fg] frames=980 dropped=0 quant=0.71 infer=3.65 fuse=4.16 outcopy=5.59 ms
+[fg] frames=985 dropped=0 quant=0.73 infer=3.55 fuse=4.25 outcopy=5.67 ms
+[fg] frames=990 dropped=0 quant=0.72 infer=3.56 fuse=4.48 outcopy=5.89 ms
+[fg] frames=995 dropped=0 quant=0.78 infer=3.52 fuse=4.82 outcopy=6.36 ms
+[fg] frames=1000 dropped=0 quant=0.70 infer=3.61 fuse=4.63 outcopy=6.07 ms
+[fg] frames=1005 dropped=0 quant=0.73 infer=3.62 fuse=4.74 outcopy=6.22 ms
+[fg] frames=1010 dropped=0 quant=0.71 infer=3.58 fuse=4.57 outcopy=6.03 ms
+[fg] frames=1015 dropped=0 quant=0.74 infer=3.74 fuse=4.54 outcopy=5.97 ms
+[fg] frames=1020 dropped=0 quant=0.70 infer=3.54 fuse=4.67 outcopy=6.25 ms
+[fg] frames=1025 dropped=0 quant=0.76 infer=3.58 fuse=4.15 outcopy=5.64 ms
+[fg] frames=1030 dropped=0 quant=0.75 infer=3.57 fuse=4.44 outcopy=5.87 ms
+[fg] frames=1035 dropped=0 quant=0.87 infer=3.55 fuse=4.49 outcopy=5.92 ms
+[fg] frames=1040 dropped=0 quant=0.70 infer=3.54 fuse=4.58 outcopy=6.00 ms
+[fg] frames=1045 dropped=0 quant=0.70 infer=3.58 fuse=4.45 outcopy=5.87 ms
+[fg] frames=1050 dropped=0 quant=0.70 infer=3.55 fuse=4.49 outcopy=5.90 ms
+[fg] frames=1055 dropped=0 quant=0.72 infer=3.59 fuse=4.60 outcopy=6.06 ms
+[fg] frames=1060 dropped=0 quant=0.72 infer=3.57 fuse=4.43 outcopy=5.86 ms
+[fg] frames=1065 dropped=0 quant=0.72 infer=3.58 fuse=4.46 outcopy=5.87 ms
+[fg] frames=1070 dropped=0 quant=0.74 infer=3.57 fuse=4.48 outcopy=5.90 ms
+[fg] frames=1075 dropped=0 quant=0.72 infer=3.56 fuse=4.76 outcopy=6.19 ms
+[fg] frames=1080 dropped=0 quant=0.70 infer=3.57 fuse=4.57 outcopy=6.00 ms
+[fg] frames=1085 dropped=0 quant=0.70 infer=3.57 fuse=4.30 outcopy=5.72 ms
+[fg] frames=1090 dropped=0 quant=0.72 infer=3.56 fuse=4.25 outcopy=5.69 ms
+[fg] frames=1095 dropped=0 quant=0.73 infer=3.49 fuse=4.83 outcopy=6.59 ms
+[fg] frames=1100 dropped=0 quant=0.72 infer=3.53 fuse=4.22 outcopy=5.87 ms
+[fg] frames=1105 dropped=0 quant=0.70 infer=3.51 fuse=5.01 outcopy=6.45 ms
+[fg] frames=1110 dropped=0 quant=0.71 infer=3.52 fuse=5.05 outcopy=6.49 ms
+[fg] frames=1115 dropped=0 quant=0.71 infer=3.52 fuse=5.02 outcopy=6.47 ms
+[fg] frames=1120 dropped=0 quant=0.71 infer=3.52 fuse=5.03 outcopy=6.49 ms
+[fg] frames=1125 dropped=0 quant=0.71 infer=3.48 fuse=5.06 outcopy=6.51 ms
+[fg] frames=1130 dropped=0 quant=0.70 infer=3.56 fuse=0.96 outcopy=2.41 ms
+[fg] frames=1135 dropped=0 quant=0.71 infer=3.50 fuse=0.20 outcopy=1.64 ms
+[fg] frames=1140 dropped=0 quant=0.74 infer=3.92 fuse=0.75 outcopy=2.17 ms
+[fg] frames=1145 dropped=0 quant=0.69 infer=3.52 fuse=1.40 outcopy=2.94 ms
+[fg] frames=1150 dropped=0 quant=0.68 infer=3.61 fuse=0.26 outcopy=1.73 ms
+[fg] frames=1155 dropped=0 quant=0.69 infer=3.53 fuse=0.28 outcopy=1.78 ms
+[fg] frames=1160 dropped=0 quant=0.70 infer=3.50 fuse=0.30 outcopy=1.75 ms
+[fg] frames=1165 dropped=0 quant=0.70 infer=3.52 fuse=0.95 outcopy=2.42 ms
+[fg] frames=1170 dropped=0 quant=0.68 infer=3.51 fuse=0.76 outcopy=2.17 ms
+[fg] frames=1175 dropped=0 quant=0.94 infer=3.50 fuse=0.23 outcopy=1.69 ms
+[fg] frames=1180 dropped=0 quant=2.85 infer=3.79 fuse=0.42 outcopy=1.94 ms
+[fg] frames=1185 dropped=0 quant=0.76 infer=3.62 fuse=0.23 outcopy=1.65 ms
+[fg] frames=1190 dropped=0 quant=2.28 infer=4.44 fuse=1.54 outcopy=3.54 ms
+[fg] frames=1195 dropped=0 quant=1.25 infer=3.99 fuse=0.48 outcopy=2.20 ms
+[fg] frames=1200 dropped=0 quant=1.05 infer=3.91 fuse=0.34 outcopy=1.81 ms
+[fg] frames=1205 dropped=0 quant=1.52 infer=3.69 fuse=0.45 outcopy=1.95 ms
+[fg] frames=1210 dropped=0 quant=1.71 infer=3.66 fuse=0.28 outcopy=1.76 ms
+[fg] frames=1215 dropped=0 quant=0.94 infer=3.61 fuse=0.27 outcopy=1.81 ms
+[fg] frames=1220 dropped=0 quant=3.00 infer=4.09 fuse=0.29 outcopy=1.83 ms
+[fg] frames=1225 dropped=0 quant=1.07 infer=3.54 fuse=1.42 outcopy=2.96 ms
+[fg] frames=1230 dropped=0 quant=1.29 infer=3.63 fuse=0.59 outcopy=2.51 ms
+[fg] frames=1235 dropped=0 quant=1.60 infer=4.29 fuse=0.35 outcopy=2.09 ms
+[fg] frames=1240 dropped=0 quant=1.64 infer=3.52 fuse=0.48 outcopy=2.17 ms
+[fg] frames=1245 dropped=0 quant=1.74 infer=3.54 fuse=0.86 outcopy=2.79 ms
+[fg] frames=1250 dropped=0 quant=0.85 infer=4.63 fuse=0.77 outcopy=3.15 ms
+[fg] frames=1255 dropped=0 quant=0.92 infer=3.52 fuse=0.27 outcopy=1.75 ms
+[fg] frames=1260 dropped=0 quant=2.20 infer=3.67 fuse=0.25 outcopy=1.68 ms
+[fg] frames=1265 dropped=0 quant=0.86 infer=3.52 fuse=0.80 outcopy=2.27 ms
+[fg] frames=1270 dropped=0 quant=1.09 infer=3.74 fuse=0.20 outcopy=1.63 ms
+[fg] frames=1275 dropped=0 quant=0.75 infer=4.04 fuse=0.33 outcopy=1.74 ms
+[fg] frames=1280 dropped=0 quant=0.74 infer=3.54 fuse=0.38 outcopy=1.85 ms
+[fg] frames=1285 dropped=0 quant=1.00 infer=3.56 fuse=0.40 outcopy=1.89 ms
+[fg] frames=1290 dropped=0 quant=0.76 infer=3.69 fuse=0.95 outcopy=2.52 ms
+[fg] frames=1295 dropped=0 quant=0.85 infer=3.56 fuse=0.28 outcopy=1.95 ms
+[fg] frames=1300 dropped=0 quant=1.10 infer=3.52 fuse=0.27 outcopy=1.71 ms
+[fg] frames=1305 dropped=0 quant=0.71 infer=3.52 fuse=0.36 outcopy=1.85 ms
+[fg] frames=1310 dropped=0 quant=0.91 infer=3.53 fuse=0.24 outcopy=1.72 ms
+[fg] frames=1315 dropped=0 quant=0.76 infer=3.59 fuse=0.26 outcopy=1.75 ms
+[fg] frames=1320 dropped=0 quant=0.77 infer=3.57 fuse=0.31 outcopy=1.74 ms
+[fg] frames=1325 dropped=0 quant=0.73 infer=3.67 fuse=0.25 outcopy=1.71 ms
+[fg] frames=1330 dropped=0 quant=1.34 infer=3.48 fuse=0.28 outcopy=1.73 ms
+[fg] frames=1335 dropped=0 quant=1.48 infer=3.50 fuse=0.29 outcopy=1.74 ms
+[fg] frames=1340 dropped=0 quant=0.71 infer=3.51 fuse=0.29 outcopy=1.76 ms
+[fg] frames=1345 dropped=0 quant=0.71 infer=3.75 fuse=0.91 outcopy=2.37 ms
+[fg] frames=1350 dropped=0 quant=0.86 infer=3.51 fuse=0.26 outcopy=1.72 ms
+[fg] frames=1355 dropped=0 quant=0.74 infer=3.81 fuse=0.23 outcopy=1.68 ms
+[fg] frames=1360 dropped=0 quant=0.71 infer=3.49 fuse=0.23 outcopy=1.72 ms
+[fg] frames=1365 dropped=0 quant=0.71 infer=3.51 fuse=0.27 outcopy=1.75 ms
+[fg] frames=1370 dropped=0 quant=0.71 infer=3.49 fuse=0.28 outcopy=1.77 ms
+[fg] frames=1375 dropped=0 quant=0.68 infer=3.48 fuse=0.33 outcopy=1.71 ms
+[fg] frames=1380 dropped=0 quant=0.67 infer=3.48 fuse=0.29 outcopy=1.66 ms
+[fg] frames=1385 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=1.65 ms
+[fg] frames=1390 dropped=0 quant=0.69 infer=3.48 fuse=0.30 outcopy=1.67 ms
+[fg] frames=1395 dropped=0 quant=0.70 infer=3.49 fuse=0.28 outcopy=1.75 ms
+[fg] frames=1400 dropped=0 quant=0.74 infer=3.54 fuse=0.26 outcopy=1.83 ms
+[fg] frames=1405 dropped=0 quant=0.77 infer=3.49 fuse=0.35 outcopy=1.83 ms
+[fg] frames=1410 dropped=0 quant=0.73 infer=3.55 fuse=0.30 outcopy=1.77 ms
+[fg] frames=1415 dropped=0 quant=0.67 infer=3.50 fuse=0.30 outcopy=1.65 ms
+[fg] frames=1420 dropped=0 quant=0.70 infer=3.49 fuse=0.30 outcopy=1.81 ms
+[fg] frames=1425 dropped=0 quant=0.69 infer=3.49 fuse=0.32 outcopy=1.69 ms
+[fg] frames=1430 dropped=0 quant=0.67 infer=3.49 fuse=0.34 outcopy=1.70 ms
+[fg] frames=1435 dropped=0 quant=0.67 infer=3.65 fuse=0.31 outcopy=1.68 ms
+[fg] frames=1440 dropped=0 quant=0.67 infer=3.50 fuse=0.33 outcopy=1.73 ms
+[fg] frames=1445 dropped=0 quant=0.67 infer=3.55 fuse=0.25 outcopy=1.64 ms
+[fg] frames=1450 dropped=0 quant=0.68 infer=3.53 fuse=0.25 outcopy=1.64 ms
+[fg] frames=1455 dropped=0 quant=0.68 infer=3.63 fuse=0.25 outcopy=1.70 ms
+[fg] frames=1460 dropped=0 quant=0.73 infer=3.90 fuse=0.23 outcopy=1.71 ms
+[fg] frames=1465 dropped=0 quant=0.70 infer=3.50 fuse=0.25 outcopy=1.66 ms
+[fg] frames=1470 dropped=0 quant=0.68 infer=3.49 fuse=0.24 outcopy=1.65 ms
+[fg] frames=1475 dropped=0 quant=0.72 infer=3.51 fuse=0.22 outcopy=1.61 ms
+[fg] frames=1480 dropped=0 quant=0.70 infer=3.54 fuse=0.23 outcopy=1.70 ms
+[fg] frames=1485 dropped=0 quant=0.69 infer=3.52 fuse=0.24 outcopy=1.63 ms
+[fg] frames=1490 dropped=0 quant=0.71 infer=3.50 fuse=0.29 outcopy=1.68 ms
+[fg] frames=1495 dropped=0 quant=0.68 infer=3.49 fuse=0.27 outcopy=1.69 ms
+[fg] frames=1500 dropped=0 quant=0.69 infer=3.50 fuse=0.28 outcopy=1.62 ms
+[fg] frames=1505 dropped=0 quant=0.68 infer=3.49 fuse=0.28 outcopy=1.63 ms
+[fg] frames=1510 dropped=0 quant=0.70 infer=3.50 fuse=0.30 outcopy=1.65 ms
+[fg] frames=1515 dropped=0 quant=0.68 infer=3.48 fuse=0.30 outcopy=1.70 ms
+[fg] frames=1520 dropped=0 quant=0.70 infer=3.50 fuse=0.28 outcopy=1.68 ms
+[fg] frames=1525 dropped=0 quant=0.68 infer=3.49 fuse=0.27 outcopy=1.64 ms
+[fg] frames=1530 dropped=0 quant=0.69 infer=3.49 fuse=0.28 outcopy=1.69 ms
+[fg] frames=1535 dropped=0 quant=0.74 infer=3.49 fuse=0.24 outcopy=1.62 ms
+[fg] frames=1540 dropped=0 quant=0.75 infer=3.50 fuse=0.24 outcopy=1.62 ms
+[fg] frames=1545 dropped=0 quant=0.70 infer=3.50 fuse=0.31 outcopy=1.66 ms
+[fg] frames=1550 dropped=0 quant=0.67 infer=3.49 fuse=0.31 outcopy=1.67 ms
+[fg] frames=1555 dropped=0 quant=0.67 infer=3.49 fuse=0.31 outcopy=1.68 ms
+[fg] frames=1560 dropped=0 quant=0.68 infer=3.49 fuse=0.26 outcopy=1.63 ms
+[fg] frames=1565 dropped=0 quant=0.71 infer=3.49 fuse=0.29 outcopy=1.73 ms
+[fg] frames=1570 dropped=0 quant=0.69 infer=3.49 fuse=0.25 outcopy=1.66 ms
+[fg] frames=1575 dropped=0 quant=0.70 infer=3.51 fuse=0.24 outcopy=1.65 ms
+[fg] frames=1580 dropped=0 quant=0.68 infer=3.49 fuse=0.31 outcopy=1.65 ms
+[fg] frames=1585 dropped=0 quant=0.70 infer=3.52 fuse=0.30 outcopy=1.66 ms
+[fg] frames=1590 dropped=0 quant=0.68 infer=3.48 fuse=0.30 outcopy=1.67 ms
+[fg] frames=1595 dropped=0 quant=0.67 infer=3.49 fuse=0.30 outcopy=1.65 ms
+[fg] frames=1600 dropped=0 quant=0.67 infer=3.50 fuse=0.31 outcopy=1.66 ms
+[fg] frames=1605 dropped=0 quant=0.91 infer=3.50 fuse=0.32 outcopy=1.70 ms
+[fg] frames=1610 dropped=0 quant=0.68 infer=3.49 fuse=0.31 outcopy=1.67 ms
+[fg] frames=1615 dropped=0 quant=0.70 infer=3.50 fuse=0.33 outcopy=1.69 ms
+[fg] frames=1620 dropped=0 quant=0.67 infer=3.49 fuse=0.27 outcopy=1.62 ms
+[fg] frames=1625 dropped=0 quant=0.67 infer=3.49 fuse=0.28 outcopy=1.67 ms
+[fg] frames=1630 dropped=0 quant=0.70 infer=3.48 fuse=0.27 outcopy=1.66 ms
+[fg] frames=1635 dropped=0 quant=0.68 infer=3.48 fuse=0.30 outcopy=1.72 ms
+[fg] frames=1640 dropped=0 quant=0.70 infer=3.69 fuse=0.26 outcopy=1.90 ms
+[fg] frames=1645 dropped=0 quant=0.70 infer=3.50 fuse=0.33 outcopy=1.80 ms
+[fg] frames=1650 dropped=0 quant=0.70 infer=3.49 fuse=0.25 outcopy=1.70 ms
+[fg] frames=1655 dropped=0 quant=0.68 infer=3.47 fuse=0.26 outcopy=1.66 ms
+[fg] frames=1660 dropped=0 quant=0.68 infer=3.49 fuse=0.29 outcopy=1.64 ms
+[fg] frames=1665 dropped=0 quant=0.67 infer=3.48 fuse=0.32 outcopy=1.66 ms
+[fg] frames=1670 dropped=0 quant=0.69 infer=3.48 fuse=0.22 outcopy=1.60 ms
+[fg] frames=1675 dropped=0 quant=0.69 infer=3.49 fuse=0.30 outcopy=1.67 ms
+[fg] frames=1680 dropped=0 quant=0.68 infer=3.48 fuse=0.26 outcopy=1.66 ms
+[fg] frames=1685 dropped=0 quant=0.66 infer=3.49 fuse=0.30 outcopy=1.67 ms
+[fg] frames=1690 dropped=0 quant=0.68 infer=3.50 fuse=0.29 outcopy=1.66 ms
+[fg] frames=1695 dropped=0 quant=0.68 infer=3.50 fuse=0.36 outcopy=1.71 ms
+[fg] frames=1700 dropped=0 quant=0.68 infer=3.49 fuse=0.31 outcopy=1.68 ms
+[fg] frames=1705 dropped=0 quant=0.68 infer=3.52 fuse=0.29 outcopy=1.65 ms
+[fg] frames=1710 dropped=0 quant=0.67 infer=3.49 fuse=0.28 outcopy=1.64 ms
+[fg] frames=1715 dropped=0 quant=0.67 infer=3.49 fuse=0.30 outcopy=1.67 ms
+[fg] frames=1720 dropped=0 quant=0.69 infer=3.49 fuse=0.26 outcopy=1.73 ms
+[fg] frames=1725 dropped=0 quant=0.68 infer=3.65 fuse=0.26 outcopy=1.64 ms
+[fg] frames=1730 dropped=0 quant=0.67 infer=3.50 fuse=0.31 outcopy=1.66 ms
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] dumped fused early
+[fg] dumped fused 399360
+[fg] breakdown: total=6.18 sync=0.01 quant=6.17 infer=4.92
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.69 sync=0.01 quant=0.68 infer=3.97
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.65 sync=0.01 quant=0.64 infer=3.48
+[fg] frames=5 dropped=0 quant=1.76 infer=3.86 fuse=0.35 outcopy=2.29 ms
+[fg] frames=10 dropped=0 quant=0.67 infer=3.49 fuse=0.78 outcopy=5.83 ms
+[fg] dumped flow=12480
+[fg] frames=15 dropped=0 quant=0.66 infer=3.51 fuse=0.24 outcopy=14.61 ms
+[fg] frames=20 dropped=0 quant=0.68 infer=3.54 fuse=0.25 outcopy=10.11 ms
+[fg] frames=25 dropped=0 quant=0.67 infer=3.49 fuse=0.23 outcopy=15.10 ms
+[fg] frames=30 dropped=0 quant=0.67 infer=3.57 fuse=0.23 outcopy=9.77 ms
+[fg] frames=35 dropped=0 quant=0.66 infer=3.51 fuse=0.25 outcopy=13.02 ms
+[fg] frames=40 dropped=0 quant=0.66 infer=3.49 fuse=0.21 outcopy=14.43 ms
+[fg] frames=45 dropped=0 quant=0.73 infer=3.67 fuse=0.21 outcopy=9.76 ms
+[fg] frames=50 dropped=0 quant=0.66 infer=3.49 fuse=0.22 outcopy=12.50 ms
+[fg] frames=55 dropped=0 quant=0.67 infer=3.48 fuse=0.23 outcopy=14.62 ms
+[fg] frames=60 dropped=0 quant=0.66 infer=3.50 fuse=0.50 outcopy=12.49 ms
+[fg] frames=65 dropped=0 quant=0.65 infer=3.51 fuse=0.24 outcopy=10.38 ms
+[fg] frames=70 dropped=0 quant=0.66 infer=3.51 fuse=0.23 outcopy=14.54 ms
+[fg] frames=75 dropped=0 quant=0.67 infer=3.51 fuse=0.25 outcopy=10.58 ms
+[fg] frames=80 dropped=0 quant=0.66 infer=3.66 fuse=0.24 outcopy=14.29 ms
+[fg] frames=85 dropped=0 quant=0.68 infer=3.50 fuse=0.24 outcopy=10.72 ms
+[fg] frames=90 dropped=0 quant=0.66 infer=3.51 fuse=0.26 outcopy=14.16 ms
+[fg] frames=95 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=10.34 ms
+[fg] frames=100 dropped=0 quant=0.66 infer=3.48 fuse=0.24 outcopy=14.69 ms
+[fg] frames=105 dropped=0 quant=0.67 infer=3.49 fuse=0.24 outcopy=10.53 ms
+[fg] frames=110 dropped=0 quant=0.65 infer=3.49 fuse=0.21 outcopy=14.44 ms
+[fg] frames=115 dropped=0 quant=0.66 infer=3.65 fuse=0.26 outcopy=10.28 ms
+[fg] frames=120 dropped=0 quant=0.68 infer=3.51 fuse=0.22 outcopy=12.31 ms
+[fg] frames=125 dropped=0 quant=0.65 infer=3.49 fuse=0.23 outcopy=11.37 ms
+[fg] frames=130 dropped=0 quant=0.66 infer=3.51 fuse=0.22 outcopy=15.85 ms
+[fg] frames=135 dropped=0 quant=0.66 infer=3.51 fuse=0.24 outcopy=12.34 ms
+[fg] frames=140 dropped=0 quant=0.67 infer=3.51 fuse=0.24 outcopy=10.36 ms
+[fg] frames=145 dropped=0 quant=0.68 infer=3.48 fuse=0.23 outcopy=14.74 ms
+[fg] frames=150 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=10.23 ms
+[fg] frames=155 dropped=0 quant=0.67 infer=4.01 fuse=0.22 outcopy=14.13 ms
+[fg] frames=160 dropped=0 quant=0.67 infer=3.53 fuse=0.22 outcopy=10.48 ms
+[fg] frames=165 dropped=0 quant=0.71 infer=3.50 fuse=0.25 outcopy=12.26 ms
+[fg] frames=170 dropped=0 quant=0.67 infer=3.48 fuse=0.24 outcopy=11.27 ms
+[fg] frames=175 dropped=0 quant=0.67 infer=3.51 fuse=0.24 outcopy=13.72 ms
+[fg] frames=180 dropped=0 quant=1.02 infer=3.84 fuse=0.25 outcopy=13.98 ms
+[fg] frames=185 dropped=0 quant=0.68 infer=3.51 fuse=0.24 outcopy=10.33 ms
+[fg] frames=190 dropped=0 quant=0.91 infer=3.54 fuse=0.23 outcopy=14.30 ms
+[fg] frames=195 dropped=0 quant=0.68 infer=3.51 fuse=0.20 outcopy=10.49 ms
+[fg] frames=200 dropped=0 quant=0.67 infer=3.49 fuse=0.90 outcopy=14.95 ms
+[fg] frames=205 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=9.79 ms
+[fg] frames=210 dropped=0 quant=0.67 infer=3.54 fuse=0.24 outcopy=12.30 ms
+[fg] frames=215 dropped=0 quant=0.69 infer=3.48 fuse=0.24 outcopy=11.34 ms
+[fg] frames=220 dropped=0 quant=0.69 infer=3.50 fuse=0.24 outcopy=15.76 ms
+[fg] frames=225 dropped=0 quant=0.67 infer=3.66 fuse=0.24 outcopy=10.10 ms
+[fg] frames=230 dropped=0 quant=0.68 infer=3.50 fuse=0.25 outcopy=11.66 ms
+[fg] frames=235 dropped=0 quant=0.68 infer=3.50 fuse=0.24 outcopy=15.46 ms
+[fg] frames=240 dropped=0 quant=0.66 infer=3.51 fuse=0.25 outcopy=10.28 ms
+[fg] frames=245 dropped=0 quant=0.67 infer=3.49 fuse=0.25 outcopy=14.68 ms
+[fg] frames=250 dropped=0 quant=0.66 infer=3.48 fuse=0.24 outcopy=10.30 ms
+[fg] frames=255 dropped=0 quant=0.67 infer=3.50 fuse=0.23 outcopy=14.75 ms
+[fg] frames=260 dropped=0 quant=0.67 infer=3.66 fuse=0.36 outcopy=10.40 ms
+[fg] frames=265 dropped=0 quant=0.66 infer=3.49 fuse=0.24 outcopy=14.53 ms
+[fg] frames=270 dropped=0 quant=0.67 infer=3.52 fuse=0.23 outcopy=12.48 ms
+[fg] frames=275 dropped=0 quant=0.66 infer=3.50 fuse=0.24 outcopy=10.10 ms
+[fg] frames=280 dropped=0 quant=0.65 infer=3.50 fuse=0.23 outcopy=14.74 ms
+[fg] frames=285 dropped=0 quant=0.66 infer=3.52 fuse=0.25 outcopy=12.42 ms
+[fg] frames=290 dropped=0 quant=0.68 infer=3.51 fuse=0.24 outcopy=10.27 ms
+[fg] frames=295 dropped=0 quant=0.69 infer=3.50 fuse=0.23 outcopy=11.24 ms
+[fg] frames=300 dropped=0 quant=0.66 infer=3.50 fuse=0.23 outcopy=13.71 ms
+[fg] frames=305 dropped=0 quant=0.65 infer=3.50 fuse=0.23 outcopy=14.64 ms
+[fg] frames=310 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=10.28 ms
+[fg] frames=315 dropped=0 quant=0.66 infer=3.51 fuse=0.27 outcopy=14.62 ms
+[fg] frames=320 dropped=0 quant=0.66 infer=3.53 fuse=0.25 outcopy=10.41 ms
+[fg] frames=325 dropped=0 quant=0.67 infer=3.50 fuse=0.24 outcopy=13.06 ms
+[fg] frames=330 dropped=0 quant=0.66 infer=3.50 fuse=0.24 outcopy=11.14 ms
+[fg] frames=335 dropped=0 quant=0.69 infer=3.48 fuse=0.23 outcopy=15.36 ms
+[fg] frames=340 dropped=0 quant=0.68 infer=3.52 fuse=0.25 outcopy=10.20 ms
+[fg] frames=345 dropped=0 quant=0.65 infer=3.48 fuse=0.23 outcopy=14.68 ms
+[fg] frames=350 dropped=0 quant=0.68 infer=3.52 fuse=0.24 outcopy=10.33 ms
+[fg] frames=355 dropped=0 quant=0.69 infer=3.50 fuse=0.26 outcopy=12.39 ms
+[fg] frames=360 dropped=0 quant=0.66 infer=3.48 fuse=0.23 outcopy=14.72 ms
+[fg] frames=365 dropped=0 quant=0.67 infer=3.52 fuse=0.22 outcopy=10.28 ms
+[fg] frames=370 dropped=0 quant=0.66 infer=3.67 fuse=0.23 outcopy=14.46 ms
+[fg] frames=375 dropped=0 quant=0.67 infer=3.50 fuse=0.23 outcopy=10.46 ms
+[fg] frames=380 dropped=0 quant=0.66 infer=3.47 fuse=0.23 outcopy=14.53 ms
+[fg] frames=385 dropped=0 quant=0.67 infer=3.51 fuse=0.25 outcopy=10.28 ms
+[fg] frames=390 dropped=0 quant=0.67 infer=3.49 fuse=0.24 outcopy=14.68 ms
+[fg] frames=395 dropped=0 quant=0.66 infer=3.51 fuse=0.25 outcopy=10.35 ms
+[fg] frames=400 dropped=0 quant=0.65 infer=3.53 fuse=0.29 outcopy=14.58 ms
+[fg] frames=405 dropped=0 quant=0.68 infer=3.48 fuse=0.24 outcopy=10.27 ms
+[fg] frames=410 dropped=0 quant=0.67 infer=3.49 fuse=0.26 outcopy=14.70 ms
+[fg] frames=415 dropped=0 quant=0.68 infer=3.51 fuse=0.24 outcopy=11.61 ms
+[fg] frames=420 dropped=0 quant=0.67 infer=3.51 fuse=0.68 outcopy=11.16 ms
+[fg] loading QNN...
+[QNN2]  <W> Initializing HtpProvider
+[QNN2]  <W> m_CFBCallbackInfoObj is not initialized, return emptyList
+[fg] QNN ready
+[fuse] initialized (416x240 max)
+[fg] GPU fuse ready
+[fg] listening on /var/home/armada/.cache/framegen/framegen.sock
+[fg] client connected
+[fg] incoming fd=27 (cached=-1)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] dumped fused early
+[fg] dumped fused 399360
+[fg] breakdown: total=1.44 sync=0.01 quant=1.44 infer=5.13
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=4.05 sync=0.01 quant=4.04 infer=3.74
+[fg] incoming fd=27 (cached=27)
+[fg] input fd sizes cur=430080 priv=399360 (expect 399360)
+[fg] Fuse::Run ret=1 prev=416x240
+[fg] breakdown: total=0.81 sync=0.01 quant=0.80 infer=3.57
+[fg] frames=5 dropped=0 quant=1.54 infer=3.90 fuse=0.88 outcopy=2.95 ms
+[fg] frames=10 dropped=0 quant=0.73 infer=3.61 fuse=1.49 outcopy=3.00 ms
+[fg] dumped flow=12480
+[fg] frames=15 dropped=0 quant=0.69 infer=3.52 fuse=1.68 outcopy=3.62 ms
+[fg] frames=20 dropped=0 quant=0.70 infer=3.51 fuse=1.56 outcopy=3.10 ms
+[fg] frames=25 dropped=0 quant=0.71 infer=3.54 fuse=1.49 outcopy=2.97 ms
+[fg] frames=30 dropped=0 quant=0.69 infer=3.54 fuse=1.98 outcopy=3.47 ms
+[fg] frames=35 dropped=0 quant=0.68 infer=3.52 fuse=1.59 outcopy=3.06 ms
+[fg] frames=40 dropped=0 quant=0.69 infer=3.57 fuse=1.50 outcopy=3.02 ms
+[fg] frames=45 dropped=0 quant=0.83 infer=3.56 fuse=1.53 outcopy=3.11 ms
+[fg] frames=50 dropped=0 quant=0.69 infer=3.51 fuse=1.62 outcopy=3.14 ms
+[fg] frames=55 dropped=0 quant=0.69 infer=3.53 fuse=1.52 outcopy=3.08 ms
+[fg] frames=60 dropped=0 quant=0.72 infer=3.80 fuse=1.15 outcopy=2.90 ms
+[fg] frames=65 dropped=0 quant=0.70 infer=4.06 fuse=1.33 outcopy=2.97 ms
+[fg] frames=70 dropped=0 quant=1.01 infer=3.88 fuse=0.98 outcopy=2.48 ms
+[fg] frames=75 dropped=0 quant=1.62 infer=4.46 fuse=0.54 outcopy=2.05 ms
+[fg] frames=80 dropped=0 quant=0.80 infer=3.88 fuse=1.83 outcopy=3.37 ms
+[fg] frames=85 dropped=0 quant=1.15 infer=3.95 fuse=1.64 outcopy=3.29 ms
+[fg] frames=90 dropped=0 quant=0.79 infer=3.97 fuse=1.46 outcopy=3.12 ms
+[fg] frames=95 dropped=0 quant=1.24 infer=3.93 fuse=1.77 outcopy=3.48 ms
+[fg] frames=100 dropped=0 quant=1.08 infer=4.68 fuse=1.31 outcopy=2.93 ms
+[fg] frames=105 dropped=0 quant=1.45 infer=3.73 fuse=1.33 outcopy=3.10 ms
+[fg] frames=110 dropped=0 quant=1.17 infer=3.92 fuse=2.08 outcopy=3.79 ms
+[fg] frames=115 dropped=0 quant=1.07 infer=3.63 fuse=1.49 outcopy=3.59 ms
+[fg] frames=120 dropped=0 quant=0.71 infer=4.03 fuse=1.74 outcopy=3.35 ms
+[fg] frames=125 dropped=0 quant=0.82 infer=3.59 fuse=1.50 outcopy=3.16 ms
+[fg] frames=130 dropped=0 quant=0.71 infer=3.74 fuse=2.53 outcopy=4.08 ms
+[fg] frames=135 dropped=0 quant=0.74 infer=4.79 fuse=1.01 outcopy=2.65 ms
+[fg] frames=140 dropped=0 quant=1.13 infer=3.86 fuse=1.10 outcopy=2.72 ms
+[fg] frames=145 dropped=0 quant=1.19 infer=3.94 fuse=1.15 outcopy=3.26 ms
+[fg] frames=150 dropped=0 quant=0.74 infer=3.94 fuse=1.35 outcopy=3.40 ms
+[fg] frames=155 dropped=0 quant=0.75 infer=3.76 fuse=1.17 outcopy=2.82 ms
+[fg] frames=160 dropped=0 quant=1.33 infer=4.02 fuse=0.97 outcopy=2.72 ms
+[fg] frames=165 dropped=0 quant=0.78 infer=3.84 fuse=1.93 outcopy=3.75 ms
+[fg] frames=170 dropped=0 quant=0.78 infer=3.57 fuse=1.38 outcopy=2.94 ms
+[fg] frames=175 dropped=0 quant=0.82 infer=4.40 fuse=1.04 outcopy=2.97 ms
+[fg] frames=180 dropped=0 quant=0.69 infer=3.73 fuse=1.65 outcopy=3.88 ms
+[fg] frames=185 dropped=0 quant=0.73 infer=4.12 fuse=1.19 outcopy=2.90 ms
+[fg] frames=190 dropped=0 quant=0.70 infer=3.57 fuse=1.60 outcopy=4.03 ms
+[fg] frames=195 dropped=0 quant=1.04 infer=3.88 fuse=0.96 outcopy=2.96 ms
+[fg] frames=200 dropped=0 quant=0.99 infer=3.62 fuse=1.53 outcopy=3.13 ms
+[fg] frames=205 dropped=0 quant=0.81 infer=3.79 fuse=1.04 outcopy=2.65 ms
+[fg] frames=210 dropped=0 quant=0.95 infer=3.78 fuse=1.23 outcopy=2.82 ms
+[fg] frames=215 dropped=0 quant=0.76 infer=3.85 fuse=1.76 outcopy=3.49 ms
+[fg] frames=220 dropped=0 quant=0.94 infer=4.40 fuse=1.44 outcopy=3.14 ms
+[fg] frames=225 dropped=0 quant=0.94 infer=3.86 fuse=1.22 outcopy=2.77 ms
+[fg] frames=230 dropped=0 quant=0.97 infer=3.71 fuse=1.06 outcopy=2.83 ms
+[fg] frames=235 dropped=0 quant=1.36 infer=3.75 fuse=1.11 outcopy=2.70 ms
+[fg] frames=240 dropped=0 quant=0.75 infer=3.56 fuse=1.61 outcopy=3.42 ms
+[fg] frames=245 dropped=0 quant=1.96 infer=3.81 fuse=1.01 outcopy=2.55 ms
+[fg] frames=250 dropped=0 quant=0.81 infer=3.95 fuse=1.26 outcopy=2.94 ms
+[fg] frames=255 dropped=0 quant=1.31 infer=4.49 fuse=0.96 outcopy=2.51 ms
+[fg] frames=260 dropped=0 quant=0.97 infer=3.63 fuse=2.37 outcopy=3.92 ms
+[fg] frames=265 dropped=0 quant=0.75 infer=3.70 fuse=1.52 outcopy=3.07 ms
+[fg] frames=270 dropped=0 quant=0.78 infer=3.57 fuse=1.94 outcopy=3.57 ms
+[fg] frames=275 dropped=0 quant=2.67 infer=3.63 fuse=2.02 outcopy=4.44 ms
+[fg] frames=280 dropped=0 quant=0.79 infer=3.67 fuse=2.60 outcopy=4.42 ms
+[fg] frames=285 dropped=0 quant=0.73 infer=3.64 fuse=1.39 outcopy=3.01 ms
+[fg] frames=290 dropped=0 quant=0.77 infer=3.96 fuse=2.09 outcopy=3.77 ms
+[fg] frames=295 dropped=0 quant=0.76 infer=3.80 fuse=1.56 outcopy=3.36 ms
+[fg] frames=300 dropped=0 quant=0.71 infer=3.58 fuse=2.42 outcopy=4.15 ms
+[fg] frames=305 dropped=0 quant=0.74 infer=3.60 fuse=1.70 outcopy=3.24 ms
+[fg] frames=310 dropped=0 quant=1.22 infer=3.82 fuse=1.28 outcopy=2.97 ms
+[fg] frames=315 dropped=0 quant=0.71 infer=3.64 fuse=2.36 outcopy=3.96 ms
+[fg] frames=320 dropped=0 quant=0.71 infer=3.59 fuse=1.82 outcopy=3.33 ms
+[fg] frames=325 dropped=0 quant=0.92 infer=3.61 fuse=1.38 outcopy=2.99 ms
+[fg] frames=330 dropped=0 quant=0.97 infer=3.81 fuse=1.39 outcopy=3.40 ms
+[fg] frames=335 dropped=0 quant=0.70 infer=3.52 fuse=1.47 outcopy=2.97 ms
+[fg] frames=340 dropped=0 quant=0.72 infer=3.54 fuse=1.40 outcopy=2.88 ms
+[fg] frames=345 dropped=0 quant=0.70 infer=3.57 fuse=2.03 outcopy=3.53 ms
+[fg] frames=350 dropped=0 quant=0.71 infer=3.99 fuse=1.08 outcopy=2.59 ms
+[fg] frames=355 dropped=0 quant=0.69 infer=3.53 fuse=1.69 outcopy=3.18 ms
+[fg] frames=360 dropped=0 quant=0.70 infer=3.55 fuse=1.43 outcopy=2.99 ms
+[fg] frames=365 dropped=0 quant=0.70 infer=3.77 fuse=1.08 outcopy=2.54 ms
+[fg] frames=370 dropped=0 quant=2.01 infer=3.52 fuse=1.34 outcopy=2.85 ms
+[fg] frames=375 dropped=0 quant=0.68 infer=3.56 fuse=1.51 outcopy=3.08 ms
+[fg] frames=380 dropped=0 quant=0.69 infer=4.25 fuse=1.90 outcopy=3.46 ms
+[fg] frames=385 dropped=0 quant=0.74 infer=3.55 fuse=1.12 outcopy=3.04 ms
+[fg] frames=390 dropped=0 quant=0.68 infer=3.54 fuse=1.55 outcopy=3.00 ms
+[fg] frames=395 dropped=0 quant=0.74 infer=3.58 fuse=1.40 outcopy=2.93 ms
+[fg] frames=400 dropped=0 quant=0.69 infer=3.55 fuse=1.30 outcopy=2.76 ms
+[fg] frames=405 dropped=0 quant=0.69 infer=3.52 fuse=1.41 outcopy=2.89 ms
+[fg] frames=410 dropped=0 quant=0.69 infer=3.54 fuse=1.39 outcopy=2.88 ms
+[fg] frames=415 dropped=0 quant=0.71 infer=3.50 fuse=1.21 outcopy=2.64 ms
+[fg] frames=420 dropped=0 quant=0.75 infer=3.53 fuse=1.41 outcopy=2.88 ms
+[fg] frames=425 dropped=0 quant=0.75 infer=3.74 fuse=1.42 outcopy=2.87 ms
+[fg] frames=430 dropped=0 quant=0.69 infer=3.53 fuse=1.49 outcopy=2.95 ms
+[fg] frames=435 dropped=0 quant=0.68 infer=3.53 fuse=1.37 outcopy=2.83 ms
+[fg] frames=440 dropped=0 quant=0.70 infer=3.59 fuse=1.42 outcopy=2.93 ms
+[fg] frames=445 dropped=0 quant=0.71 infer=3.55 fuse=1.16 outcopy=2.61 ms
+[fg] frames=450 dropped=0 quant=0.69 infer=3.52 fuse=1.84 outcopy=3.28 ms
+[fg] frames=455 dropped=0 quant=0.68 infer=3.52 fuse=1.48 outcopy=2.94 ms
+[fg] frames=460 dropped=0 quant=0.72 infer=3.53 fuse=1.44 outcopy=2.90 ms
+[fg] frames=465 dropped=0 quant=0.70 infer=3.51 fuse=1.51 outcopy=2.97 ms
+[fg] frames=470 dropped=0 quant=0.70 infer=3.51 fuse=1.46 outcopy=2.90 ms
+[fg] frames=475 dropped=0 quant=0.69 infer=3.55 fuse=1.47 outcopy=2.93 ms
+[fg] frames=480 dropped=0 quant=0.68 infer=3.54 fuse=1.49 outcopy=3.02 ms
+[fg] frames=485 dropped=0 quant=0.69 infer=3.54 fuse=1.49 outcopy=3.02 ms
+[fg] frames=490 dropped=0 quant=0.69 infer=3.52 fuse=1.55 outcopy=3.05 ms
+[fg] frames=495 dropped=0 quant=0.68 infer=3.53 fuse=1.43 outcopy=2.89 ms
+[fg] frames=500 dropped=0 quant=0.68 infer=3.53 fuse=1.80 outcopy=3.23 ms
+[fg] frames=505 dropped=0 quant=0.69 infer=3.53 fuse=1.45 outcopy=2.86 ms
+[fg] frames=510 dropped=0 quant=0.67 infer=3.53 fuse=1.43 outcopy=2.83 ms
+[fg] frames=515 dropped=0 quant=0.72 infer=3.58 fuse=1.38 outcopy=2.86 ms
+[fg] frames=520 dropped=0 quant=1.11 infer=3.54 fuse=1.20 outcopy=2.60 ms
+[fg] frames=525 dropped=0 quant=0.70 infer=3.54 fuse=1.46 outcopy=2.88 ms
+[fg] frames=530 dropped=0 quant=0.70 infer=3.53 fuse=1.58 outcopy=3.01 ms
+[fg] frames=535 dropped=0 quant=0.68 infer=3.57 fuse=1.48 outcopy=2.89 ms
+[fg] frames=540 dropped=0 quant=0.70 infer=3.52 fuse=1.47 outcopy=2.89 ms
+[fg] frames=545 dropped=0 quant=0.69 infer=3.51 fuse=1.49 outcopy=2.94 ms
+[fg] frames=550 dropped=0 quant=0.68 infer=3.81 fuse=1.12 outcopy=2.53 ms
+[fg] frames=555 dropped=0 quant=0.69 infer=3.55 fuse=1.39 outcopy=2.79 ms
+[fg] frames=560 dropped=0 quant=0.68 infer=3.53 fuse=1.41 outcopy=2.83 ms
+[fg] frames=565 dropped=0 quant=0.72 infer=3.55 fuse=1.66 outcopy=3.17 ms
+[fg] frames=570 dropped=0 quant=0.69 infer=3.70 fuse=1.54 outcopy=3.11 ms
+[fg] frames=575 dropped=0 quant=0.82 infer=3.53 fuse=1.37 outcopy=2.81 ms
+[fg] frames=580 dropped=0 quant=0.68 infer=3.57 fuse=1.38 outcopy=2.80 ms
+[fg] frames=585 dropped=0 quant=0.69 infer=3.52 fuse=1.46 outcopy=2.87 ms
+[fg] frames=590 dropped=0 quant=0.69 infer=3.52 fuse=1.48 outcopy=2.89 ms
+[fg] frames=595 dropped=0 quant=0.68 infer=3.53 fuse=1.41 outcopy=2.83 ms
+[fg] frames=600 dropped=0 quant=0.69 infer=3.55 fuse=1.37 outcopy=2.83 ms
+[fg] frames=605 dropped=0 quant=0.68 infer=3.52 fuse=1.43 outcopy=2.88 ms
+[fg] frames=610 dropped=0 quant=0.72 infer=3.53 fuse=1.52 outcopy=2.97 ms
+[fg] frames=615 dropped=0 quant=0.70 infer=3.50 fuse=1.52 outcopy=2.94 ms
+[fg] frames=620 dropped=0 quant=0.68 infer=3.53 fuse=1.54 outcopy=2.95 ms
+[fg] frames=625 dropped=0 quant=0.67 infer=3.53 fuse=1.60 outcopy=3.01 ms
+[fg] frames=630 dropped=0 quant=0.68 infer=3.53 fuse=1.82 outcopy=3.35 ms
+[fg] frames=635 dropped=0 quant=0.68 infer=3.56 fuse=1.51 outcopy=2.92 ms
+[fg] frames=640 dropped=0 quant=0.67 infer=3.55 fuse=1.59 outcopy=3.00 ms
+[fg] frames=645 dropped=0 quant=0.69 infer=3.55 fuse=1.53 outcopy=2.94 ms
+[fg] frames=650 dropped=0 quant=0.74 infer=3.63 fuse=1.43 outcopy=2.86 ms
+[fg] frames=655 dropped=0 quant=0.69 infer=3.54 fuse=1.56 outcopy=2.97 ms
+[fg] frames=660 dropped=0 quant=0.70 infer=3.53 fuse=1.54 outcopy=2.94 ms
+[fg] frames=665 dropped=0 quant=0.69 infer=3.52 fuse=1.54 outcopy=2.95 ms
+[fg] frames=670 dropped=0 quant=0.84 infer=3.53 fuse=1.33 outcopy=2.74 ms
+[fg] frames=675 dropped=0 quant=0.71 infer=3.55 fuse=1.48 outcopy=2.89 ms
+[fg] frames=680 dropped=0 quant=0.69 infer=3.52 fuse=1.48 outcopy=2.89 ms
+[fg] frames=685 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.97 ms
+[fg] frames=690 dropped=0 quant=0.71 infer=3.52 fuse=1.58 outcopy=3.00 ms
+[fg] frames=695 dropped=0 quant=0.70 infer=3.53 fuse=1.57 outcopy=2.99 ms
+[fg] frames=700 dropped=0 quant=0.67 infer=3.53 fuse=1.58 outcopy=2.98 ms
+[fg] frames=705 dropped=0 quant=0.68 infer=3.50 fuse=1.60 outcopy=3.01 ms
+[fg] frames=710 dropped=0 quant=0.69 infer=3.56 fuse=1.59 outcopy=3.00 ms
+[fg] frames=715 dropped=0 quant=0.69 infer=3.51 fuse=1.61 outcopy=3.05 ms
+[fg] frames=720 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.99 ms
+[fg] frames=725 dropped=0 quant=0.69 infer=3.54 fuse=1.56 outcopy=3.04 ms
+[fg] frames=730 dropped=0 quant=0.78 infer=3.53 fuse=1.56 outcopy=2.97 ms
+[fg] frames=735 dropped=0 quant=0.70 infer=3.55 fuse=1.52 outcopy=2.92 ms
+[fg] frames=740 dropped=0 quant=0.69 infer=3.51 fuse=1.48 outcopy=2.90 ms
+[fg] frames=745 dropped=0 quant=0.70 infer=3.54 fuse=1.47 outcopy=2.89 ms
+[fg] frames=750 dropped=0 quant=0.72 infer=3.55 fuse=1.27 outcopy=2.89 ms
+[fg] frames=755 dropped=0 quant=0.71 infer=3.69 fuse=1.25 outcopy=2.81 ms
+[fg] frames=760 dropped=0 quant=0.67 infer=3.54 fuse=1.57 outcopy=3.03 ms
+[fg] frames=765 dropped=0 quant=0.72 infer=3.55 fuse=1.19 outcopy=2.65 ms
+[fg] frames=770 dropped=0 quant=0.72 infer=3.53 fuse=1.50 outcopy=2.91 ms
+[fg] frames=775 dropped=0 quant=0.68 infer=3.53 fuse=1.56 outcopy=2.96 ms
+[fg] frames=780 dropped=0 quant=0.69 infer=3.53 fuse=1.62 outcopy=3.03 ms
+[fg] frames=785 dropped=0 quant=0.98 infer=3.55 fuse=1.27 outcopy=2.67 ms
+[fg] frames=790 dropped=0 quant=0.69 infer=3.54 fuse=1.57 outcopy=3.01 ms
+[fg] frames=795 dropped=0 quant=0.69 infer=3.53 fuse=1.57 outcopy=2.97 ms
+[fg] frames=800 dropped=0 quant=0.68 infer=3.56 fuse=1.55 outcopy=2.96 ms
+[fg] frames=805 dropped=0 quant=0.68 infer=3.56 fuse=1.55 outcopy=2.98 ms
+[fg] frames=810 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=815 dropped=0 quant=0.68 infer=3.52 fuse=1.62 outcopy=3.03 ms
+[fg] frames=820 dropped=0 quant=0.70 infer=3.53 fuse=1.55 outcopy=2.95 ms
+[fg] frames=825 dropped=0 quant=0.69 infer=3.53 fuse=1.58 outcopy=2.99 ms
+[fg] frames=830 dropped=0 quant=0.69 infer=3.54 fuse=1.59 outcopy=3.00 ms
+[fg] frames=835 dropped=0 quant=0.67 infer=3.53 fuse=1.62 outcopy=3.01 ms
+[fg] frames=840 dropped=0 quant=0.69 infer=3.53 fuse=1.56 outcopy=3.01 ms
+[fg] frames=845 dropped=0 quant=0.70 infer=3.55 fuse=1.57 outcopy=2.99 ms
+[fg] frames=850 dropped=0 quant=0.69 infer=3.51 fuse=1.64 outcopy=3.04 ms
+[fg] frames=855 dropped=0 quant=0.68 infer=3.53 fuse=1.57 outcopy=2.96 ms
+[fg] frames=860 dropped=0 quant=0.67 infer=3.53 fuse=1.64 outcopy=3.05 ms
+[fg] frames=865 dropped=0 quant=0.69 infer=3.53 fuse=1.59 outcopy=3.00 ms
+[fg] frames=870 dropped=0 quant=0.71 infer=3.54 fuse=1.25 outcopy=2.72 ms
+[fg] frames=875 dropped=0 quant=0.70 infer=3.55 fuse=1.60 outcopy=3.00 ms
+[fg] frames=880 dropped=0 quant=0.67 infer=3.53 fuse=1.61 outcopy=3.01 ms
+[fg] frames=885 dropped=0 quant=0.69 infer=3.54 fuse=1.56 outcopy=2.96 ms
+[fg] frames=890 dropped=0 quant=0.69 infer=3.53 fuse=1.63 outcopy=3.05 ms
+[fg] frames=895 dropped=0 quant=0.68 infer=3.52 fuse=1.64 outcopy=3.07 ms
+[fg] frames=900 dropped=0 quant=1.07 infer=3.55 fuse=1.20 outcopy=2.60 ms
+[fg] frames=905 dropped=0 quant=0.68 infer=3.53 fuse=1.65 outcopy=3.05 ms
+[fg] frames=910 dropped=0 quant=0.69 infer=3.53 fuse=1.54 outcopy=2.94 ms
+[fg] frames=915 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=920 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.98 ms
+[fg] frames=925 dropped=0 quant=0.68 infer=3.53 fuse=1.63 outcopy=3.06 ms
+[fg] frames=930 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=935 dropped=0 quant=0.69 infer=3.53 fuse=1.50 outcopy=2.91 ms
+[fg] frames=940 dropped=0 quant=0.69 infer=3.53 fuse=1.52 outcopy=2.91 ms
+[fg] frames=945 dropped=0 quant=0.70 infer=3.53 fuse=1.50 outcopy=2.91 ms
+[fg] frames=950 dropped=0 quant=0.69 infer=3.53 fuse=1.48 outcopy=2.89 ms
+[fg] frames=955 dropped=0 quant=0.69 infer=3.53 fuse=1.49 outcopy=2.90 ms
+[fg] frames=960 dropped=0 quant=0.68 infer=3.52 fuse=1.53 outcopy=2.97 ms
+[fg] frames=965 dropped=0 quant=0.68 infer=3.53 fuse=1.59 outcopy=3.02 ms
+[fg] frames=970 dropped=0 quant=0.68 infer=3.53 fuse=1.62 outcopy=3.02 ms
+[fg] frames=975 dropped=0 quant=0.69 infer=3.52 fuse=1.62 outcopy=3.02 ms
+[fg] frames=980 dropped=0 quant=0.69 infer=3.53 fuse=1.57 outcopy=2.98 ms
+[fg] frames=985 dropped=0 quant=0.67 infer=3.53 fuse=1.59 outcopy=3.00 ms
+[fg] frames=990 dropped=0 quant=0.69 infer=3.52 fuse=1.46 outcopy=2.88 ms
+[fg] frames=995 dropped=0 quant=0.68 infer=3.54 fuse=1.56 outcopy=2.95 ms
+[fg] frames=1000 dropped=0 quant=0.69 infer=3.54 fuse=1.59 outcopy=3.02 ms
+[fg] frames=1005 dropped=0 quant=0.68 infer=3.53 fuse=1.64 outcopy=3.08 ms
+[fg] frames=1010 dropped=0 quant=0.74 infer=3.71 fuse=1.41 outcopy=3.02 ms
+[fg] frames=1015 dropped=0 quant=0.71 infer=3.51 fuse=1.68 outcopy=3.13 ms
+[fg] frames=1020 dropped=0 quant=0.68 infer=3.54 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1025 dropped=0 quant=0.68 infer=3.52 fuse=1.61 outcopy=3.02 ms
+[fg] frames=1030 dropped=0 quant=0.68 infer=3.52 fuse=1.53 outcopy=2.96 ms
+[fg] frames=1035 dropped=0 quant=0.67 infer=3.53 fuse=1.72 outcopy=3.14 ms
+[fg] frames=1040 dropped=0 quant=0.69 infer=3.53 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1045 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.00 ms
+[fg] frames=1050 dropped=0 quant=0.69 infer=3.53 fuse=1.51 outcopy=2.92 ms
+[fg] frames=1055 dropped=0 quant=0.69 infer=3.53 fuse=1.58 outcopy=2.98 ms
+[fg] frames=1060 dropped=0 quant=0.69 infer=3.54 fuse=1.60 outcopy=3.00 ms
+[fg] frames=1065 dropped=0 quant=0.70 infer=3.53 fuse=1.59 outcopy=3.00 ms
+[fg] frames=1070 dropped=0 quant=0.68 infer=3.53 fuse=1.60 outcopy=3.01 ms
+[fg] frames=1075 dropped=0 quant=0.69 infer=3.51 fuse=1.60 outcopy=3.01 ms
+[fg] frames=1080 dropped=0 quant=0.69 infer=3.51 fuse=1.57 outcopy=3.03 ms
+[fg] frames=1085 dropped=0 quant=1.05 infer=3.53 fuse=1.27 outcopy=2.69 ms
+[fg] frames=1090 dropped=0 quant=0.69 infer=3.51 fuse=1.54 outcopy=3.03 ms
+[fg] frames=1095 dropped=0 quant=0.68 infer=3.51 fuse=1.59 outcopy=3.00 ms
+[fg] frames=1100 dropped=0 quant=0.69 infer=3.54 fuse=1.55 outcopy=2.96 ms
+[fg] frames=1105 dropped=0 quant=0.69 infer=3.53 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1110 dropped=0 quant=0.71 infer=3.53 fuse=1.59 outcopy=3.04 ms
+[fg] frames=1115 dropped=0 quant=0.68 infer=3.51 fuse=1.57 outcopy=2.98 ms
+[fg] frames=1120 dropped=0 quant=0.68 infer=3.52 fuse=1.54 outcopy=2.97 ms
+[fg] frames=1125 dropped=0 quant=0.69 infer=3.53 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1130 dropped=0 quant=0.68 infer=3.53 fuse=1.79 outcopy=3.19 ms
+[fg] frames=1135 dropped=0 quant=0.69 infer=3.51 fuse=1.55 outcopy=2.96 ms
+[fg] frames=1140 dropped=0 quant=0.69 infer=3.51 fuse=1.58 outcopy=2.99 ms
+[fg] frames=1145 dropped=0 quant=0.69 infer=3.53 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1150 dropped=0 quant=0.70 infer=3.53 fuse=1.44 outcopy=2.83 ms
+[fg] frames=1155 dropped=0 quant=0.69 infer=3.51 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1160 dropped=0 quant=0.68 infer=3.54 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1165 dropped=0 quant=0.69 infer=3.52 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1170 dropped=0 quant=0.69 infer=3.55 fuse=1.56 outcopy=2.98 ms
+[fg] frames=1175 dropped=0 quant=0.69 infer=3.54 fuse=1.56 outcopy=2.99 ms
+[fg] frames=1180 dropped=0 quant=0.69 infer=3.52 fuse=1.59 outcopy=3.00 ms
+[fg] frames=1185 dropped=0 quant=0.68 infer=3.50 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1190 dropped=0 quant=0.68 infer=3.52 fuse=1.53 outcopy=2.95 ms
+[fg] frames=1195 dropped=0 quant=0.67 infer=3.54 fuse=1.51 outcopy=2.95 ms
+[fg] frames=1200 dropped=0 quant=0.68 infer=3.52 fuse=1.66 outcopy=3.09 ms
+[fg] frames=1205 dropped=0 quant=0.69 infer=3.53 fuse=1.45 outcopy=2.88 ms
+[fg] frames=1210 dropped=0 quant=0.71 infer=3.51 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1215 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=1220 dropped=0 quant=0.68 infer=3.55 fuse=1.51 outcopy=2.92 ms
+[fg] frames=1225 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1230 dropped=0 quant=0.68 infer=3.55 fuse=1.49 outcopy=2.96 ms
+[fg] frames=1235 dropped=0 quant=0.68 infer=3.55 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1240 dropped=0 quant=0.71 infer=3.52 fuse=1.45 outcopy=2.88 ms
+[fg] frames=1245 dropped=0 quant=0.68 infer=3.52 fuse=1.50 outcopy=2.91 ms
+[fg] frames=1250 dropped=0 quant=0.69 infer=3.52 fuse=1.44 outcopy=2.84 ms
+[fg] frames=1255 dropped=0 quant=0.69 infer=3.55 fuse=1.43 outcopy=2.84 ms
+[fg] frames=1260 dropped=0 quant=0.69 infer=3.51 fuse=1.51 outcopy=2.91 ms
+[fg] frames=1265 dropped=0 quant=0.68 infer=3.54 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1270 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.98 ms
+[fg] frames=1275 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=1280 dropped=0 quant=0.68 infer=3.51 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1285 dropped=0 quant=0.68 infer=3.53 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1290 dropped=0 quant=0.69 infer=3.54 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1295 dropped=0 quant=0.67 infer=3.55 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1300 dropped=0 quant=0.68 infer=3.52 fuse=1.50 outcopy=2.91 ms
+[fg] frames=1305 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.97 ms
+[fg] frames=1310 dropped=0 quant=0.69 infer=3.52 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1315 dropped=0 quant=0.71 infer=3.52 fuse=1.58 outcopy=3.01 ms
+[fg] frames=1320 dropped=0 quant=0.69 infer=3.54 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1325 dropped=0 quant=0.69 infer=3.51 fuse=1.81 outcopy=3.25 ms
+[fg] frames=1330 dropped=0 quant=0.69 infer=4.05 fuse=1.20 outcopy=2.63 ms
+[fg] frames=1335 dropped=0 quant=0.69 infer=3.52 fuse=1.48 outcopy=2.88 ms
+[fg] frames=1340 dropped=0 quant=0.69 infer=3.52 fuse=1.46 outcopy=2.86 ms
+[fg] frames=1345 dropped=0 quant=0.69 infer=3.51 fuse=1.41 outcopy=2.81 ms
+[fg] frames=1350 dropped=0 quant=0.69 infer=3.53 fuse=1.52 outcopy=2.98 ms
+[fg] frames=1355 dropped=0 quant=0.69 infer=3.52 fuse=1.54 outcopy=2.96 ms
+[fg] frames=1360 dropped=0 quant=0.67 infer=3.54 fuse=1.55 outcopy=2.94 ms
+[fg] frames=1365 dropped=0 quant=0.70 infer=3.54 fuse=1.28 outcopy=2.66 ms
+[fg] frames=1370 dropped=0 quant=0.69 infer=3.62 fuse=1.46 outcopy=2.87 ms
+[fg] frames=1375 dropped=0 quant=0.68 infer=3.55 fuse=1.50 outcopy=2.92 ms
+[fg] frames=1380 dropped=0 quant=0.69 infer=3.51 fuse=1.57 outcopy=2.96 ms
+[fg] frames=1385 dropped=0 quant=0.69 infer=3.52 fuse=1.54 outcopy=2.96 ms
+[fg] frames=1390 dropped=0 quant=0.68 infer=3.54 fuse=1.58 outcopy=2.98 ms
+[fg] frames=1395 dropped=0 quant=0.68 infer=3.51 fuse=1.60 outcopy=3.02 ms
+[fg] frames=1400 dropped=0 quant=0.68 infer=3.52 fuse=1.57 outcopy=2.98 ms
+[fg] frames=1405 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.97 ms
+[fg] frames=1410 dropped=0 quant=0.68 infer=3.51 fuse=1.61 outcopy=3.01 ms
+[fg] frames=1415 dropped=0 quant=0.68 infer=3.52 fuse=1.67 outcopy=3.06 ms
+[fg] frames=1420 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.95 ms
+[fg] frames=1425 dropped=0 quant=0.69 infer=3.52 fuse=1.50 outcopy=2.92 ms
+[fg] frames=1430 dropped=0 quant=0.68 infer=3.51 fuse=1.59 outcopy=3.01 ms
+[fg] frames=1435 dropped=0 quant=0.68 infer=3.54 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1440 dropped=0 quant=0.68 infer=3.54 fuse=1.46 outcopy=2.87 ms
+[fg] frames=1445 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.98 ms
+[fg] frames=1450 dropped=0 quant=0.68 infer=3.52 fuse=1.55 outcopy=2.95 ms
+[fg] frames=1455 dropped=0 quant=0.68 infer=3.51 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1460 dropped=0 quant=0.68 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1465 dropped=0 quant=0.68 infer=3.54 fuse=1.61 outcopy=3.01 ms
+[fg] frames=1470 dropped=0 quant=0.68 infer=3.72 fuse=1.38 outcopy=2.85 ms
+[fg] frames=1475 dropped=0 quant=0.70 infer=3.52 fuse=1.48 outcopy=2.89 ms
+[fg] frames=1480 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.00 ms
+[fg] frames=1485 dropped=0 quant=0.68 infer=3.52 fuse=1.62 outcopy=3.01 ms
+[fg] frames=1490 dropped=0 quant=0.67 infer=3.53 fuse=1.59 outcopy=2.99 ms
+[fg] frames=1495 dropped=0 quant=0.68 infer=3.54 fuse=1.61 outcopy=3.01 ms
+[fg] frames=1500 dropped=0 quant=0.68 infer=3.53 fuse=1.52 outcopy=2.92 ms
+[fg] frames=1505 dropped=0 quant=0.67 infer=3.54 fuse=1.61 outcopy=3.04 ms
+[fg] frames=1510 dropped=0 quant=0.70 infer=3.53 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1515 dropped=0 quant=0.69 infer=3.70 fuse=1.40 outcopy=2.81 ms
+[fg] frames=1520 dropped=0 quant=0.71 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1525 dropped=0 quant=0.68 infer=3.52 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1530 dropped=0 quant=0.68 infer=3.52 fuse=1.58 outcopy=2.99 ms
+[fg] frames=1535 dropped=0 quant=0.68 infer=3.53 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1540 dropped=0 quant=0.67 infer=3.55 fuse=1.57 outcopy=2.97 ms
+[fg] frames=1545 dropped=0 quant=0.68 infer=3.54 fuse=1.52 outcopy=2.93 ms
+[fg] frames=1550 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.98 ms
+[fg] frames=1555 dropped=0 quant=0.71 infer=3.52 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1560 dropped=0 quant=0.68 infer=3.52 fuse=1.55 outcopy=2.95 ms
+[fg] frames=1565 dropped=0 quant=0.69 infer=3.52 fuse=1.55 outcopy=2.98 ms
+[fg] frames=1570 dropped=0 quant=0.68 infer=3.52 fuse=1.58 outcopy=2.99 ms
+[fg] frames=1575 dropped=0 quant=0.68 infer=3.53 fuse=1.56 outcopy=2.98 ms
+[fg] frames=1580 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=1585 dropped=0 quant=0.68 infer=3.52 fuse=1.53 outcopy=2.95 ms
+[fg] frames=1590 dropped=0 quant=0.70 infer=3.53 fuse=1.61 outcopy=3.05 ms
+[fg] frames=1595 dropped=0 quant=0.69 infer=3.55 fuse=1.51 outcopy=2.92 ms
+[fg] frames=1600 dropped=0 quant=0.69 infer=3.52 fuse=1.50 outcopy=2.92 ms
+[fg] frames=1605 dropped=0 quant=0.69 infer=3.51 fuse=1.49 outcopy=2.91 ms
+[fg] frames=1610 dropped=0 quant=0.67 infer=3.54 fuse=1.54 outcopy=2.96 ms
+[fg] frames=1615 dropped=0 quant=0.68 infer=3.51 fuse=1.55 outcopy=2.95 ms
+[fg] frames=1620 dropped=0 quant=0.69 infer=3.56 fuse=1.51 outcopy=2.91 ms
+[fg] frames=1625 dropped=0 quant=0.71 infer=3.52 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1630 dropped=0 quant=0.68 infer=3.54 fuse=1.54 outcopy=2.96 ms
+[fg] frames=1635 dropped=0 quant=0.69 infer=3.56 fuse=1.59 outcopy=2.99 ms
+[fg] frames=1640 dropped=0 quant=0.70 infer=3.54 fuse=1.54 outcopy=2.97 ms
+[fg] frames=1645 dropped=0 quant=0.71 infer=3.54 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1650 dropped=0 quant=0.70 infer=3.51 fuse=1.57 outcopy=2.99 ms
+[fg] frames=1655 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.95 ms
+[fg] frames=1660 dropped=0 quant=0.68 infer=3.52 fuse=1.62 outcopy=3.04 ms
+[fg] frames=1665 dropped=0 quant=0.67 infer=3.52 fuse=1.57 outcopy=3.00 ms
+[fg] frames=1670 dropped=0 quant=0.68 infer=3.52 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1675 dropped=0 quant=0.69 infer=3.53 fuse=1.50 outcopy=2.90 ms
+[fg] frames=1680 dropped=0 quant=0.68 infer=3.54 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1685 dropped=0 quant=0.68 infer=3.55 fuse=1.76 outcopy=3.25 ms
+[fg] frames=1690 dropped=0 quant=0.73 infer=3.52 fuse=1.49 outcopy=2.99 ms
+[fg] frames=1695 dropped=0 quant=0.67 infer=3.51 fuse=1.78 outcopy=3.23 ms
+[fg] frames=1700 dropped=0 quant=0.69 infer=3.54 fuse=1.81 outcopy=3.24 ms
+[fg] frames=1705 dropped=0 quant=0.69 infer=3.53 fuse=1.50 outcopy=2.91 ms
+[fg] frames=1710 dropped=0 quant=0.71 infer=3.54 fuse=1.47 outcopy=2.94 ms
+[fg] frames=1715 dropped=0 quant=0.70 infer=3.54 fuse=1.48 outcopy=2.88 ms
+[fg] frames=1720 dropped=0 quant=0.68 infer=3.51 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1725 dropped=0 quant=0.68 infer=3.52 fuse=1.50 outcopy=2.91 ms
+[fg] frames=1730 dropped=0 quant=0.68 infer=3.52 fuse=1.57 outcopy=3.00 ms
+[fg] frames=1735 dropped=0 quant=0.68 infer=3.54 fuse=1.57 outcopy=2.97 ms
+[fg] frames=1740 dropped=0 quant=0.70 infer=3.52 fuse=1.57 outcopy=2.98 ms
+[fg] frames=1745 dropped=0 quant=0.69 infer=3.55 fuse=1.52 outcopy=2.95 ms
+[fg] frames=1750 dropped=0 quant=0.69 infer=3.51 fuse=1.48 outcopy=2.92 ms
+[fg] frames=1755 dropped=0 quant=0.69 infer=3.54 fuse=1.50 outcopy=2.90 ms
+[fg] frames=1760 dropped=0 quant=0.67 infer=3.50 fuse=1.61 outcopy=3.02 ms
+[fg] frames=1765 dropped=0 quant=0.68 infer=3.56 fuse=1.56 outcopy=2.97 ms
+[fg] frames=1770 dropped=0 quant=0.68 infer=3.52 fuse=1.59 outcopy=3.00 ms
+[fg] frames=1775 dropped=0 quant=0.68 infer=3.53 fuse=1.61 outcopy=3.01 ms
+[fg] frames=1780 dropped=0 quant=0.67 infer=3.53 fuse=1.58 outcopy=3.00 ms
+[fg] frames=1785 dropped=0 quant=0.69 infer=3.51 fuse=1.58 outcopy=3.00 ms
+[fg] frames=1790 dropped=0 quant=0.70 infer=3.53 fuse=1.50 outcopy=2.92 ms
+[fg] frames=1795 dropped=0 quant=0.70 infer=3.52 fuse=1.75 outcopy=3.15 ms
+[fg] frames=1800 dropped=0 quant=0.68 infer=3.54 fuse=1.56 outcopy=2.97 ms
+[fg] frames=1805 dropped=0 quant=0.70 infer=3.54 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1810 dropped=0 quant=0.69 infer=3.51 fuse=1.57 outcopy=2.98 ms
+[fg] frames=1815 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.94 ms
+[fg] frames=1820 dropped=0 quant=0.71 infer=3.53 fuse=1.58 outcopy=3.02 ms
+[fg] frames=1825 dropped=0 quant=0.68 infer=3.52 fuse=1.57 outcopy=2.97 ms
+[fg] frames=1830 dropped=0 quant=0.69 infer=3.53 fuse=1.56 outcopy=3.02 ms
+[fg] frames=1835 dropped=0 quant=0.69 infer=3.55 fuse=1.45 outcopy=2.85 ms
+[fg] frames=1840 dropped=0 quant=0.68 infer=3.51 fuse=1.53 outcopy=2.93 ms
+[fg] frames=1845 dropped=0 quant=0.68 infer=3.53 fuse=1.49 outcopy=2.92 ms
+[fg] frames=1850 dropped=0 quant=0.67 infer=3.55 fuse=1.58 outcopy=2.98 ms
+[fg] frames=1855 dropped=0 quant=0.68 infer=3.54 fuse=1.57 outcopy=2.99 ms
+[fg] frames=1860 dropped=0 quant=0.70 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1865 dropped=0 quant=0.69 infer=3.52 fuse=1.51 outcopy=2.93 ms
+[fg] frames=1870 dropped=0 quant=0.70 infer=3.51 fuse=1.48 outcopy=2.89 ms
+[fg] frames=1875 dropped=0 quant=0.70 infer=3.50 fuse=1.51 outcopy=2.94 ms
+[fg] frames=1880 dropped=0 quant=0.68 infer=3.54 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1885 dropped=0 quant=0.68 infer=3.53 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1890 dropped=0 quant=0.69 infer=3.53 fuse=1.47 outcopy=2.88 ms
+[fg] frames=1895 dropped=0 quant=0.68 infer=3.53 fuse=1.49 outcopy=2.90 ms
+[fg] frames=1900 dropped=0 quant=0.68 infer=3.53 fuse=1.51 outcopy=2.94 ms
+[fg] frames=1905 dropped=0 quant=0.71 infer=3.52 fuse=1.46 outcopy=2.87 ms
+[fg] frames=1910 dropped=0 quant=0.68 infer=3.53 fuse=1.51 outcopy=2.91 ms
+[fg] frames=1915 dropped=0 quant=0.69 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=1920 dropped=0 quant=0.68 infer=3.52 fuse=1.54 outcopy=2.95 ms
+[fg] frames=1925 dropped=0 quant=0.68 infer=3.53 fuse=1.51 outcopy=2.92 ms
+[fg] frames=1930 dropped=0 quant=0.68 infer=3.52 fuse=1.54 outcopy=2.96 ms
+[fg] frames=1935 dropped=0 quant=0.68 infer=3.52 fuse=1.55 outcopy=3.00 ms
+[fg] frames=1940 dropped=0 quant=0.68 infer=3.54 fuse=1.53 outcopy=2.95 ms
+[fg] frames=1945 dropped=0 quant=0.69 infer=3.64 fuse=1.42 outcopy=2.82 ms
+[fg] frames=1950 dropped=0 quant=0.70 infer=3.53 fuse=1.49 outcopy=2.95 ms
+[fg] frames=1955 dropped=0 quant=0.68 infer=3.54 fuse=1.41 outcopy=2.84 ms
+[fg] frames=1960 dropped=0 quant=0.68 infer=3.56 fuse=1.63 outcopy=3.02 ms
+[fg] frames=1965 dropped=0 quant=0.68 infer=3.52 fuse=1.43 outcopy=2.86 ms
+[fg] frames=1970 dropped=0 quant=0.68 infer=3.52 fuse=1.53 outcopy=2.94 ms
+[fg] frames=1975 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.95 ms
+[fg] frames=1980 dropped=0 quant=0.69 infer=3.51 fuse=1.49 outcopy=2.91 ms
+[fg] frames=1985 dropped=0 quant=0.68 infer=3.69 fuse=1.38 outcopy=2.78 ms
+[fg] frames=1990 dropped=0 quant=0.70 infer=3.52 fuse=1.56 outcopy=2.96 ms
+[fg] frames=1995 dropped=0 quant=0.68 infer=3.54 fuse=1.50 outcopy=2.92 ms
+[fg] frames=2000 dropped=0 quant=0.68 infer=3.51 fuse=1.55 outcopy=2.96 ms
+[fg] frames=2005 dropped=0 quant=0.68 infer=3.51 fuse=1.54 outcopy=2.94 ms
+[fg] frames=2010 dropped=0 quant=0.69 infer=3.54 fuse=1.45 outcopy=2.87 ms
+[fg] frames=2015 dropped=0 quant=0.69 infer=3.54 fuse=1.52 outcopy=2.96 ms
+[fg] frames=2020 dropped=0 quant=0.71 infer=3.53 fuse=1.74 outcopy=3.15 ms
+[fg] frames=2025 dropped=0 quant=0.70 infer=3.51 fuse=1.48 outcopy=2.89 ms
+[fg] frames=2030 dropped=0 quant=0.70 infer=3.54 fuse=1.71 outcopy=3.10 ms
+[fg] frames=2035 dropped=0 quant=0.69 infer=3.53 fuse=1.51 outcopy=2.91 ms
+[fg] frames=2040 dropped=0 quant=0.68 infer=3.55 fuse=1.56 outcopy=2.96 ms
+[fg] frames=2045 dropped=0 quant=0.70 infer=3.53 fuse=1.49 outcopy=2.90 ms
+[fg] frames=2050 dropped=0 quant=0.69 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2055 dropped=0 quant=0.69 infer=3.52 fuse=1.54 outcopy=3.00 ms
+[fg] frames=2060 dropped=0 quant=0.68 infer=3.53 fuse=1.58 outcopy=3.01 ms
+[fg] frames=2065 dropped=0 quant=0.68 infer=3.51 fuse=1.55 outcopy=2.95 ms
+[fg] frames=2070 dropped=0 quant=0.69 infer=3.53 fuse=1.55 outcopy=2.99 ms
+[fg] frames=2075 dropped=0 quant=0.67 infer=3.52 fuse=1.54 outcopy=2.94 ms
+[fg] frames=2080 dropped=0 quant=0.68 infer=3.55 fuse=1.48 outcopy=2.89 ms
+[fg] frames=2085 dropped=0 quant=0.69 infer=3.53 fuse=1.49 outcopy=2.92 ms
+[fg] frames=2090 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.95 ms
+[fg] frames=2095 dropped=0 quant=0.68 infer=3.53 fuse=1.53 outcopy=2.97 ms
+[fg] frames=2100 dropped=0 quant=0.67 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=2105 dropped=0 quant=0.69 infer=3.52 fuse=1.53 outcopy=2.93 ms
+[fg] frames=2110 dropped=0 quant=0.68 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2115 dropped=0 quant=0.68 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=2120 dropped=0 quant=0.68 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2125 dropped=0 quant=0.69 infer=3.54 fuse=1.51 outcopy=2.92 ms
+[fg] frames=2130 dropped=0 quant=0.68 infer=3.54 fuse=1.52 outcopy=2.93 ms
+[fg] frames=2135 dropped=0 quant=0.70 infer=3.55 fuse=1.48 outcopy=2.89 ms
+[fg] frames=2140 dropped=0 quant=0.70 infer=3.51 fuse=1.53 outcopy=2.92 ms
+[fg] frames=2145 dropped=0 quant=0.67 infer=3.53 fuse=1.57 outcopy=2.98 ms
+[fg] frames=2150 dropped=0 quant=0.69 infer=3.52 fuse=1.53 outcopy=2.95 ms
+[fg] frames=2155 dropped=0 quant=0.68 infer=3.53 fuse=1.61 outcopy=3.00 ms
+[fg] frames=2160 dropped=0 quant=0.70 infer=3.55 fuse=1.56 outcopy=2.97 ms
+[fg] frames=2165 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.00 ms
+[fg] frames=2170 dropped=0 quant=0.68 infer=3.52 fuse=1.62 outcopy=3.03 ms
+[fg] frames=2175 dropped=0 quant=0.70 infer=3.54 fuse=1.57 outcopy=2.99 ms
+[fg] frames=2180 dropped=0 quant=0.68 infer=3.55 fuse=1.63 outcopy=3.05 ms
+[fg] frames=2185 dropped=0 quant=0.69 infer=3.52 fuse=1.61 outcopy=3.02 ms
+[fg] frames=2190 dropped=0 quant=0.70 infer=3.52 fuse=1.62 outcopy=3.09 ms
+[fg] frames=2195 dropped=0 quant=0.71 infer=3.50 fuse=1.61 outcopy=3.17 ms
+[fg] frames=2200 dropped=0 quant=0.79 infer=3.54 fuse=1.27 outcopy=2.67 ms
+[fg] frames=2205 dropped=0 quant=0.69 infer=3.54 fuse=1.54 outcopy=2.95 ms
+[fg] frames=2210 dropped=0 quant=0.70 infer=3.53 fuse=1.54 outcopy=2.96 ms
+[fg] frames=2215 dropped=0 quant=0.70 infer=3.54 fuse=1.57 outcopy=2.99 ms
+[fg] frames=2220 dropped=0 quant=0.69 infer=3.51 fuse=1.56 outcopy=2.97 ms
+[fg] frames=2225 dropped=0 quant=0.68 infer=3.53 fuse=1.54 outcopy=2.96 ms
+[fg] frames=2230 dropped=0 quant=0.67 infer=3.55 fuse=1.59 outcopy=3.00 ms
+[fg] frames=2235 dropped=0 quant=0.67 infer=3.54 fuse=1.62 outcopy=3.01 ms
+[fg] frames=2240 dropped=0 quant=0.69 infer=3.53 fuse=1.63 outcopy=3.03 ms
+[fg] frames=2245 dropped=0 quant=0.68 infer=3.53 fuse=1.64 outcopy=3.04 ms
+[fg] frames=2250 dropped=0 quant=0.69 infer=3.55 fuse=1.58 outcopy=2.98 ms
+[fg] frames=2255 dropped=0 quant=0.68 infer=3.54 fuse=1.58 outcopy=2.99 ms
+[fg] frames=2260 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=2265 dropped=0 quant=0.71 infer=3.53 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2270 dropped=0 quant=0.69 infer=3.53 fuse=1.54 outcopy=2.94 ms
+[fg] frames=2275 dropped=0 quant=0.68 infer=3.53 fuse=1.60 outcopy=3.02 ms
+[fg] frames=2280 dropped=0 quant=0.68 infer=3.51 fuse=1.63 outcopy=3.04 ms
+[fg] frames=2285 dropped=0 quant=0.69 infer=3.55 fuse=1.60 outcopy=3.00 ms
+[fg] frames=2290 dropped=0 quant=0.70 infer=3.53 fuse=1.64 outcopy=3.06 ms
+[fg] frames=2295 dropped=0 quant=0.71 infer=3.55 fuse=1.58 outcopy=3.00 ms
+[fg] frames=2300 dropped=0 quant=0.68 infer=3.54 fuse=1.62 outcopy=3.04 ms
+[fg] frames=2305 dropped=0 quant=0.69 infer=3.52 fuse=1.61 outcopy=3.01 ms
+[fg] frames=2310 dropped=0 quant=0.72 infer=3.54 fuse=1.41 outcopy=2.87 ms
+[fg] frames=2315 dropped=0 quant=0.68 infer=3.53 fuse=1.58 outcopy=2.98 ms
+[fg] frames=2320 dropped=0 quant=0.67 infer=3.51 fuse=1.64 outcopy=3.05 ms
+[fg] frames=2325 dropped=0 quant=0.67 infer=3.54 fuse=1.63 outcopy=3.04 ms
+[fg] frames=2330 dropped=0 quant=0.70 infer=3.54 fuse=1.55 outcopy=2.97 ms
+[fg] frames=2335 dropped=0 quant=0.70 infer=3.52 fuse=1.54 outcopy=2.97 ms
+[fg] frames=2340 dropped=0 quant=0.71 infer=3.51 fuse=1.60 outcopy=2.99 ms
+[fg] frames=2345 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.01 ms
+[fg] frames=2350 dropped=0 quant=0.70 infer=3.54 fuse=1.59 outcopy=2.99 ms
+[fg] frames=2355 dropped=0 quant=0.68 infer=3.51 fuse=2.02 outcopy=3.44 ms
+[fg] frames=2360 dropped=0 quant=0.70 infer=3.54 fuse=1.89 outcopy=3.32 ms
+[fg] frames=2365 dropped=0 quant=0.68 infer=3.52 fuse=1.66 outcopy=3.08 ms
+[fg] frames=2370 dropped=0 quant=0.73 infer=3.53 fuse=1.55 outcopy=2.97 ms
+[fg] frames=2375 dropped=0 quant=0.82 infer=3.55 fuse=1.51 outcopy=2.92 ms
+[fg] frames=2380 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.00 ms
+[fg] frames=2385 dropped=0 quant=0.70 infer=3.53 fuse=1.58 outcopy=2.99 ms
+[fg] frames=2390 dropped=0 quant=0.69 infer=3.54 fuse=1.55 outcopy=2.95 ms
+[fg] frames=2395 dropped=0 quant=0.69 infer=3.53 fuse=1.65 outcopy=3.06 ms
+[fg] frames=2400 dropped=0 quant=0.68 infer=3.54 fuse=1.64 outcopy=3.03 ms
+[fg] frames=2405 dropped=0 quant=0.67 infer=3.52 fuse=1.62 outcopy=3.06 ms
+[fg] frames=2410 dropped=0 quant=0.68 infer=3.53 fuse=1.66 outcopy=3.08 ms
+[fg] frames=2415 dropped=0 quant=0.68 infer=3.50 fuse=1.63 outcopy=3.05 ms
+[fg] frames=2420 dropped=0 quant=0.69 infer=3.53 fuse=1.75 outcopy=3.15 ms
+[fg] frames=2425 dropped=0 quant=0.69 infer=3.51 fuse=1.60 outcopy=3.04 ms
+[fg] frames=2430 dropped=0 quant=0.68 infer=3.52 fuse=1.61 outcopy=3.10 ms
+[fg] frames=2435 dropped=0 quant=0.68 infer=3.52 fuse=1.62 outcopy=3.02 ms
+[fg] frames=2440 dropped=0 quant=0.69 infer=3.55 fuse=1.48 outcopy=2.89 ms
+[fg] frames=2445 dropped=0 quant=0.70 infer=3.53 fuse=1.63 outcopy=3.07 ms
+[fg] frames=2450 dropped=0 quant=0.70 infer=3.52 fuse=1.60 outcopy=3.05 ms
+[fg] frames=2455 dropped=0 quant=0.69 infer=3.53 fuse=1.72 outcopy=3.13 ms
+[fg] frames=2460 dropped=0 quant=0.68 infer=3.51 fuse=1.61 outcopy=3.01 ms
+[fg] frames=2465 dropped=0 quant=0.69 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=2470 dropped=0 quant=0.69 infer=3.53 fuse=1.56 outcopy=2.97 ms
+[fg] frames=2475 dropped=0 quant=0.69 infer=3.53 fuse=1.49 outcopy=2.90 ms
+[fg] frames=2480 dropped=0 quant=0.69 infer=3.52 fuse=1.56 outcopy=2.97 ms
+[fg] frames=2485 dropped=0 quant=0.70 infer=3.70 fuse=1.33 outcopy=2.76 ms
+[fg] frames=2490 dropped=0 quant=0.69 infer=3.51 fuse=1.55 outcopy=2.97 ms
+[fg] frames=2495 dropped=0 quant=0.69 infer=3.54 fuse=1.52 outcopy=2.92 ms
+[fg] frames=2500 dropped=0 quant=0.69 infer=3.52 fuse=1.52 outcopy=2.93 ms
+[fg] frames=2505 dropped=0 quant=0.68 infer=3.53 fuse=1.56 outcopy=2.97 ms
+[fg] frames=2510 dropped=0 quant=0.69 infer=3.52 fuse=1.55 outcopy=2.95 ms
+[fg] frames=2515 dropped=0 quant=0.68 infer=3.55 fuse=1.59 outcopy=2.99 ms
+[fg] frames=2520 dropped=0 quant=0.68 infer=3.54 fuse=1.54 outcopy=2.95 ms
+[fg] frames=2525 dropped=0 quant=0.68 infer=3.53 fuse=1.60 outcopy=3.03 ms
+[fg] frames=2530 dropped=0 quant=0.70 infer=3.52 fuse=1.52 outcopy=2.96 ms
+[fg] frames=2535 dropped=0 quant=0.68 infer=3.51 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2540 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.96 ms
+[fg] frames=2545 dropped=0 quant=0.69 infer=3.56 fuse=1.53 outcopy=2.95 ms
+[fg] frames=2550 dropped=0 quant=0.68 infer=3.53 fuse=1.57 outcopy=3.02 ms
+[fg] frames=2555 dropped=0 quant=0.69 infer=3.53 fuse=1.58 outcopy=2.99 ms
+[fg] frames=2560 dropped=0 quant=0.68 infer=3.50 fuse=1.61 outcopy=3.03 ms
+[fg] frames=2565 dropped=0 quant=0.70 infer=3.52 fuse=1.53 outcopy=2.95 ms
+[fg] frames=2570 dropped=0 quant=0.69 infer=3.54 fuse=1.49 outcopy=2.94 ms
+[fg] frames=2575 dropped=0 quant=0.70 infer=3.52 fuse=1.53 outcopy=2.94 ms
+[fg] frames=2580 dropped=0 quant=0.68 infer=3.53 fuse=1.73 outcopy=3.13 ms
+[fg] frames=2585 dropped=0 quant=1.00 infer=3.54 fuse=1.26 outcopy=2.67 ms
+[fg] frames=2590 dropped=0 quant=0.68 infer=3.54 fuse=1.58 outcopy=3.00 ms
+[fg] frames=2595 dropped=0 quant=0.71 infer=3.63 fuse=1.42 outcopy=2.84 ms
+[fg] frames=2600 dropped=0 quant=0.68 infer=3.53 fuse=1.56 outcopy=2.96 ms
+[fg] frames=2605 dropped=0 quant=0.69 infer=3.52 fuse=1.52 outcopy=2.95 ms
+[fg] frames=2610 dropped=0 quant=0.71 infer=3.55 fuse=1.51 outcopy=2.93 ms
+[fg] frames=2615 dropped=0 quant=0.75 infer=3.54 fuse=1.36 outcopy=2.82 ms
+[fg] frames=2620 dropped=0 quant=0.68 infer=3.54 fuse=1.51 outcopy=2.91 ms
+[fg] frames=2625 dropped=0 quant=0.68 infer=3.51 fuse=1.59 outcopy=3.00 ms
+[fg] frames=2630 dropped=0 quant=0.67 infer=3.55 fuse=1.58 outcopy=2.99 ms
+[fg] frames=2635 dropped=0 quant=0.69 infer=3.53 fuse=1.57 outcopy=2.97 ms
+[fg] frames=2640 dropped=0 quant=0.68 infer=3.54 fuse=1.63 outcopy=3.06 ms
+[fg] frames=2645 dropped=0 quant=0.68 infer=3.54 fuse=1.59 outcopy=3.00 ms
+[fg] frames=2650 dropped=0 quant=0.68 infer=3.53 fuse=1.61 outcopy=3.02 ms
+[fg] frames=2655 dropped=0 quant=0.68 infer=3.52 fuse=1.59 outcopy=2.99 ms
+[fg] frames=2660 dropped=0 quant=0.68 infer=3.53 fuse=1.55 outcopy=2.98 ms
+[fg] frames=2665 dropped=0 quant=0.68 infer=3.52 fuse=1.56 outcopy=2.98 ms
+[fg] frames=2670 dropped=0 quant=0.71 infer=3.71 fuse=1.35 outcopy=2.98 ms
+[fg] frames=2675 dropped=0 quant=0.71 infer=3.54 fuse=1.51 outcopy=3.00 ms
+[fg] frames=2680 dropped=0 quant=0.69 infer=3.52 fuse=1.53 outcopy=2.96 ms
+[fg] frames=2685 dropped=0 quant=0.68 infer=3.52 fuse=1.60 outcopy=3.03 ms
+[fg] frames=2690 dropped=0 quant=0.68 infer=3.54 fuse=1.50 outcopy=2.91 ms
+[fg] frames=2695 dropped=0 quant=0.68 infer=3.54 fuse=1.39 outcopy=2.81 ms
+[fg] frames=2700 dropped=0 quant=0.68 infer=3.53 fuse=1.45 outcopy=2.86 ms
+[fg] frames=2705 dropped=0 quant=0.68 infer=3.53 fuse=1.42 outcopy=2.82 ms
+[fg] frames=2710 dropped=0 quant=0.68 infer=3.52 fuse=1.45 outcopy=2.86 ms
+[fg] frames=2715 dropped=0 quant=0.67 infer=3.52 fuse=1.47 outcopy=2.88 ms
+[fg] frames=2720 dropped=0 quant=0.68 infer=3.53 fuse=1.45 outcopy=2.88 ms
+[fg] frames=2725 dropped=0 quant=0.77 infer=3.56 fuse=1.35 outcopy=2.77 ms
+[fg] frames=2730 dropped=0 quant=0.68 infer=3.51 fuse=1.46 outcopy=2.88 ms
+[fg] frames=2735 dropped=0 quant=0.74 infer=3.52 fuse=1.38 outcopy=2.80 ms
+[fg] frames=2740 dropped=0 quant=0.69 infer=3.53 fuse=1.43 outcopy=2.83 ms
+[fg] frames=2745 dropped=0 quant=0.68 infer=3.51 fuse=1.47 outcopy=2.88 ms
+[fg] frames=2750 dropped=0 quant=0.67 infer=3.51 fuse=1.50 outcopy=2.93 ms
+[fg] frames=2755 dropped=0 quant=0.67 infer=3.50 fuse=1.44 outcopy=2.86 ms
+[fg] frames=2760 dropped=0 quant=0.71 infer=3.52 fuse=1.40 outcopy=2.82 ms
+[fg] frames=2765 dropped=0 quant=0.99 infer=3.53 fuse=1.13 outcopy=2.55 ms
+[fg] frames=2770 dropped=0 quant=0.69 infer=3.51 fuse=1.39 outcopy=2.80 ms
+[fg] frames=2775 dropped=0 quant=0.68 infer=3.52 fuse=1.41 outcopy=2.81 ms
+[fg] frames=2780 dropped=0 quant=0.67 infer=3.52 fuse=1.40 outcopy=2.83 ms
+[fg] frames=2785 dropped=0 quant=0.68 infer=3.53 fuse=1.40 outcopy=2.82 ms
+[fg] frames=2790 dropped=0 quant=0.68 infer=3.50 fuse=1.49 outcopy=2.96 ms
+[fg] frames=2795 dropped=0 quant=0.69 infer=3.51 fuse=1.39 outcopy=2.82 ms
+[fg] frames=2800 dropped=0 quant=0.70 infer=3.52 fuse=1.49 outcopy=2.94 ms
+[fg] frames=2805 dropped=0 quant=0.68 infer=3.52 fuse=1.43 outcopy=2.85 ms
+[fg] frames=2810 dropped=0 quant=0.68 infer=3.52 fuse=1.46 outcopy=2.88 ms
+[fg] frames=2815 dropped=0 quant=0.67 infer=3.53 fuse=1.41 outcopy=2.83 ms
+[fg] frames=2820 dropped=0 quant=0.68 infer=3.51 fuse=1.45 outcopy=2.85 ms
+[fg] frames=2825 dropped=0 quant=0.68 infer=3.51 fuse=1.43 outcopy=2.85 ms
+[fg] frames=2830 dropped=0 quant=0.68 infer=3.51 fuse=1.45 outcopy=2.87 ms
+[fg] frames=2835 dropped=0 quant=0.66 infer=3.52 fuse=1.45 outcopy=2.90 ms
+[fg] frames=2840 dropped=0 quant=0.67 infer=3.50 fuse=1.52 outcopy=2.94 ms
+[fg] frames=2845 dropped=0 quant=0.69 infer=3.53 fuse=1.43 outcopy=2.84 ms
+[fg] frames=2850 dropped=0 quant=0.69 infer=3.50 fuse=1.68 outcopy=3.09 ms
+[fg] frames=2855 dropped=0 quant=0.68 infer=3.50 fuse=1.42 outcopy=2.84 ms
+[fg] frames=2860 dropped=0 quant=0.68 infer=3.52 fuse=1.38 outcopy=2.80 ms
+[fg] frames=2865 dropped=0 quant=0.67 infer=3.51 fuse=1.46 outcopy=2.87 ms
+[fg] frames=2870 dropped=0 quant=0.68 infer=3.53 fuse=1.46 outcopy=2.87 ms
+[fg] frames=2875 dropped=0 quant=0.69 infer=3.50 fuse=1.50 outcopy=2.92 ms
+[fg] frames=2880 dropped=0 quant=0.72 infer=3.51 fuse=1.42 outcopy=2.83 ms
+[fg] frames=2885 dropped=0 quant=0.69 infer=3.54 fuse=1.40 outcopy=2.82 ms
+[fg] frames=2890 dropped=0 quant=0.68 infer=3.49 fuse=1.44 outcopy=2.89 ms
+[fg] frames=2895 dropped=0 quant=0.68 infer=3.54 fuse=1.44 outcopy=2.89 ms
+[fg] frames=2900 dropped=0 quant=0.68 infer=3.53 fuse=1.40 outcopy=2.83 ms
+[fg] frames=2905 dropped=0 quant=0.69 infer=3.51 fuse=1.47 outcopy=2.89 ms
+[fg] frames=2910 dropped=0 quant=0.68 infer=3.51 fuse=1.49 outcopy=3.00 ms
+[fg] frames=2915 dropped=0 quant=0.69 infer=3.72 fuse=2.59 outcopy=4.14 ms
+[fg] frames=2920 dropped=0 quant=0.95 infer=3.62 fuse=2.97 outcopy=4.85 ms
+[fg] frames=2925 dropped=0 quant=1.54 infer=3.76 fuse=11.42 outcopy=14.86 ms
+[fg] frames=2930 dropped=0 quant=0.72 infer=4.58 fuse=4.96 outcopy=6.71 ms
+[fg] frames=2935 dropped=0 quant=0.77 infer=3.55 fuse=7.08 outcopy=9.27 ms
+[fg] frames=2940 dropped=0 quant=0.75 infer=3.56 fuse=7.17 outcopy=10.47 ms
+[fg] frames=2945 dropped=0 quant=0.83 infer=3.79 fuse=6.91 outcopy=8.74 ms
+[fg] frames=2950 dropped=0 quant=0.70 infer=3.60 fuse=6.12 outcopy=7.93 ms
+[fg] frames=2955 dropped=0 quant=0.73 infer=3.75 fuse=5.64 outcopy=7.19 ms
+[fg] frames=2960 dropped=0 quant=0.67 infer=3.55 fuse=4.91 outcopy=6.38 ms
+[fg] frames=2965 dropped=0 quant=0.67 infer=3.62 fuse=4.73 outcopy=6.25 ms
+[fg] frames=2970 dropped=0 quant=0.76 infer=3.57 fuse=4.70 outcopy=6.25 ms
+[fg] frames=2975 dropped=0 quant=0.67 infer=3.53 fuse=5.79 outcopy=7.32 ms
+[fg] frames=2980 dropped=0 quant=0.68 infer=3.55 fuse=5.91 outcopy=7.42 ms
+[fg] frames=2985 dropped=0 quant=0.67 infer=3.54 fuse=5.82 outcopy=7.40 ms
+[fg] frames=2990 dropped=0 quant=0.67 infer=3.57 fuse=3.66 outcopy=5.34 ms
+[fg] frames=2995 dropped=0 quant=0.73 infer=3.61 fuse=2.71 outcopy=4.13 ms
+[fg] frames=3000 dropped=0 quant=0.68 infer=3.61 fuse=3.97 outcopy=5.39 ms
+[fg] frames=3005 dropped=0 quant=0.67 infer=3.60 fuse=5.38 outcopy=7.03 ms
+[fg] frames=3010 dropped=0 quant=0.67 infer=3.56 fuse=6.08 outcopy=7.59 ms
+[fg] frames=3015 dropped=0 quant=0.68 infer=3.53 fuse=5.92 outcopy=7.46 ms
+[fg] frames=3020 dropped=0 quant=0.71 infer=3.79 fuse=6.72 outcopy=9.38 ms
+[fg] frames=3025 dropped=0 quant=0.72 infer=3.74 fuse=10.36 outcopy=12.02 ms
+[fg] frames=3030 dropped=0 quant=0.70 infer=3.57 fuse=9.84 outcopy=11.42 ms
+[fg] frames=3035 dropped=0 quant=0.72 infer=3.53 fuse=7.37 outcopy=9.13 ms
+[fg] frames=3040 dropped=0 quant=0.76 infer=3.58 fuse=5.94 outcopy=7.56 ms
+[fg] frames=3045 dropped=0 quant=0.70 infer=3.57 fuse=2.78 outcopy=4.28 ms
+[fg] frames=3050 dropped=0 quant=0.68 infer=3.58 fuse=2.32 outcopy=3.99 ms
+[fg] frames=3055 dropped=0 quant=0.67 infer=3.58 fuse=1.60 outcopy=3.03 ms
+[fg] frames=3060 dropped=0 quant=0.70 infer=3.56 fuse=1.65 outcopy=3.07 ms
+[fg] frames=3065 dropped=0 quant=0.67 infer=3.57 fuse=1.67 outcopy=3.10 ms
+[fg] frames=3070 dropped=0 quant=0.68 infer=3.55 fuse=1.60 outcopy=3.02 ms
+[fg] frames=3075 dropped=0 quant=0.68 infer=3.59 fuse=1.58 outcopy=2.99 ms
+[fg] frames=3080 dropped=0 quant=0.69 infer=3.58 fuse=1.55 outcopy=2.96 ms
+[fg] frames=3085 dropped=0 quant=0.68 infer=3.57 fuse=1.48 outcopy=2.90 ms
+[fg] frames=3090 dropped=0 quant=0.67 infer=3.56 fuse=1.60 outcopy=3.02 ms
+[fg] frames=3095 dropped=0 quant=0.70 infer=3.54 fuse=1.61 outcopy=3.04 ms
+[fg] frames=3100 dropped=0 quant=0.69 infer=3.58 fuse=1.55 outcopy=2.96 ms
+[fg] frames=3105 dropped=0 quant=0.69 infer=3.56 fuse=1.50 outcopy=2.91 ms
+[fg] frames=3110 dropped=0 quant=0.69 infer=3.56 fuse=1.52 outcopy=2.95 ms
+[fg] frames=3115 dropped=0 quant=0.68 infer=3.65 fuse=1.43 outcopy=2.84 ms
+[fg] frames=3120 dropped=0 quant=0.68 infer=3.56 fuse=1.58 outcopy=3.04 ms
+[fg] frames=3125 dropped=0 quant=0.68 infer=3.59 fuse=1.55 outcopy=3.02 ms
+[fg] frames=3130 dropped=0 quant=0.70 infer=4.24 fuse=1.71 outcopy=3.24 ms
+[fg] frames=3135 dropped=0 quant=0.71 infer=3.60 fuse=2.55 outcopy=4.07 ms
+[fg] frames=3140 dropped=0 quant=0.70 infer=3.60 fuse=2.63 outcopy=4.14 ms
+[fg] frames=3145 dropped=0 quant=0.68 infer=3.58 fuse=2.79 outcopy=4.34 ms
+[fg] frames=3150 dropped=0 quant=0.69 infer=3.62 fuse=2.81 outcopy=4.25 ms
+[fg] frames=3155 dropped=0 quant=0.68 infer=3.62 fuse=2.35 outcopy=3.81 ms
+[fg] frames=3160 dropped=0 quant=0.68 infer=3.56 fuse=1.60 outcopy=3.05 ms
+[fg] frames=3165 dropped=0 quant=0.69 infer=3.56 fuse=1.56 outcopy=3.01 ms
+[fg] frames=3170 dropped=0 quant=0.74 infer=3.60 fuse=1.91 outcopy=3.45 ms
+[fg] frames=3175 dropped=0 quant=0.74 infer=3.59 fuse=1.79 outcopy=3.40 ms
+[fg] frames=3180 dropped=0 quant=1.22 infer=3.66 fuse=1.76 outcopy=3.49 ms
+[fg] frames=3185 dropped=0 quant=0.69 infer=3.59 fuse=2.67 outcopy=4.10 ms
+[fg] frames=3190 dropped=0 quant=0.68 infer=3.65 fuse=2.74 outcopy=4.17 ms
+[fg] frames=3195 dropped=0 quant=0.68 infer=3.62 fuse=2.05 outcopy=3.50 ms
+[fg] frames=3200 dropped=0 quant=0.68 infer=3.59 fuse=1.73 outcopy=3.20 ms
+[fg] frames=3205 dropped=0 quant=0.68 infer=3.69 fuse=1.46 outcopy=2.88 ms
+[fg] frames=3210 dropped=0 quant=0.70 infer=3.53 fuse=1.60 outcopy=3.06 ms
+[fg] frames=3215 dropped=0 quant=0.68 infer=3.58 fuse=1.53 outcopy=2.96 ms
+[fg] frames=3220 dropped=0 quant=0.67 infer=3.56 fuse=1.52 outcopy=2.94 ms
+[fg] frames=3225 dropped=0 quant=0.68 infer=3.55 fuse=1.54 outcopy=2.96 ms
+[fg] frames=3230 dropped=0 quant=0.69 infer=3.56 fuse=1.50 outcopy=2.90 ms
+[fg] frames=3235 dropped=0 quant=0.69 infer=3.59 fuse=1.52 outcopy=2.92 ms
+[fg] frames=3240 dropped=0 quant=0.67 infer=3.55 fuse=1.65 outcopy=3.07 ms
+[fg] frames=3245 dropped=0 quant=0.68 infer=3.56 fuse=1.59 outcopy=3.03 ms
+[fg] frames=3250 dropped=0 quant=0.70 infer=3.56 fuse=1.62 outcopy=3.07 ms
+[fg] frames=3255 dropped=0 quant=0.67 infer=3.55 fuse=1.57 outcopy=3.01 ms
+[fg] frames=3260 dropped=0 quant=0.70 infer=3.55 fuse=1.53 outcopy=2.94 ms
+[fg] frames=3265 dropped=0 quant=0.70 infer=3.61 fuse=1.49 outcopy=2.96 ms
+[fg] frames=3270 dropped=0 quant=0.71 infer=3.58 fuse=1.32 outcopy=2.72 ms
+[fg] frames=3275 dropped=0 quant=0.68 infer=3.55 fuse=1.56 outcopy=2.98 ms
+[fg] frames=3280 dropped=0 quant=0.69 infer=3.56 fuse=1.56 outcopy=2.98 ms
+[fg] frames=3285 dropped=0 quant=0.68 infer=3.57 fuse=1.53 outcopy=2.97 ms
+[fg] frames=3290 dropped=0 quant=1.10 infer=4.05 fuse=1.10 outcopy=2.73 ms
+[fg] client disconnected

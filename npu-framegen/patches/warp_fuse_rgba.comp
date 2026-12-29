@@ -1,0 +1,99 @@
+#version 450
+
+// sidecar 里的合成：输入是 RGBA8 图像（来自 dma-buf），
+// 光流/mask/resid 是模型输出的 planar uint8，按 qparams 反量化后使用。
+// 输出 RGBA8 插帧结果。
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+// 用 uint 数组：每个 uint 一像素（RGBA8 packed），可以直接按 x 索引
+layout(set = 0, binding = 0, std430) readonly buffer Img0 { uint img0[]; };
+layout(set = 0, binding = 1, std430) readonly buffer Img1 { uint img1[]; };
+// 全是 uint8 planar，统一按 uint 数组绑定，用位运算提取字节
+layout(set = 0, binding = 2, std430) readonly buffer Flow0 { uint flow0b[]; };
+layout(set = 0, binding = 3, std430) readonly buffer Flow1 { uint flow1b[]; };
+layout(set = 0, binding = 4, std430) readonly buffer MaskB { uint maskb[]; };
+layout(set = 0, binding = 5, std430) readonly buffer Resid { uint residb[]; };
+
+// GLSL 不支持数组作参数，逐 buffer 写宏
+uint bF0(uint off)  { return (flow0b[off >> 2] >> ((off & 3) * 8)) & 0xFF; }
+uint bF1(uint off)  { return (flow1b[off >> 2] >> ((off & 3) * 8)) & 0xFF; }
+uint bMk(uint off)  { return (maskb [off >> 2] >> ((off & 3) * 8)) & 0xFF; }
+uint bRs(uint off)  { return (residb[off >> 2] >> ((off & 3) * 8)) & 0xFF; }
+layout(set = 0, binding = 6, std430) writeonly buffer Out { uint outbuf[]; };
+
+layout(push_constant) uniform PC {
+  int W;
+  int H;
+  int srcStridePx;   // 源图像每行像素跨度
+  float qFlow0s;  int qFlow0o;
+  float qFlow1s;  int qFlow1o;
+  float qMasks;
+  float qResids;  int qResido;
+} pc;
+
+vec3 fetchSrc(int which, int x, int y) {
+  x = clamp(x, 0, pc.W - 1);
+  y = clamp(y, 0, pc.H - 1);
+  uint px = which == 0 ? img0[y * pc.srcStridePx + x]
+                       : img1[y * pc.srcStridePx + x];
+  float r = float( px        & 0xFF) / 255.0;
+  float g = float((px >> 8)  & 0xFF) / 255.0;
+  float b = float((px >> 16) & 0xFF) / 255.0;
+  return vec3(r, g, b);
+}
+
+vec3 fetchBilinear(int which, vec2 pos) {
+  vec2 maxPos = vec2(float(pc.W - 1), float(pc.H - 1));
+  vec2 c = clamp(pos, vec2(0.0), maxPos);
+  vec2 b = floor(c);
+  vec2 f = c - b;
+  ivec2 p00 = ivec2(b);
+  ivec2 p10 = ivec2(min(b + vec2(1.0, 0.0), maxPos));
+  ivec2 p01 = ivec2(min(b + vec2(0.0, 1.0), maxPos));
+  ivec2 p11 = ivec2(min(b + vec2(1.0, 1.0), maxPos));
+  vec3 c00 = fetchSrc(which, p00.x, p00.y);
+  vec3 c10 = fetchSrc(which, p10.x, p10.y);
+  vec3 c01 = fetchSrc(which, p01.x, p01.y);
+  vec3 c11 = fetchSrc(which, p11.x, p11.y);
+  return mix(mix(c00, c10, f.x), mix(c01, c11, f.x), f.y);
+}
+
+void main() {
+  ivec2 coord = ivec2(gl_GlobalInvocationID.xy);
+  if (coord.x >= pc.W || coord.y >= pc.H) return;
+
+  int p = coord.y * pc.W + coord.x;
+
+  // flow 是 uint8 planar（每像素 2 通道），buffer 按 uvec2 绑定
+  // flow0/flow1 是 planar：前 N 字节是 x 分量，后 N 字节是 y 分量
+  const uint NP = uint(pc.W) * uint(pc.H);
+  float fx0 = float(bF0(uint(p)))  + float(pc.qFlow0o);
+  float fy0 = float(bF0(NP + uint(p))) + float(pc.qFlow0o);
+  vec2 flow0 = vec2(fx0, fy0) * pc.qFlow0s;
+  float fx1 = float(bF1(uint(p)))  + float(pc.qFlow1o);
+  float fy1 = float(bF1(NP + uint(p))) + float(pc.qFlow1o);
+  vec2 flow1 = vec2(fx1, fy1) * pc.qFlow1s;
+
+  uint maskRaw = bMk(uint(p));
+  float mask = float(maskRaw) * pc.qMasks;
+
+  // resid 是 planar RGB：前 N、N..2N、2N..3N
+  vec3 resid = vec3(
+    float(bRs(uint(p)))          + float(pc.qResido),
+    float(bRs(NP + uint(p)))     + float(pc.qResido),
+    float(bRs(2u * NP + uint(p))) + float(pc.qResido)) * pc.qResids;
+
+  vec2 px = vec2(coord) + vec2(0.5);
+  vec3 w0 = fetchBilinear(0, px + flow0);
+  vec3 w1 = fetchBilinear(1, px + flow1);
+
+  float m = clamp(mask, 0.0, 1.0);
+  vec3 merged = m * w0 + (1.0 - m) * w1;
+  vec3 result = clamp(merged + resid, vec3(0.0), vec3(1.0));
+
+  uint r = uint(clamp(result.r, 0.0, 1.0) * 255.0 + 0.5);
+  uint g = uint(clamp(result.g, 0.0, 1.0) * 255.0 + 0.5);
+  uint b = uint(clamp(result.b, 0.0, 1.0) * 255.0 + 0.5);
+  outbuf[p] = r | (g << 8) | (b << 16) | (255u << 24);
+}

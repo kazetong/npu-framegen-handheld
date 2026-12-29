@@ -1,0 +1,6 @@
+[Unit]
+Description=Framegen maintenance (log rotate + backup prune)
+
+[Service]
+Type=oneshot
+ExecStart=/var/home/armada/npu-fg/bin/framegen-maintenance.sh

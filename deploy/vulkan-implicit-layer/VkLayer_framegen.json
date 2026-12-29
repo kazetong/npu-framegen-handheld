@@ -1,0 +1,21 @@
+{
+    "file_format_version": "1.2.0",
+    "layer": {
+        "name": "VK_LAYER_FRAMEGEN_npu",
+        "type": "GLOBAL",
+        "api_version": "1.3.275",
+        "library_path": "/var/home/armada/npu-fg/fuse/layer/libVkLayer_framegen.so",
+        "implementation_version": "1",
+        "description": "NPU frame generation layer (IFRNet optical flow)",
+        "functions": {
+            "vkGetInstanceProcAddr": "vl_GetInstanceProcAddr",
+            "vkGetDeviceProcAddr": "vl_GetDeviceProcAddr"
+        },
+        "enable_environment": {
+            "FRAMEGEN_NPU": "1"
+        },
+        "disable_environment": {
+            "DISABLE_FRAMEGEN_NPU_V2": "1"
+        }
+    }
+}

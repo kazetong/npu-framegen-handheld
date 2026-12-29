@@ -1,0 +1,881 @@
+diff --git a/src/Backends/DRMBackend.cpp b/src/Backends/DRMBackend.cpp
+index a7bdbb8..ec4b35e 100644
+--- a/src/Backends/DRMBackend.cpp
++++ b/src/Backends/DRMBackend.cpp
+@@ -590,6 +590,7 @@ extern gamescope::ConVar<bool> cv_composite_force;
+ extern bool g_bColorSliderInUse;
+ extern bool fadingOut;
+ extern std::string g_reshade_effect;
++extern bool g_bFramegenEnabled;
+ 
+ #ifndef DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP
+ #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP 0x15
+@@ -4456,6 +4457,7 @@ namespace gamescope
+ 			bNeedsFullComposite |= g_bColorSliderInUse;
+ 			bNeedsFullComposite |= pFrameInfo->bFadingOut;
+ 			bNeedsFullComposite |= !g_reshade_effect.empty();
++			bNeedsFullComposite |= g_bFramegenEnabled;
+ 
+ 			if ( g_bOutputHDREnabled )
+ 			{
+@@ -4577,6 +4579,13 @@ namespace gamescope
+ 
+ 			if ( !bReuseLastComposite )
+ 			{
++				const bool bFramegenReady = vulkan_framegen_can_interpolate() && bNeedsFullComposite;
++				const gamescope::Rc<CVulkanTexture> pGameTex = compositeFrameInfo.layers.count() > 0
++					? compositeFrameInfo.layers.get( 0 ).tex : nullptr;
++				gamescope::Rc<CVulkanTexture> pInterpTex = nullptr;
++				if ( bFramegenReady )
++					vulkan_framegen_render( pGameTex, pInterpTex );
++
+ 				std::optional oCompositeResult = vulkan_composite( &compositeFrameInfo, nullptr, !bNeedsFullComposite );
+ 
+ 				m_bWasCompositing = true;
+@@ -4590,6 +4599,9 @@ namespace gamescope
+ 				}
+ 
+ 				vulkan_wait( *oCompositeResult, true );
++
++				if ( bFramegenReady )
++					vulkan_framegen_store_current( pGameTex );
+ 			}
+ 
+ 			FrameInfo_t presentCompFrameInfo = {};
+diff --git a/src/Backends/WaylandBackend.cpp b/src/Backends/WaylandBackend.cpp
+index bc9293d..2c6dfc8 100644
+--- a/src/Backends/WaylandBackend.cpp
++++ b/src/Backends/WaylandBackend.cpp
+@@ -51,6 +51,7 @@ extern gamescope::ConVar<bool> cv_composite_force;
+ extern bool g_bColorSliderInUse;
+ extern bool fadingOut;
+ extern std::string g_reshade_effect;
++extern bool g_bFramegenEnabled;
+ 
+ using namespace std::literals;
+ 
+@@ -1108,6 +1109,7 @@ namespace gamescope
+             bNeedsFullComposite |= g_bColorSliderInUse;
+             bNeedsFullComposite |= pFrameInfo->bFadingOut;
+             bNeedsFullComposite |= !g_reshade_effect.empty();
++            bNeedsFullComposite |= g_bFramegenEnabled;
+ 
+             if ( g_bOutputHDREnabled )
+                 bNeedsFullComposite |= g_bHDRItmEnable;
+@@ -1152,6 +1154,13 @@ namespace gamescope
+             }
+             else
+             {
++                const bool bFramegenReady = vulkan_framegen_can_interpolate();
++                const gamescope::Rc<CVulkanTexture> pGameTex = pFrameInfo->layers.get( 0 ).tex;
++                gamescope::Rc<CVulkanTexture> pInterpTex = nullptr;
++
++                if ( bFramegenReady )
++                    vulkan_framegen_render( pGameTex, pInterpTex );
++
+                 std::optional oCompositeResult = vulkan_composite( (FrameInfo_t *)pFrameInfo, nullptr, false );
+ 
+                 if ( !oCompositeResult )
+@@ -1162,6 +1171,14 @@ namespace gamescope
+ 
+                 vulkan_wait( *oCompositeResult, true );
+ 
++                {
++                    static int s_n = 0;
++                    if ( s_n++ < 3 )
++                        xdg_log.infof( "fg: ready=%d gameTex=%p", (int)bFramegenReady, (const void*)pGameTex.get() );
++                }
++                if ( bFramegenReady )
++                    vulkan_framegen_store_current( pGameTex );
++
+                 FrameInfo_t::Layer_t compositeLayer{};
+                 compositeLayer.scale.x = 1.0;
+                 compositeLayer.scale.y = 1.0;
+diff --git a/src/meson.build b/src/meson.build
+index 498bca6..591590c 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -73,6 +73,7 @@ shader_src = [
+   'shaders/cs_nis_hdr_linear_fp16.comp',
+   'shaders/cs_rgb_to_nv12.comp',
+   'shaders/cs_sgsr.comp',
++  'shaders/cs_framegen.comp',
+ ]
+ 
+ spirv_shaders = glsl_generator.process(shader_src)
+@@ -106,6 +107,7 @@ src = [
+   'Utils/Process.cpp',
+   'Script/Script.cpp',
+   'BufferMemo.cpp',
++  'framegen_client.cpp',
+   'steamcompmgr.cpp',
+   'convar.cpp',
+   'convar_script.cpp',
+diff --git a/src/rendervulkan.cpp b/src/rendervulkan.cpp
+index 77134f2..fc3d03c 100644
+--- a/src/rendervulkan.cpp
++++ b/src/rendervulkan.cpp
+@@ -1,6 +1,7 @@
+ // Initialize Vulkan and composite stuff with a compute queue
+ 
+ #include <cassert>
++#include <chrono>
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <stdio.h>
+@@ -52,12 +53,15 @@
+ #include "cs_nis_hdr_linear_fp16.h"
+ #include "cs_rgb_to_nv12.h"
+ #include "cs_sgsr.h"
++#include "cs_framegen.h"
++#include "shaders/framegen_push_data.h"
+ 
+ #define A_CPU
+ #include "shaders/ffx_a.h"
+ #include "shaders/ffx_fsr1.h"
+ 
+ #include "reshade_effect_manager.hpp"
++#include "framegen_client.hpp"
+ 
+ extern bool g_bWasPartialComposite;
+ extern bool g_bAllowDeferredBackend;
+@@ -991,6 +995,7 @@ bool CVulkanDevice::createShaders()
+ 	}
+ 	SHADER(RGB_TO_NV12, cs_rgb_to_nv12);
+ 	SHADER(SGSR, cs_sgsr);
++	SHADER(FRAMEGEN, cs_framegen);
+ #undef SHADER
+ 
+ 	for (uint32_t i = 0; i < shaderInfos.size(); i++)
+@@ -1223,6 +1228,7 @@ void CVulkanDevice::compileAllPipelines(std::stop_token st)
+ 	SHADER(NIS_HDR_LINEAR, 1, 1, 1);
+ 	SHADER(RGB_TO_NV12, 1, 1, 1);
+ 	SHADER(SGSR, 1, 1, 1);
++	SHADER(FRAMEGEN, 1, 1, 1);
+ #undef SHADER
+ 
+ 	for (auto& info : pipelineInfos) {
+@@ -1900,6 +1906,29 @@ void CVulkanCmdBuffer::copyImageRegions(gamescope::Rc<CVulkanTexture> src, games
+ 	m_textureRefs.emplace_back(std::move(dst));
+ }
+ 
++void CVulkanCmdBuffer::copyImageToBuffer(gamescope::Rc<CVulkanTexture> src, VkBuffer buffer, VkDeviceSize size)
++{
++	prepareSrcImage(src.get());
++	insertBarrier();
++	VkBufferImageCopy region = {
++		.bufferOffset = 0,
++		.bufferRowLength = 0,
++		.bufferImageHeight = 0,
++		.imageSubresource = {
++			.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT,
++			.layerCount = 1,
++		},
++		.imageExtent = {
++			.width = src->width(),
++			.height = src->height(),
++			.depth = 1,
++		},
++	};
++	m_device->vk.CmdCopyImageToBuffer( m_cmdBuffer, src->vkImage(), VK_IMAGE_LAYOUT_GENERAL, buffer, 1, &region );
++	(void)size;
++	m_textureRefs.emplace_back( std::move( src ) );
++}
++
+ void CVulkanCmdBuffer::copyBufferToImage(VkBuffer buffer, VkDeviceSize offset, uint32_t stride, gamescope::Rc<CVulkanTexture> dst)
+ {
+ 	prepareDestImage(dst.get());
+@@ -3482,6 +3511,34 @@ static bool vulkan_make_output_images( VulkanOutput_t *pOutput )
+ 	// Oh no.
+ 	pOutput->temporaryHackyBlankImage = vulkan_create_debug_blank_texture();
+ 
++	if ( g_bFramegenEnabled )
++	{
++		CVulkanTexture::createFlags framegenFlags;
++		framegenFlags.bStorage = true;
++		framegenFlags.bSampled = true;
++		framegenFlags.bTransferSrc = true;
++		framegenFlags.bTransferDst = true;
++
++		pOutput->framegenPrevImage = new CVulkanTexture();
++		bSuccess = pOutput->framegenPrevImage->BInit( uOutputWidth, uOutputHeight, 1u, uDRMFormat, framegenFlags );
++		if ( bSuccess == true )
++		{
++			pOutput->framegenOutImage = new CVulkanTexture();
++			bSuccess = pOutput->framegenOutImage->BInit( uOutputWidth, uOutputHeight, 1u, uDRMFormat, framegenFlags );
++		}
++		if ( bSuccess != true )
++		{
++			vk_log.errorf( "failed to allocate framegen images" );
++			pOutput->framegenPrevImage = nullptr;
++			pOutput->framegenOutImage = nullptr;
++			g_bFramegenEnabled = false;
++		}
++		else
++		{
++			pOutput->nFramegenPrevImage = UINT32_MAX;
++		}
++	}
++
+ 	if ( pOutput->uOutputFormatOverlay != VK_FORMAT_UNDEFINED && !kDisablePartialComposition )
+ 	{
+ 		uint32_t uPartialDRMFormat = pOutput->uOutputFormatOverlay;
+@@ -3520,6 +3577,15 @@ static bool vulkan_defer_output_images()
+ 	return !GetBackend()->UsesVulkanSwapchain();
+ }
+ 
++static bool framegen_env_enabled()
++{
++	const char *pszEnv = getenv( "GAMESCOPE_FRAMEGEN" );
++	return pszEnv && *pszEnv && atoi( pszEnv ) != 0;
++}
++
++bool g_bFramegenEnabled = framegen_env_enabled();
++gamescope::Rc<CVulkanTexture> g_framegenDisplayTex = nullptr;
++
+ static bool vulkan_ensure_output_images()
+ {
+ 	if ( !vulkan_defer_output_images() )
+@@ -3706,6 +3772,581 @@ static bool init_nis_data()
+ 	return true;
+ }
+ 
++static void framegen_try_connect( void )
++{
++	if ( !g_bFramegenEnabled || gamescope_framegen::IsConnected() )
++		return;
++
++	static bool s_bTried = false;
++	const char *pszSock = getenv( "GAMESCOPE_FRAMEGEN_SOCKET" );
++	if ( pszSock == nullptr || *pszSock == '\0' )
++	{
++		if ( !s_bTried )
++		{
++			s_bTried = true;
++			vk_log.infof( "framegen: no GAMESCOPE_FRAMEGEN_SOCKET, frame blending only" );
++		}
++		return;
++	}
++
++	if ( gamescope_framegen::Connect( pszSock ) )
++		vk_log.infof( "framegen: connected to %s", pszSock );
++	else
++	{
++		static int s_errN = 0;
++		if ( s_errN++ < 3 )
++			vk_log.warnf( "framegen: cannot connect to %s (errno %d), frame blending only", pszSock, errno );
++	}
++}
++
++static VkBuffer s_framegenUpload = VK_NULL_HANDLE;
++static VkDeviceMemory s_framegenUploadMem = VK_NULL_HANDLE;
++static void *s_framegenUploadMap = nullptr;
++static VkDeviceSize s_framegenUploadSize = 0;
++
++// 光流/掩码/resid 中间纹理（模型分辨率，与输出分辨率解耦）
++static struct
++{
++	gamescope::OwningRc<CVulkanTexture> flow0;
++	gamescope::OwningRc<CVulkanTexture> flow1;
++	gamescope::OwningRc<CVulkanTexture> mask;
++	gamescope::OwningRc<CVulkanTexture> resid;
++	int width = 0;
++	int height = 0;
++} s_framegenTensors;
++
++static std::vector<float> s_flowScratch[ 2 ];
++static std::vector<float> s_maskScratch;
++static std::vector<float> s_residScratch;
++static std::vector<float> s_residScratchRGBA;
++
++// 用一块持久的 host-visible buffer 把 float 数据搬进纹理
++static bool framegen_upload_image( CVulkanCmdBuffer *pCmd, gamescope::OwningRc<CVulkanTexture> &pTex,
++                                   const float *pData, size_t elements, uint32_t channels )
++{
++	const VkDeviceSize need = (VkDeviceSize)elements * sizeof( float );
++	if ( pTex == nullptr || pData == nullptr || need == 0 )
++		return false;
++
++	if ( s_framegenUploadSize < need )
++	{
++		if ( s_framegenUpload != VK_NULL_HANDLE )
++		{
++			g_device.vk.DestroyBuffer( g_device.device(), s_framegenUpload, nullptr );
++			g_device.vk.FreeMemory( g_device.device(), s_framegenUploadMem, nullptr );
++			s_framegenUpload = VK_NULL_HANDLE;
++			s_framegenUploadMem = VK_NULL_HANDLE;
++			s_framegenUploadMap = nullptr;
++			s_framegenUploadSize = 0;
++		}
++
++		VkBufferCreateInfo bci = {
++			.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
++			.size = need,
++			.usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
++		};
++		if ( g_device.vk.CreateBuffer( g_device.device(), &bci, nullptr, &s_framegenUpload ) != VK_SUCCESS )
++			return false;
++
++		VkMemoryRequirements mr{};
++		g_device.vk.GetBufferMemoryRequirements( g_device.device(), s_framegenUpload, &mr );
++		int32_t idx = g_device.findMemoryType( mr.memoryTypeBits,
++			VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT );
++		if ( idx < 0 )
++			return false;
++
++		VkMemoryAllocateInfo mai = {
++			.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
++			.allocationSize = mr.size,
++			.memoryTypeIndex = (uint32_t)idx,
++		};
++		if ( g_device.vk.AllocateMemory( g_device.device(), &mai, nullptr, &s_framegenUploadMem ) != VK_SUCCESS )
++			return false;
++		if ( g_device.vk.BindBufferMemory( g_device.device(), s_framegenUpload, s_framegenUploadMem, 0 ) != VK_SUCCESS )
++			return false;
++		if ( g_device.vk.MapMemory( g_device.device(), s_framegenUploadMem, 0, VK_WHOLE_SIZE, 0, &s_framegenUploadMap ) != VK_SUCCESS )
++			return false;
++		s_framegenUploadSize = need;
++	}
++
++	memcpy( s_framegenUploadMap, pData, (size_t)need );
++	pCmd->copyBufferToImage( s_framegenUpload, 0, 0, pTex );
++	(void)channels;
++	return true;
++}
++
++static bool framegen_ensure_tensor_images( int width, int height )
++{
++	if ( s_framegenTensors.width == width && s_framegenTensors.height == height &&
++	     s_framegenTensors.flow0 != nullptr )
++		return true;
++
++	s_flowScratch[ 0 ].assign( (size_t)width * height * 2, 0.0f );
++	s_flowScratch[ 1 ].assign( (size_t)width * height * 2, 0.0f );
++	s_maskScratch.assign( (size_t)width * height, 0.0f );
++	s_residScratch.assign( (size_t)width * height * 3, 0.0f );
++	s_residScratchRGBA.assign( (size_t)width * height * 4, 0.0f );
++
++	CVulkanTexture::createFlags flags;
++	flags.bSampled = true;
++	flags.bTransferDst = true;
++
++	auto make = [&]( uint32_t uFormat ) -> gamescope::OwningRc<CVulkanTexture>
++	{
++		gamescope::OwningRc<CVulkanTexture> pTex = new CVulkanTexture();
++		if ( !pTex->BInit( (uint32_t)width, (uint32_t)height, 1u, uFormat, flags ) )
++			return nullptr;
++		return pTex;
++	};
++
++	// 只用一种格式（RGBA32F），省掉格式分支；每个张量占前若干通道
++	s_framegenTensors.flow0 = make( DRM_FORMAT_ABGR32323232F );
++	s_framegenTensors.flow1 = make( DRM_FORMAT_ABGR32323232F );
++	s_framegenTensors.mask = make( DRM_FORMAT_ABGR32323232F );
++	s_framegenTensors.resid = make( DRM_FORMAT_ABGR32323232F );
++
++	if ( s_framegenTensors.flow0 == nullptr || s_framegenTensors.flow1 == nullptr ||
++	     s_framegenTensors.mask == nullptr || s_framegenTensors.resid == nullptr )
++	{
++		vk_log.errorf( "framegen: failed to create tensor images" );
++		s_framegenTensors = {};
++		return false;
++	}
++
++	s_framegenTensors.width = width;
++	s_framegenTensors.height = height;
++	return true;
++}
++
++bool vulkan_framegen_can_interpolate( void )
++{
++	framegen_try_connect();
++	return g_bFramegenEnabled &&
++		g_output.framegenPrevImage != nullptr &&
++		g_output.outputImages.size() >= 3;
++}
++
++void vulkan_framegen_store_current( const gamescope::Rc<CVulkanTexture> &pSource )
++{
++	// 诊断：完全跳过 store（既不做 blit 也不回读），看帧率是否回到 60
++	static const bool s_bSkipStore = getenv( "GAMESCOPE_FRAMEGEN_SKIP_STORE" ) != nullptr;
++	if ( s_bSkipStore )
++		return;
++
++	framegen_try_connect();
++	if ( !g_bFramegenEnabled || g_output.framegenPrevImage == nullptr )
++		return;
++
++	// store 每帧要做一次 blit + submit + wait，实测会把 60fps 拖到 60 以下
++	// （单独测 render 只要 0.05ms，代价在 submit 的排队与同步上）。
++	// NPU 12ms 才出一帧光流，所以按 ~30ms 节流完全够用。
++	static auto s_lastStore = std::chrono::steady_clock::time_point{};
++	{
++		static bool s_bInitTs = false;
++		static double s_flIntervalMs = 30.0;
++		if ( !s_bInitTs )
++		{
++			s_bInitTs = true;
++			if ( const char *psz = getenv( "GAMESCOPE_FRAMEGEN_STORE_MS" ) )
++			{
++				double d = atof( psz );
++				if ( d > 0 )
++					s_flIntervalMs = d;
++			}
++		}
++		auto nowTs = std::chrono::steady_clock::now();
++		if ( std::chrono::duration<double, std::milli>( nowTs - s_lastStore ).count() < s_flIntervalMs )
++			return;
++		s_lastStore = nowTs;
++	}
++	if ( pSource == nullptr )
++		return;
++	// 注意：framegenPrevImage 按输出尺寸建，pSource 是游戏画面尺寸，两者本来就不同。
++	// 历史槽只用于 warp 的 img0，尺寸由 composite 侧保证一致；这里只做回读。
++
++	// 1) 把本帧存进历史槽（blit 会缩放到 prev 图尺寸）
++	static const bool s_bSkipBlit = getenv( "GAMESCOPE_FRAMEGEN_SKIP_BLIT" ) != nullptr;
++	if ( !s_bSkipBlit )
++	{
++		auto cmdBuffer = g_device.commandBuffer();
++		const uint32_t uPrevW = g_output.framegenPrevImage->width();
++		const uint32_t uPrevH = g_output.framegenPrevImage->height();
++
++		cmdBuffer->bindPipeline( g_device.pipeline( SHADER_TYPE_FRAMEGEN ) );
++		cmdBuffer->bindTarget( g_output.framegenPrevImage );
++		cmdBuffer->bindTexture( 0, pSource );
++		cmdBuffer->setTextureSrgb( 0, false );
++		cmdBuffer->setSamplerUnnormalized( 0, true );
++		cmdBuffer->setSamplerNearest( 0, true );
++		cmdBuffer->bindTexture( 1, pSource );
++		cmdBuffer->setTextureSrgb( 1, false );
++		cmdBuffer->setSamplerUnnormalized( 1, true );
++		cmdBuffer->setSamplerNearest( 1, true );
++
++		FramegenPushData_t copyData = {
++			.u_width  = uPrevW,
++			.u_height = uPrevH,
++			.u_phase  = 0.0f,
++			.u_mode   = 0u,
++			.u_mean   = 0.0f,
++			.u_srcWidth = pSource->width(),
++			.u_srcHeight = pSource->height(),
++		};
++		cmdBuffer->uploadConstants<FramegenPushData_t>( copyData );
++		cmdBuffer->dispatch( div_roundup( uPrevW, 8u ), div_roundup( uPrevH, 8u ) );
++		uint64_t ulSeqNo = g_device.submit( std::move( cmdBuffer ) );
++		g_device.wait( ulSeqNo );
++	}
++
++	// 2) 回读一帧交给 sidecar（后台线程，不阻塞合成）
++	//    NPU 单次 12ms，游戏 16ms 一帧，所以按 ~30ms 节流就够；
++	//    每帧都回读只会让合成线程白做一次 readback + 拷 360KB。
++	static const bool s_bSkipReadback = getenv( "GAMESCOPE_FRAMEGEN_SKIP_READBACK" ) != nullptr;
++	static auto s_lastReadback = std::chrono::steady_clock::time_point{};
++	static double s_flReadbackMs = -1.0;
++	{
++		static bool s_bInitRb = false;
++		if ( !s_bInitRb )
++		{
++			s_bInitRb = true;
++			s_flReadbackMs = 100.0; // 默认 100ms 一次，也就是 10Hz，够 NPU 用
++			if ( const char *psz = getenv( "GAMESCOPE_FRAMEGEN_READBACK_MS" ) )
++			{
++				double d = atof( psz );
++				if ( d > 0 )
++					s_flReadbackMs = d;
++			}
++		}
++	}
++	const bool bWantReadback = gamescope_framegen::IsConnected() && !s_bSkipReadback &&
++		std::chrono::duration<double, std::milli>( std::chrono::steady_clock::now() - s_lastReadback ).count() >= s_flReadbackMs;
++
++	static const bool s_bReadbackOnce = getenv( "GAMESCOPE_FRAMEGEN_READBACK_ONCE" ) != nullptr;
++	static bool s_bDidReadback = false;
++	if ( bWantReadback && !( s_bReadbackOnce && s_bDidReadback ) )
++	{
++		s_bDidReadback = true;
++		s_lastReadback = std::chrono::steady_clock::now();
++
++		const uint32_t uW = pSource->width();
++		const uint32_t uH = pSource->height();
++
++		// 不用 screenshot 池：池里的图是 LINEAR + bMappable，
++		// 一旦被创建，gamescope 的合成路径会切到「支持 LINEAR 导出」的分支，
++		// 实测会把 60fps 永久压到 48fps（哪怕只创建一次）。
++		// 这里自己建一张 OPTIMAL tiling 的普通图，再拷回 host。
++		static gamescope::OwningRc<CVulkanTexture> s_pReadbackTex;
++		if ( s_pReadbackTex == nullptr ||
++		     s_pReadbackTex->width() != uW || s_pReadbackTex->height() != uH )
++		{
++			CVulkanTexture::createFlags rbFlags;
++			rbFlags.bStorage = true;
++			rbFlags.bSampled = true;
++			rbFlags.bTransferSrc = true;
++			s_pReadbackTex = new CVulkanTexture();
++			if ( !s_pReadbackTex->BInit( uW, uH, 1u, pSource->drmFormat(), rbFlags ) )
++			{
++				s_pReadbackTex = nullptr;
++				return;
++			}
++		}
++		gamescope::Rc<CVulkanTexture> pReadback = s_pReadbackTex;
++		if ( pReadback == nullptr )
++			return;
++
++		static const char *pszStopAt = getenv( "GAMESCOPE_FRAMEGEN_STOP_AT" );
++
++		if ( pReadback != nullptr )
++		{
++			if ( pszStopAt && strcmp( pszStopAt, "tex" ) == 0 )
++				return;
++
++			auto cmdBuffer = g_device.commandBuffer();
++			cmdBuffer->bindPipeline( g_device.pipeline( SHADER_TYPE_FRAMEGEN ) );
++			cmdBuffer->bindTarget( pReadback );
++			cmdBuffer->bindTexture( 0, pSource );
++			cmdBuffer->setTextureSrgb( 0, false );
++			cmdBuffer->setSamplerUnnormalized( 0, true );
++			cmdBuffer->setSamplerNearest( 0, true );
++			cmdBuffer->bindTexture( 1, pSource );
++			cmdBuffer->setTextureSrgb( 1, false );
++			cmdBuffer->setSamplerUnnormalized( 1, true );
++			cmdBuffer->setSamplerNearest( 1, true );
++
++			FramegenPushData_t blitData = {
++				.u_width  = uW,
++				.u_height = uH,
++				.u_phase  = 0.0f,
++				.u_mode   = 0u,
++				.u_mean   = 0.0f,
++				.u_srcWidth = uW,
++				.u_srcHeight = uH,
++			};
++			cmdBuffer->uploadConstants<FramegenPushData_t>( blitData );
++			cmdBuffer->dispatch( div_roundup( uW, 8u ), div_roundup( uH, 8u ) );
++
++			// 用 host-visible staging buffer 拉回来（pReadback 是 OPTIMAL，不能 mmap）
++			const VkDeviceSize uBytes = (VkDeviceSize)uW * uH * 4;
++			static VkBuffer s_rbBuf = VK_NULL_HANDLE;
++			static VkDeviceMemory s_rbMem = VK_NULL_HANDLE;
++			static void *s_rbMap = nullptr;
++			static VkDeviceSize s_rbSize = 0;
++			if ( s_rbSize < uBytes )
++			{
++				if ( s_rbBuf != VK_NULL_HANDLE )
++				{
++					g_device.vk.DestroyBuffer( g_device.device(), s_rbBuf, nullptr );
++					g_device.vk.FreeMemory( g_device.device(), s_rbMem, nullptr );
++				}
++				VkBufferCreateInfo bci = {
++					.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
++					.size = uBytes,
++					.usage = VK_BUFFER_USAGE_TRANSFER_DST_BIT,
++				};
++				if ( g_device.vk.CreateBuffer( g_device.device(), &bci, nullptr, &s_rbBuf ) != VK_SUCCESS )
++					return;
++				VkMemoryRequirements mr{};
++				g_device.vk.GetBufferMemoryRequirements( g_device.device(), s_rbBuf, &mr );
++				int32_t idx = g_device.findMemoryType( mr.memoryTypeBits,
++					VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT );
++				if ( idx < 0 )
++					return;
++				VkMemoryAllocateInfo mai = {
++					.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
++					.allocationSize = mr.size,
++					.memoryTypeIndex = (uint32_t)idx,
++				};
++				if ( g_device.vk.AllocateMemory( g_device.device(), &mai, nullptr, &s_rbMem ) != VK_SUCCESS )
++					return;
++				if ( g_device.vk.BindBufferMemory( g_device.device(), s_rbBuf, s_rbMem, 0 ) != VK_SUCCESS )
++					return;
++				if ( g_device.vk.MapMemory( g_device.device(), s_rbMem, 0, VK_WHOLE_SIZE, 0, &s_rbMap ) != VK_SUCCESS )
++					return;
++				s_rbSize = uBytes;
++
++				// 绑定一次就够了
++				(void)0;
++			}
++
++			if ( pszStopAt && strcmp( pszStopAt, "blit" ) == 0 )
++			{
++				uint64_t ulSeqNo = g_device.submit( std::move( cmdBuffer ) );
++				g_device.wait( ulSeqNo );
++				return;
++			}
++
++			// 同一个命令缓冲里完成 blit + 拷回，避免多一次 submit
++			cmdBuffer->copyImageToBuffer( pReadback, s_rbBuf, uBytes );
++			{
++				uint64_t seq = g_device.submit( std::move( cmdBuffer ) );
++				g_device.wait( seq );
++			}
++
++			static uint64_t s_seq = 0;
++			if ( s_rbMap != nullptr )
++				gamescope_framegen::Submit( (const uint8_t*)s_rbMap, (int)uW, (int)uH, ++s_seq );
++		}
++	}
++
++	g_output.nFramegenPrevImage = 1;
++}
++
++bool vulkan_framegen_render( const gamescope::Rc<CVulkanTexture> &pSource, gamescope::Rc<CVulkanTexture> &pOut )
++{
++	// 诊断：完全跳过渲染，只保留接口，用来测「后端多拿一张图」本身是否掉帧
++	static const bool s_bNoop = getenv( "GAMESCOPE_FRAMEGEN_NOOP" ) != nullptr;
++	if ( s_bNoop )
++		return false;
++
++	if ( !g_bFramegenEnabled || g_output.framegenPrevImage == nullptr || g_output.nFramegenPrevImage == UINT32_MAX )
++		return false;
++	if ( pSource == nullptr )
++		return false;
++
++	// 历史槽按输出尺寸建，游戏画面尺寸不同是常态，着色器按比例采样。
++	gamescope::Rc<CVulkanTexture> pPrev = g_output.framegenPrevImage;
++
++	// 插帧结果写进输出环的下一格，这样后端能直接扫描输出，
++	// 不用再走一次全屏合成（那是掉到 30fps 的元凶）。
++	if ( g_output.outputImages.size() < 3 || g_output.framegenOutImage == nullptr )
++		return false;
++	pOut = g_output.outputImages[ ( g_output.nOutImage + 1 ) % 3 ];
++
++	// 拿 NPU 结果。没有就退回 mode 0（纯混合），保证永远有画面。
++	using gamescope_framegen::FlowResult;
++	static FlowResult s_lastResult;
++	FlowResult result = s_lastResult;
++	bool bGotNew = gamescope_framegen::Acquire( &result, false );
++	if ( bGotNew )
++		s_lastResult = result;
++
++	{
++		static int s_n = 0;
++		if ( s_n++ < 3 )
++			vk_log.infof( "framegen render: gotNew=%d %dx%d flow0=%zu mask=%zu",
++				(int)bGotNew, result.width, result.height, result.flow0.size(), result.mask.size() );
++	}
++
++	auto tStart = std::chrono::steady_clock::now();
++
++	auto cmdBuffer = g_device.commandBuffer();
++	cmdBuffer->bindPipeline( g_device.pipeline( SHADER_TYPE_FRAMEGEN ) );
++	cmdBuffer->bindTarget( pOut );
++	cmdBuffer->bindTexture( 0, pPrev );
++	cmdBuffer->setTextureSrgb( 0, false );
++	cmdBuffer->setSamplerUnnormalized( 0, true );
++	cmdBuffer->setSamplerNearest( 0, true );
++	cmdBuffer->bindTexture( 1, pSource );
++	cmdBuffer->setTextureSrgb( 1, false );
++	cmdBuffer->setSamplerUnnormalized( 1, true );
++	cmdBuffer->setSamplerNearest( 1, true );
++
++	FramegenPushData_t pushData = {
++		.u_width  = pPrev->width(),
++		.u_height = pPrev->height(),
++		.u_phase  = 0.5f,
++		.u_mode   = 0u,
++		.u_mean   = 0.0f,
++		.u_srcWidth = pSource->width(),
++		.u_srcHeight = pSource->height(),
++	};
++
++	// 光流是模型分辨率（416x240），着色器里做双线性上采样再缩放矢量。
++	// 真 warp 每帧要上传 4 张纹理 + 同步等待，实测在 Adreno 上约 16ms，
++	// 会把 60fps 打到 30fps；所以隔帧做一次真 warp，中间帧走混合。
++	// 真 warp 在 Adreno 上会把 60fps 压到 40fps（原因待查，见 README），
++	// 所以默认走混合路径；要试真 warp 需显式设置 GAMESCOPE_FRAMEGEN_WARP=1。
++	// 每 N 帧才做一次真 warp：每次 warp 要额外 submit 一个命令缓冲，
++	// 而 CVulkanDevice 的描述符集槽只有 24 个，submit 越密越容易在
++	// descriptorSet() 的 vkWaitSemaphores 上串行阻塞（实测每帧一次会掉到 30fps）。
++	static int s_nFrameCount = 0;
++	static int s_nWarpInterval = 4;
++	{
++		static bool s_bInitInterval = false;
++		if ( !s_bInitInterval )
++		{
++			s_bInitInterval = true;
++			if ( const char *psz = getenv( "GAMESCOPE_FRAMEGEN_INTERVAL" ) )
++			{
++				int n = atoi( psz );
++				if ( n > 0 )
++					s_nWarpInterval = n;
++			}
++		}
++	}
++	const bool bWantWarp = getenv( "GAMESCOPE_FRAMEGEN_WARP" ) != nullptr &&
++		( ++s_nFrameCount % s_nWarpInterval ) == 0;
++
++	const bool bHaveFlowData = bWantWarp && result.width > 0 && result.height > 0 &&
++		!result.flow0.empty() && !result.flow1.empty() && !result.mask.empty() && !result.resid.empty();
++
++	if ( bHaveFlowData && framegen_ensure_tensor_images( result.width, result.height ) )
++	{
++		const size_t N = (size_t)result.width * (size_t)result.height;
++		const float qf0 = result.qFlow[ 0 ], qf1 = result.qFlow[ 1 ];
++		const int   of0 = result.qFlowOff[ 0 ], of1 = result.qFlowOff[ 1 ];
++		const float qm = result.qMask, qr = result.qResid;
++		const int   orr = result.qResidOff;
++
++		for ( size_t i = 0; i < N * 2; i++ )
++		{
++			s_flowScratch[ 0 ][ i ] = ( (float)result.flow0[ i ] + (float)of0 ) * qf0;
++			s_flowScratch[ 1 ][ i ] = ( (float)result.flow1[ i ] + (float)of1 ) * qf1;
++		}
++		for ( size_t i = 0; i < N; i++ )
++			s_maskScratch[ i ] = (float)result.mask[ i ] * qm;
++
++		s_residScratchRGBA.resize( N * 4 );
++		for ( size_t i = 0; i < N * 3; i++ )
++			s_residScratch[ i ] = ( (float)result.resid[ i ] + (float)orr ) * qr;
++		for ( size_t i = 0; i < N; i++ )
++		{
++			s_residScratchRGBA[ i * 4 + 0 ] = s_residScratch[ i * 3 + 0 ];
++			s_residScratchRGBA[ i * 4 + 1 ] = s_residScratch[ i * 3 + 1 ];
++			s_residScratchRGBA[ i * 4 + 2 ] = s_residScratch[ i * 3 + 2 ];
++			s_residScratchRGBA[ i * 4 + 3 ] = 0.0f;
++		}
++
++		struct timespec tsA, tsB; clock_gettime( CLOCK_MONOTONIC, &tsA );
++		bool bUploaded =
++			framegen_upload_image( cmdBuffer.get(), s_framegenTensors.flow0, s_flowScratch[ 0 ].data(), N * 2, 2 ) &&
++			framegen_upload_image( cmdBuffer.get(), s_framegenTensors.flow1, s_flowScratch[ 1 ].data(), N * 2, 2 ) &&
++			framegen_upload_image( cmdBuffer.get(), s_framegenTensors.mask, s_maskScratch.data(), N, 1 ) &&
++			framegen_upload_image( cmdBuffer.get(), s_framegenTensors.resid, s_residScratchRGBA.data(), N * 4, 4 );
++		clock_gettime( CLOCK_MONOTONIC, &tsB );
++		{
++			static int s_n = 0; static double s_avg = 0;
++			s_avg += ( tsB.tv_sec - tsA.tv_sec ) * 1000.0 + ( tsB.tv_nsec - tsA.tv_nsec ) / 1e6;
++			if ( ++s_n % 30 == 0 ) { vk_log.infof( "framegen quantize+upload: %.2f ms", s_avg / 30 ); s_avg = 0; }
++		}
++
++		{
++			static int s_n = 0;
++			if ( s_n++ < 2 )
++				vk_log.infof( "framegen: uploaded=%d flow=%dx%d out=%ux%u tensors=%dx%d",
++					(int)bUploaded, result.width, result.height, pPrev->width(), pPrev->height(),
++					s_framegenTensors.width, s_framegenTensors.height );
++		}
++		static const bool s_bSkipTensorBind = getenv( "GAMESCOPE_FRAMEGEN_NOSAMPLE" ) != nullptr;
++		if ( s_bSkipTensorBind )
++		{
++			// 诊断：仍然走 mode 1，但把张量槽全部绑成源图，
++			// 去掉「新纹理 import + 采样」这部分成本
++			pushData.u_mode = 1u;
++			pushData.u_flowWidth = pSource->width();
++			pushData.u_flowHeight = pSource->height();
++			for ( uint32_t slot = 2; slot <= 5; slot++ )
++			{
++				cmdBuffer->bindTexture( slot, pSource );
++				cmdBuffer->setSamplerUnnormalized( slot, true );
++				cmdBuffer->setSamplerNearest( slot, true );
++			}
++		}
++		else if ( bUploaded )
++		{
++			pushData.u_mode = 1u;
++			pushData.u_flowWidth = (uint32_t)result.width;
++			pushData.u_flowHeight = (uint32_t)result.height;
++
++			cmdBuffer->bindTexture( 2, s_framegenTensors.mask );
++			cmdBuffer->setSamplerUnnormalized( 2, true );
++			cmdBuffer->setSamplerNearest( 2, true );
++			cmdBuffer->bindTexture( 3, s_framegenTensors.flow0 );
++			cmdBuffer->setSamplerUnnormalized( 3, true );
++			cmdBuffer->setSamplerNearest( 3, true );
++			cmdBuffer->bindTexture( 4, s_framegenTensors.flow1 );
++			cmdBuffer->setSamplerUnnormalized( 4, true );
++			cmdBuffer->setSamplerNearest( 4, true );
++			cmdBuffer->bindTexture( 5, s_framegenTensors.resid );
++			cmdBuffer->setSamplerUnnormalized( 5, true );
++			cmdBuffer->setSamplerNearest( 5, true );
++		}
++	}
++
++	cmdBuffer->uploadConstants<FramegenPushData_t>( pushData );
++
++	struct timespec tD0, tD1;
++	clock_gettime( CLOCK_MONOTONIC, &tD0 );
++	if ( getenv( "GAMESCOPE_FRAMEGEN_TRACE" ) )
++		fprintf( stderr, "[fgtrace] render begin mode=%u\n", pushData.u_mode );
++	cmdBuffer->dispatch( div_roundup( pPrev->width(), 8u ), div_roundup( pPrev->height(), 8u ) );
++	// 不在这里 wait：插帧结果下一帧才被读，submit 完即可返回。
++	// 合成流程里 vulkan_composite 之后会有自己的 wait，顺序自然成立。
++	uint64_t ulSeqNo = g_device.submit( std::move( cmdBuffer ) );
++	(void)ulSeqNo;
++	clock_gettime( CLOCK_MONOTONIC, &tD1 );
++	{
++		static int s_n = 0; static double s_avg = 0;
++		double el = ( tD1.tv_sec - tD0.tv_sec ) * 1000.0 + ( tD1.tv_nsec - tD0.tv_nsec ) / 1e6;
++		s_avg += el;
++		if ( getenv( "GAMESCOPE_FRAMEGEN_TRACE" ) )
++			fprintf( stderr, "[fgtrace] render end %.2f ms\n", el );
++		if ( ++s_n % 30 == 0 ) { vk_log.infof( "framegen submit avg=%.2f ms", s_avg / 30 ); s_avg = 0; }
++	}
++	return true;
++}
++
++
+ VkInstance vulkan_get_instance( void )
+ {
+ 	static VkInstance s_pVkInstance = []() -> VkInstance
+diff --git a/src/rendervulkan.hpp b/src/rendervulkan.hpp
+index 3566b3f..d59241f 100644
+--- a/src/rendervulkan.hpp
++++ b/src/rendervulkan.hpp
+@@ -4,6 +4,7 @@
+ 
+ #include <atomic>
+ #include <stdint.h>
++#include <climits>
+ #include <memory>
+ #include <map>
+ #include <unordered_map>
+@@ -611,9 +612,24 @@ struct VulkanOutput_t
+ 	// NIS
+ 	gamescope::OwningRc<CVulkanTexture> nisScalerImage;
+ 	gamescope::OwningRc<CVulkanTexture> nisUsmImage;
++
++	// Frame generation: previous game frame and the interpolated result.
++	gamescope::OwningRc<CVulkanTexture> framegenPrevImage;
++	gamescope::OwningRc<CVulkanTexture> framegenOutImage;
++	uint32_t nFramegenPrevImage = UINT32_MAX;
+ };
+ 
+ 
++extern bool g_bFramegenEnabled;
++
++// Holds the current display frame while the interpolated one is shown.
++void vulkan_framegen_store_current( const gamescope::Rc<CVulkanTexture> &pSource );
++bool vulkan_framegen_can_interpolate( void );
++bool vulkan_framegen_render( const gamescope::Rc<CVulkanTexture> &pSource, gamescope::Rc<CVulkanTexture> &pOut );
++
++extern gamescope::Rc<CVulkanTexture> g_framegenDisplayTex;
++
++
+ enum ShaderType {
+ 	SHADER_TYPE_BLIT = 0,
+ 	SHADER_TYPE_BLUR,
+@@ -625,6 +641,7 @@ enum ShaderType {
+ 	SHADER_TYPE_NIS_HDR_LINEAR,
+ 	SHADER_TYPE_RGB_TO_NV12,
+ 	SHADER_TYPE_SGSR,
++	SHADER_TYPE_FRAMEGEN,
+ 
+ 	SHADER_TYPE_COUNT
+ };
+@@ -750,6 +767,7 @@ static inline uint32_t div_roundup(uint32_t x, uint32_t y)
+ 	VK_FUNC(CmdClearColorImage) \
+ 	VK_FUNC(CmdCopyBufferToImage) \
+ 	VK_FUNC(CmdCopyImage) \
++	VK_FUNC(CmdCopyImageToBuffer) \
+ 	VK_FUNC(CmdDispatch) \
+ 	VK_FUNC(CmdDraw) \
+ 	VK_FUNC(CmdEndRendering) \
+@@ -1017,6 +1035,7 @@ public:
+ 	void copyImage(gamescope::Rc<CVulkanTexture> src, gamescope::Rc<CVulkanTexture> dst);
+ 	void copyImageRegions(gamescope::Rc<CVulkanTexture> src, gamescope::Rc<CVulkanTexture> dst, std::span<const VkImageCopy> regions);
+ 	void copyBufferToImage(VkBuffer buffer, VkDeviceSize offset, uint32_t stride, gamescope::Rc<CVulkanTexture> dst);
++	void copyImageToBuffer(gamescope::Rc<CVulkanTexture> src, VkBuffer buffer, VkDeviceSize size);
+ 	void clearImage(gamescope::Rc<CVulkanTexture> dst, const VkClearColorValue &color);
+ 
+ 

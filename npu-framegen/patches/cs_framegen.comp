@@ -1,0 +1,189 @@
+#version 450
+
+#extension GL_GOOGLE_include_directive : require
+#extension GL_EXT_scalar_block_layout : require
+
+#include "descriptor_set.h"
+
+// IFRNet 合成：bilinear warp + mask 融合 + residual
+// 三张输入纹理（上一帧、当前帧、mask）+ 两张光流纹理 + 一张 resid 纹理
+//
+// 与 numpy 参考一致的关键约束：
+//   采样坐标 = 原像素坐标 + flow（align_corners=True）
+//   padding = border（先 clamp 到 [0, size-1]）
+//   mean 是全图全通道标量，由每帧的亮度统计给出
+
+layout(
+  local_size_x = 8,
+  local_size_y = 8,
+  local_size_z = 1) in;
+
+layout(push_constant, scalar) uniform framegen_t {
+    uint u_width;      // 目标（输出/历史槽）尺寸
+    uint u_height;
+    float u_phase;
+    uint u_mode;
+    float u_mean;
+    uint u_srcWidth;   // 输入源尺寸（可能与目标不同）
+    uint u_srcHeight;
+    uint u_pad;
+    uint u_flowWidth;  // 光流/掩码/resid 的分辨率（模型输出，通常 416x240）
+    uint u_flowHeight;
+    uint u_pad2;
+    uint u_pad3;
+};
+
+// 在光流图（模型分辨率）上做双线性采样，并把矢量按尺寸比例放大到输出分辨率
+vec2 fetchFlowScaled(sampler2D tex, vec2 outPx, vec2 outSize, vec2 flowSize) {
+    vec2 scale = flowSize / outSize;
+    vec2 flowPx = (outPx + vec2(0.5)) * scale - vec2(0.5);
+
+    vec2 maxPos = flowSize - vec2(1.0);
+    vec2 clamped = clamp(flowPx, vec2(0.0), maxPos);
+    vec2 base = floor(clamped);
+    vec2 frac = clamped - base;
+
+    ivec2 p00 = ivec2(base);
+    ivec2 p10 = ivec2(min(base + vec2(1.0, 0.0), maxPos));
+    ivec2 p01 = ivec2(min(base + vec2(0.0, 1.0), maxPos));
+    ivec2 p11 = ivec2(min(base + vec2(1.0, 1.0), maxPos));
+
+    vec2 f00 = texelFetch(tex, p00, 0).rg;
+    vec2 f10 = texelFetch(tex, p10, 0).rg;
+    vec2 f01 = texelFetch(tex, p01, 0).rg;
+    vec2 f11 = texelFetch(tex, p11, 0).rg;
+
+    vec2 top = mix(f00, f10, frac.x);
+    vec2 bot = mix(f01, f11, frac.x);
+    vec2 flowOut = mix(top, bot, frac.y);
+
+    // 模型坐标下的位移量 -> 输出坐标下的位移量
+    return flowOut * outSize / flowSize;
+}
+
+float fetchScalarScaled(sampler2D tex, vec2 outPx, vec2 outSize, vec2 flowSize) {
+    vec2 scale = flowSize / outSize;
+    vec2 flowPx = (outPx + vec2(0.5)) * scale - vec2(0.5);
+
+    vec2 maxPos = flowSize - vec2(1.0);
+    vec2 clamped = clamp(flowPx, vec2(0.0), maxPos);
+    vec2 base = floor(clamped);
+    vec2 frac = clamped - base;
+
+    ivec2 p00 = ivec2(base);
+    ivec2 p10 = ivec2(min(base + vec2(1.0, 0.0), maxPos));
+    ivec2 p01 = ivec2(min(base + vec2(0.0, 1.0), maxPos));
+    ivec2 p11 = ivec2(min(base + vec2(1.0, 1.0), maxPos));
+
+    float c00 = texelFetch(tex, p00, 0).r;
+    float c10 = texelFetch(tex, p10, 0).r;
+    float c01 = texelFetch(tex, p01, 0).r;
+    float c11 = texelFetch(tex, p11, 0).r;
+
+    return mix(mix(c00, c10, frac.x), mix(c01, c11, frac.x), frac.y);
+}
+
+// s_samplers 槽位分配（descriptor_set.h 里已有 binding 3）
+//   0 : 上一帧（img0）
+//   1 : 当前帧（img1）
+//   2 : mask
+//   3 : flow0（xy 打包在 rg）
+//   4 : flow1
+//   5 : resid
+
+vec3 fetchBilinear(sampler2D tex, vec2 pos, vec2 size) {
+    vec2 maxPos = size - vec2(1.0);
+    vec2 clamped = clamp(pos, vec2(0.0), maxPos);
+    vec2 base = floor(clamped);
+    vec2 frac = clamped - base;
+
+    ivec2 p00 = ivec2(base);
+    ivec2 p10 = ivec2(min(base + vec2(1.0, 0.0), maxPos));
+    ivec2 p01 = ivec2(min(base + vec2(0.0, 1.0), maxPos));
+    ivec2 p11 = ivec2(min(base + vec2(1.0, 1.0), maxPos));
+
+    vec3 c00 = texelFetch(tex, p00, 0).rgb;
+    vec3 c10 = texelFetch(tex, p10, 0).rgb;
+    vec3 c01 = texelFetch(tex, p01, 0).rgb;
+    vec3 c11 = texelFetch(tex, p11, 0).rgb;
+
+    vec3 top = mix(c00, c10, frac.x);
+    vec3 bot = mix(c01, c11, frac.x);
+    return mix(top, bot, frac.y);
+}
+
+void main() {
+    ivec2 coord = ivec2(gl_GlobalInvocationID.xy);
+    if (coord.x >= int(u_width) || coord.y >= int(u_height)) {
+        return;
+    }
+    // mode 2：模型分辨率下直接 warp，输出到 416x240，由调用方再放大
+    if (u_mode == 2u) {
+        vec2 flowSize = vec2(float(u_flowWidth), float(u_flowHeight));
+        ivec2 fc = clamp(coord, ivec2(0), ivec2(int(u_flowWidth) - 1, int(u_flowHeight) - 1));
+        vec2 flow0 = texelFetch(s_samplers[3], fc, 0).rg;
+        vec2 flow1 = texelFetch(s_samplers[4], fc, 0).rg;
+        float mask = texelFetch(s_samplers[2], fc, 0).r;
+        vec3 resid = texelFetch(s_samplers[5], fc, 0).rgb;
+        vec2 srcSize = vec2(float(u_srcWidth), float(u_srcHeight));
+        vec2 srcScale = srcSize / flowSize;
+        vec2 modelPx = vec2(fc) + vec2(0.5);
+        vec3 w0 = fetchBilinear(s_samplers[0], (modelPx + flow0) * srcScale, srcSize) - vec3(u_mean);
+        vec3 w1 = fetchBilinear(s_samplers[1], (modelPx + flow1) * srcScale, srcSize) - vec3(u_mean);
+        float m = clamp(mask, 0.0, 1.0);
+        vec3 merged = m * w0 + (1.0 - m) * w1 + vec3(u_mean);
+        imageStore(dst, coord, vec4(clamp(merged + resid, vec3(0.0), vec3(1.0)), 1.0));
+        return;
+    }
+
+    vec2 size = vec2(float(u_width), float(u_height));
+    vec2 px = vec2(coord) + vec2(0.5);
+
+    // 按比例映射到源图坐标（源尺寸可能小于目标）
+    ivec2 srcCoord = ivec2(vec2(coord) * vec2(float(u_srcWidth), float(u_srcHeight))
+                                         / vec2(float(u_width), float(u_height)));
+    srcCoord = clamp(srcCoord, ivec2(0), ivec2(int(u_srcWidth) - 1, int(u_srcHeight) - 1));
+
+    if (u_mode == 0u) {
+        // mode 0：纯拷贝/混合，不需要光流（NPU 未就绪时的保底路径）
+        vec3 a = texelFetch(s_samplers[0], srcCoord, 0).rgb;
+        vec3 b = texelFetch(s_samplers[1], srcCoord, 0).rgb;
+        imageStore(dst, coord, vec4(mix(a, b, u_phase), 1.0));
+        return;
+    }
+
+    vec2 flowSize = vec2(float(u_flowWidth), float(u_flowHeight));
+
+    // 关键：先在模型分辨率（416x240）下算 warp，再上采样到输出尺寸。
+    // 直接在 1920x993 上做每像素 30 次 texelFetch 会把 Adreno 压到 30fps。
+    vec2 outScale = size / flowSize;   // 输出 / 模型
+    vec2 srcScale = vec2(float(u_srcWidth), float(u_srcHeight)) / flowSize;
+
+    // 当前输出像素映射到模型像素坐标
+    vec2 flowPx = (vec2(coord) + vec2(0.5)) * flowSize / size;
+    ivec2 flowCoord = clamp(ivec2(flowPx), ivec2(0), ivec2(int(u_flowWidth) - 1, int(u_flowHeight) - 1));
+
+    vec2 flow0 = texelFetch(s_samplers[3], flowCoord, 0).rg;
+    vec2 flow1 = texelFetch(s_samplers[4], flowCoord, 0).rg;
+    float mask = texelFetch(s_samplers[2], flowCoord, 0).r;
+    vec3 resid = texelFetch(s_samplers[5], flowCoord, 0).rgb;
+
+    // 在模型空间做 warp：目标点是模型像素 + 光流（光流本身就是模型像素单位）
+    vec2 modelPx = flowPx;
+    vec2 srcSize = vec2(float(u_srcWidth), float(u_srcHeight));
+
+    // 采样坐标先在模型空间算好，再一次性换算到源图空间，
+    // 避免在 fetchBilinear 内部重复做同样的除法。
+    vec2 sample0 = (modelPx + flow0) * srcScale;
+    vec2 sample1 = (modelPx + flow1) * srcScale;
+
+    vec3 w0 = fetchBilinear(s_samplers[0], sample0, srcSize) - vec3(u_mean);
+    vec3 w1 = fetchBilinear(s_samplers[1], sample1, srcSize) - vec3(u_mean);
+
+    float m = clamp(mask, 0.0, 1.0);
+    vec3 merged = m * w0 + (1.0 - m) * w1 + vec3(u_mean);
+    vec3 result = clamp(merged + resid, vec3(0.0), vec3(1.0));
+
+    // FG_DIAG_NOSAMPLE：跳过采样，只验证写图成本
+    imageStore(dst, coord, vec4(result, 1.0));
+}

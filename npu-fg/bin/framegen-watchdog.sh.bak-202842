@@ -1,0 +1,32 @@
+#!/bin/bash
+# framegen sidecar 看门狗：检测到卡死就重启（层会在下一帧自动重连）
+set -u
+LOG=/var/lib/framegen-diag/sidecar.err
+SVC=framegen-sidecar.service
+
+# sidecar 没在跑就不用管
+systemctl is-active --quiet "$SVC" || exit 0
+
+# 有没有游戏在用插帧（层被加载的进程）
+in_use=0
+for p in /proc/[0-9]*/maps; do
+  if grep -q "libVkLayer_framegen.so" "$p" 2>/dev/null; then in_use=1; break; fi
+done
+[ "$in_use" -eq 1 ] || exit 0
+
+# 日志多久没更新
+if [ -f "$LOG" ]; then
+  now=$(date +%s)
+  mt=$(stat -c %Y "$LOG" 2>/dev/null || echo "$now")
+  age=$((now - mt))
+else
+  age=999
+fi
+
+# 30 秒没产出 + 有游戏在用 = 判定卡死
+if [ "$age" -ge 30 ]; then
+  logger -t framegen-watchdog "sidecar stalled ${age}s while in use, restarting"
+  systemctl restart "$SVC"
+  exit 0
+fi
+exit 0

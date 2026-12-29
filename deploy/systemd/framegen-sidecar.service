@@ -1,0 +1,17 @@
+[Unit]
+Description=NPU framegen sidecar (patch-16 Transformer optical flow, GPU fuse)
+After=systemd-user-sessions.service
+
+[Service]
+Type=simple
+Environment=LD_LIBRARY_PATH=/usr/lib64/vela-npu
+Environment=ADSP_LIBRARY_PATH=/usr/lib/rfsa/adsp
+Environment=OMP_NUM_THREADS=2
+ExecStartPre=/bin/mkdir -p /var/home/armada/.cache/framegen
+ExecStart=/var/home/armada/npu-fg/fuse/framegen_sidecar /var/home/armada/.cache/framegen/framegen.sock /var/home/armada/npu-fg/fuse/attnflow_p16_ctx.bin /usr/lib64/vela-npu /var/home/armada/npu-fg/fuse/qparams_p16.txt
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 60); do [ -S /var/home/armada/.cache/framegen/framegen.sock ] && sleep 1 && chown --reference=/var/home/armada/.cache/framegen /var/home/armada/.cache/framegen/framegen.sock && chmod 660 /var/home/armada/.cache/framegen/framegen.sock && exit 0; sleep 0.2; done; exit 0'
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

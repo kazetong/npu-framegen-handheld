@@ -1,0 +1,313 @@
+diff --git a/src/Backends/DRMBackend.cpp b/src/Backends/DRMBackend.cpp
+index a7bdbb8..ec4b35e 100644
+--- a/src/Backends/DRMBackend.cpp
++++ b/src/Backends/DRMBackend.cpp
+@@ -590,6 +590,7 @@ extern gamescope::ConVar<bool> cv_composite_force;
+ extern bool g_bColorSliderInUse;
+ extern bool fadingOut;
+ extern std::string g_reshade_effect;
++extern bool g_bFramegenEnabled;
+ 
+ #ifndef DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP
+ #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP 0x15
+@@ -4456,6 +4457,7 @@ namespace gamescope
+ 			bNeedsFullComposite |= g_bColorSliderInUse;
+ 			bNeedsFullComposite |= pFrameInfo->bFadingOut;
+ 			bNeedsFullComposite |= !g_reshade_effect.empty();
++			bNeedsFullComposite |= g_bFramegenEnabled;
+ 
+ 			if ( g_bOutputHDREnabled )
+ 			{
+@@ -4577,6 +4579,13 @@ namespace gamescope
+ 
+ 			if ( !bReuseLastComposite )
+ 			{
++				const bool bFramegenReady = vulkan_framegen_can_interpolate() && bNeedsFullComposite;
++				const gamescope::Rc<CVulkanTexture> pGameTex = compositeFrameInfo.layers.count() > 0
++					? compositeFrameInfo.layers.get( 0 ).tex : nullptr;
++				gamescope::Rc<CVulkanTexture> pInterpTex = nullptr;
++				if ( bFramegenReady )
++					vulkan_framegen_render( pGameTex, pInterpTex );
++
+ 				std::optional oCompositeResult = vulkan_composite( &compositeFrameInfo, nullptr, !bNeedsFullComposite );
+ 
+ 				m_bWasCompositing = true;
+@@ -4590,6 +4599,9 @@ namespace gamescope
+ 				}
+ 
+ 				vulkan_wait( *oCompositeResult, true );
++
++				if ( bFramegenReady )
++					vulkan_framegen_store_current( pGameTex );
+ 			}
+ 
+ 			FrameInfo_t presentCompFrameInfo = {};
+diff --git a/src/Backends/WaylandBackend.cpp b/src/Backends/WaylandBackend.cpp
+index bc9293d..6e09869 100644
+--- a/src/Backends/WaylandBackend.cpp
++++ b/src/Backends/WaylandBackend.cpp
+@@ -51,6 +51,7 @@ extern gamescope::ConVar<bool> cv_composite_force;
+ extern bool g_bColorSliderInUse;
+ extern bool fadingOut;
+ extern std::string g_reshade_effect;
++extern bool g_bFramegenEnabled;
+ 
+ using namespace std::literals;
+ 
+@@ -1108,6 +1109,7 @@ namespace gamescope
+             bNeedsFullComposite |= g_bColorSliderInUse;
+             bNeedsFullComposite |= pFrameInfo->bFadingOut;
+             bNeedsFullComposite |= !g_reshade_effect.empty();
++            bNeedsFullComposite |= g_bFramegenEnabled;
+ 
+             if ( g_bOutputHDREnabled )
+                 bNeedsFullComposite |= g_bHDRItmEnable;
+@@ -1152,6 +1154,13 @@ namespace gamescope
+             }
+             else
+             {
++                const bool bFramegenReady = vulkan_framegen_can_interpolate();
++                const gamescope::Rc<CVulkanTexture> pGameTex = pFrameInfo->layers.get( 0 ).tex;
++                gamescope::Rc<CVulkanTexture> pInterpTex = nullptr;
++
++                if ( bFramegenReady )
++                    vulkan_framegen_render( pGameTex, pInterpTex );
++
+                 std::optional oCompositeResult = vulkan_composite( (FrameInfo_t *)pFrameInfo, nullptr, false );
+ 
+                 if ( !oCompositeResult )
+@@ -1162,6 +1171,9 @@ namespace gamescope
+ 
+                 vulkan_wait( *oCompositeResult, true );
+ 
++                if ( bFramegenReady )
++                    vulkan_framegen_store_current( pGameTex );
++
+                 FrameInfo_t::Layer_t compositeLayer{};
+                 compositeLayer.scale.x = 1.0;
+                 compositeLayer.scale.y = 1.0;
+diff --git a/src/meson.build b/src/meson.build
+index 498bca6..1bffda2 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -73,6 +73,7 @@ shader_src = [
+   'shaders/cs_nis_hdr_linear_fp16.comp',
+   'shaders/cs_rgb_to_nv12.comp',
+   'shaders/cs_sgsr.comp',
++  'shaders/cs_framegen.comp',
+ ]
+ 
+ spirv_shaders = glsl_generator.process(shader_src)
+diff --git a/src/rendervulkan.cpp b/src/rendervulkan.cpp
+index 77134f2..643ef5d 100644
+--- a/src/rendervulkan.cpp
++++ b/src/rendervulkan.cpp
+@@ -52,6 +52,8 @@
+ #include "cs_nis_hdr_linear_fp16.h"
+ #include "cs_rgb_to_nv12.h"
+ #include "cs_sgsr.h"
++#include "cs_framegen.h"
++#include "shaders/framegen_push_data.h"
+ 
+ #define A_CPU
+ #include "shaders/ffx_a.h"
+@@ -991,6 +993,7 @@ bool CVulkanDevice::createShaders()
+ 	}
+ 	SHADER(RGB_TO_NV12, cs_rgb_to_nv12);
+ 	SHADER(SGSR, cs_sgsr);
++	SHADER(FRAMEGEN, cs_framegen);
+ #undef SHADER
+ 
+ 	for (uint32_t i = 0; i < shaderInfos.size(); i++)
+@@ -1223,6 +1226,7 @@ void CVulkanDevice::compileAllPipelines(std::stop_token st)
+ 	SHADER(NIS_HDR_LINEAR, 1, 1, 1);
+ 	SHADER(RGB_TO_NV12, 1, 1, 1);
+ 	SHADER(SGSR, 1, 1, 1);
++	SHADER(FRAMEGEN, 1, 1, 1);
+ #undef SHADER
+ 
+ 	for (auto& info : pipelineInfos) {
+@@ -3482,6 +3486,34 @@ static bool vulkan_make_output_images( VulkanOutput_t *pOutput )
+ 	// Oh no.
+ 	pOutput->temporaryHackyBlankImage = vulkan_create_debug_blank_texture();
+ 
++	if ( g_bFramegenEnabled )
++	{
++		CVulkanTexture::createFlags framegenFlags;
++		framegenFlags.bStorage = true;
++		framegenFlags.bSampled = true;
++		framegenFlags.bTransferSrc = true;
++		framegenFlags.bTransferDst = true;
++
++		pOutput->framegenPrevImage = new CVulkanTexture();
++		bSuccess = pOutput->framegenPrevImage->BInit( uOutputWidth, uOutputHeight, 1u, uDRMFormat, framegenFlags );
++		if ( bSuccess == true )
++		{
++			pOutput->framegenOutImage = new CVulkanTexture();
++			bSuccess = pOutput->framegenOutImage->BInit( uOutputWidth, uOutputHeight, 1u, uDRMFormat, framegenFlags );
++		}
++		if ( bSuccess != true )
++		{
++			vk_log.errorf( "failed to allocate framegen images" );
++			pOutput->framegenPrevImage = nullptr;
++			pOutput->framegenOutImage = nullptr;
++			g_bFramegenEnabled = false;
++		}
++		else
++		{
++			pOutput->nFramegenPrevImage = UINT32_MAX;
++		}
++	}
++
+ 	if ( pOutput->uOutputFormatOverlay != VK_FORMAT_UNDEFINED && !kDisablePartialComposition )
+ 	{
+ 		uint32_t uPartialDRMFormat = pOutput->uOutputFormatOverlay;
+@@ -3520,6 +3552,15 @@ static bool vulkan_defer_output_images()
+ 	return !GetBackend()->UsesVulkanSwapchain();
+ }
+ 
++static bool framegen_env_enabled()
++{
++	const char *pszEnv = getenv( "GAMESCOPE_FRAMEGEN" );
++	return pszEnv && *pszEnv && atoi( pszEnv ) != 0;
++}
++
++bool g_bFramegenEnabled = framegen_env_enabled();
++gamescope::Rc<CVulkanTexture> g_framegenDisplayTex = nullptr;
++
+ static bool vulkan_ensure_output_images()
+ {
+ 	if ( !vulkan_defer_output_images() )
+@@ -3706,6 +3747,87 @@ static bool init_nis_data()
+ 	return true;
+ }
+ 
++bool vulkan_framegen_can_interpolate( void )
++{
++	return g_bFramegenEnabled &&
++		g_output.framegenPrevImage != nullptr &&
++		g_output.outputImages.size() >= 3;
++}
++
++void vulkan_framegen_store_current( const gamescope::Rc<CVulkanTexture> &pSource )
++{
++	if ( !g_bFramegenEnabled || g_output.framegenPrevImage == nullptr )
++		return;
++	if ( pSource == nullptr )
++		return;
++	if ( pSource->width() != g_output.framegenPrevImage->width() ||
++	     pSource->height() != g_output.framegenPrevImage->height() )
++		return;
++
++	auto cmdBuffer = g_device.commandBuffer();
++	cmdBuffer->bindPipeline( g_device.pipeline( SHADER_TYPE_FRAMEGEN ) );
++	cmdBuffer->bindTarget( g_output.framegenPrevImage );
++	cmdBuffer->bindTexture( 0, pSource );
++	cmdBuffer->setTextureSrgb( 0, false );
++	cmdBuffer->setSamplerUnnormalized( 0, false );
++	cmdBuffer->setSamplerNearest( 0, false );
++	cmdBuffer->bindTexture( 1, pSource );
++	cmdBuffer->setTextureSrgb( 1, false );
++	cmdBuffer->setSamplerUnnormalized( 1, false );
++	cmdBuffer->setSamplerNearest( 1, false );
++
++	FramegenPushData_t copyData = {
++		.u_width  = pSource->width(),
++		.u_height = pSource->height(),
++		.u_phase  = 0.0f,
++		.u_mode   = 0u,
++	};
++	cmdBuffer->uploadConstants<FramegenPushData_t>( copyData );
++	cmdBuffer->dispatch( div_roundup( pSource->width(), 8u ), div_roundup( pSource->height(), 8u ) );
++
++	uint64_t ulSeqNo = g_device.submit( std::move( cmdBuffer ) );
++	g_device.wait( ulSeqNo );
++
++	g_output.nFramegenPrevImage = 1;
++}
++
++
++bool vulkan_framegen_render( const gamescope::Rc<CVulkanTexture> &pSource, gamescope::Rc<CVulkanTexture> &pOut )
++{
++	if ( !g_bFramegenEnabled || g_output.framegenPrevImage == nullptr || g_output.nFramegenPrevImage == UINT32_MAX )
++		return false;
++	if ( pSource == nullptr || pSource->width() != g_output.framegenPrevImage->width() ||
++	     pSource->height() != g_output.framegenPrevImage->height() )
++		return false;
++
++	gamescope::Rc<CVulkanTexture> pPrev = g_output.framegenPrevImage;
++
++	auto cmdBuffer = g_device.commandBuffer();
++	cmdBuffer->bindPipeline( g_device.pipeline( SHADER_TYPE_FRAMEGEN ) );
++	cmdBuffer->bindTarget( pOut );
++	cmdBuffer->bindTexture( 0, pPrev );
++	cmdBuffer->setTextureSrgb( 0, false );
++	cmdBuffer->setSamplerUnnormalized( 0, false );
++	cmdBuffer->setSamplerNearest( 0, false );
++	cmdBuffer->bindTexture( 1, pSource );
++	cmdBuffer->setTextureSrgb( 1, false );
++	cmdBuffer->setSamplerUnnormalized( 1, false );
++	cmdBuffer->setSamplerNearest( 1, false );
++
++	FramegenPushData_t pushData = {
++		.u_width  = pPrev->width(),
++		.u_height = pPrev->height(),
++		.u_phase  = 0.5f,
++		.u_mode   = 0u,
++	};
++	cmdBuffer->uploadConstants<FramegenPushData_t>( pushData );
++	cmdBuffer->dispatch( div_roundup( pPrev->width(), 8u ), div_roundup( pPrev->height(), 8u ) );
++
++	uint64_t ulSeqNo = g_device.submit( std::move( cmdBuffer ) );
++	g_device.wait( ulSeqNo );
++	return true;
++}
++
+ VkInstance vulkan_get_instance( void )
+ {
+ 	static VkInstance s_pVkInstance = []() -> VkInstance
+diff --git a/src/rendervulkan.hpp b/src/rendervulkan.hpp
+index 3566b3f..bca263a 100644
+--- a/src/rendervulkan.hpp
++++ b/src/rendervulkan.hpp
+@@ -4,6 +4,7 @@
+ 
+ #include <atomic>
+ #include <stdint.h>
++#include <climits>
+ #include <memory>
+ #include <map>
+ #include <unordered_map>
+@@ -611,9 +612,24 @@ struct VulkanOutput_t
+ 	// NIS
+ 	gamescope::OwningRc<CVulkanTexture> nisScalerImage;
+ 	gamescope::OwningRc<CVulkanTexture> nisUsmImage;
++
++	// Frame generation: previous game frame and the interpolated result.
++	gamescope::OwningRc<CVulkanTexture> framegenPrevImage;
++	gamescope::OwningRc<CVulkanTexture> framegenOutImage;
++	uint32_t nFramegenPrevImage = UINT32_MAX;
+ };
+ 
+ 
++extern bool g_bFramegenEnabled;
++
++// Holds the current display frame while the interpolated one is shown.
++void vulkan_framegen_store_current( const gamescope::Rc<CVulkanTexture> &pSource );
++bool vulkan_framegen_can_interpolate( void );
++bool vulkan_framegen_render( const gamescope::Rc<CVulkanTexture> &pSource, gamescope::Rc<CVulkanTexture> &pOut );
++
++extern gamescope::Rc<CVulkanTexture> g_framegenDisplayTex;
++
++
+ enum ShaderType {
+ 	SHADER_TYPE_BLIT = 0,
+ 	SHADER_TYPE_BLUR,
+@@ -625,6 +641,7 @@ enum ShaderType {
+ 	SHADER_TYPE_NIS_HDR_LINEAR,
+ 	SHADER_TYPE_RGB_TO_NV12,
+ 	SHADER_TYPE_SGSR,
++	SHADER_TYPE_FRAMEGEN,
+ 
+ 	SHADER_TYPE_COUNT
+ };

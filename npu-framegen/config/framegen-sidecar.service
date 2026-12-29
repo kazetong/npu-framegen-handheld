@@ -1,0 +1,16 @@
+[Unit]
+Description=NPU framegen sidecar (IFRNet optical flow + GPU fuse)
+After=systemd-user-sessions.service
+
+[Service]
+Type=simple
+Environment=LD_LIBRARY_PATH=/var/home/armada/npu-fg/cbgen/lib:/usr/lib64/vela-npu
+Environment=ADSP_LIBRARY_PATH=/usr/lib/rfsa/adsp
+ExecStartPre=/bin/mkdir -p /home/armada/.cache/framegen
+ExecStart=/var/home/armada/npu-fg/fuse/framegen_sidecar /home/armada/.cache/framegen/framegen.sock
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 60); do [ -S /home/armada/.cache/framegen/framegen.sock ] && chmod 666 /home/armada/.cache/framegen/framegen.sock && exit 0; sleep 0.2; done; exit 0'
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

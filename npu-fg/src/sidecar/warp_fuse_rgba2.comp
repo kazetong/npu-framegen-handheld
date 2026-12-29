@@ -1,0 +1,167 @@
+#version 450
+
+// sidecar GPU 融合：光流在模型分辨率（交错 2 通道 uint8），图像在抓帧分辨率。
+// 与 cpuFuse() 同构，把逐像素循环搬到 GPU（省掉 sidecar 的 ~70% 单核占用）。
+//
+// 输入布局（与 sidecar 的 lF0/lF1/lMk/lRs 一致）：
+//   flow0/flow1 : mw*mh*2 字节，逐像素交错 (fx, fy)
+//   mask        : mw*mh   字节
+//   resid       : mw*mh*3 字节，planar (R 平面, G 平面, B 平面)
+// 图像 img0/img1：W*H 个 packed RGBA8（uint），行跨度 srcStridePx。
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std430) readonly  buffer Img0   { uint img0[];   };
+layout(set = 0, binding = 1, std430) readonly  buffer Img1   { uint img1[];   };
+layout(set = 0, binding = 2, std430) readonly  buffer Flow0  { uint flow0b[]; };
+layout(set = 0, binding = 3, std430) readonly  buffer Flow1  { uint flow1b[]; };
+layout(set = 0, binding = 4, std430) readonly  buffer MaskB  { uint maskb[];  };
+layout(set = 0, binding = 5, std430) readonly  buffer Resid  { uint residb[];  };
+layout(set = 0, binding = 6, std430) writeonly buffer OutB   { uint outbuf[];  };
+
+layout(push_constant) uniform PC {
+  int   W;
+  int   H;
+  int   srcStridePx;
+  int   mw;
+  int   mh;
+  float qF0s; int qF0o;
+  float qF1s; int qF1o;
+  float qMs;
+  float qRs;  int qRo;
+  float flowSign;
+  float bias;
+  float gain;
+  int   maskInv;
+} pc;
+
+uint flowByte( int which, uint off )
+{
+  uint w = which == 0 ? flow0b[ off >> 2 ] : flow1b[ off >> 2 ];
+  return ( w >> ( ( off & 3u ) * 8u ) ) & 0xFFu;
+}
+
+uint plainByte( int buf, uint off )
+{
+  uint w = buf == 2 ? maskb[ off >> 2 ] : residb[ off >> 2 ];
+  return ( w >> ( ( off & 3u ) * 8u ) ) & 0xFFu;
+}
+
+vec3 fetchSrc( int which, int x, int y )
+{
+  x = clamp( x, 0, pc.W - 1 );
+  y = clamp( y, 0, pc.H - 1 );
+  uint px = which == 0 ? img0[ y * pc.srcStridePx + x ] : img1[ y * pc.srcStridePx + x ];
+  return vec3( float( px & 0xFFu ), float( ( px >> 8 ) & 0xFFu ), float( ( px >> 16 ) & 0xFFu ) ) / 255.0;
+}
+
+vec3 fetchBilinear( int which, vec2 pos )
+{
+  vec2 maxPos = vec2( float( pc.W - 1 ), float( pc.H - 1 ) );
+  vec2 c = clamp( pos, vec2( 0.0 ), maxPos );
+  vec2 b = floor( c );
+  vec2 f = c - b;
+  vec3 c00 = fetchSrc( which, int( b.x ),               int( b.y ) );
+  vec3 c10 = fetchSrc( which, int( min( b.x + 1.0, maxPos.x ) ), int( b.y ) );
+  vec3 c01 = fetchSrc( which, int( b.x ),               int( min( b.y + 1.0, maxPos.y ) ) );
+  vec3 c11 = fetchSrc( which, int( min( b.x + 1.0, maxPos.x ) ), int( min( b.y + 1.0, maxPos.y ) ) );
+  return mix( mix( c00, c10, f.x ), mix( c01, c11, f.x ), f.y );
+}
+
+// 在模型分辨率上做双线性采样（返回 0..255 的原始字节值）
+float sampleModel( int buf, int ch, uint baseOff, vec2 mxy )
+{
+  vec2 maxPos = vec2( float( pc.mw - 1 ), float( pc.mh - 1 ) );
+  vec2 c = clamp( mxy, vec2( 0.0 ), maxPos );
+  vec2 b = floor( c );
+  vec2 f = c - b;
+  int x1 = int( min( b.x + 1.0, maxPos.x ) );
+  int y1 = int( min( b.y + 1.0, maxPos.y ) );
+  int x0 = int( b.x );
+  int y0 = int( b.y );
+
+  uint i00 = baseOff + uint( y0 * pc.mw + x0 );
+  uint i10 = baseOff + uint( y0 * pc.mw + x1 );
+  uint i01 = baseOff + uint( y1 * pc.mw + x0 );
+  uint i11 = baseOff + uint( y1 * pc.mw + x1 );
+
+  float a, b2, c2, d;
+  if ( buf == 2 )   // mask
+  {
+    a = float( plainByte( 2, i00 ) ); b2 = float( plainByte( 2, i10 ) );
+    c2 = float( plainByte( 2, i01 ) ); d = float( plainByte( 2, i11 ) );
+  }
+  else              // resid
+  {
+    a = float( plainByte( 3, i00 ) ); b2 = float( plainByte( 3, i10 ) );
+    c2 = float( plainByte( 3, i01 ) ); d = float( plainByte( 3, i11 ) );
+  }
+  return mix( mix( a, b2, f.x ), mix( c2, d, f.x ), f.y );
+}
+
+float sampleFlow( int which, int ch, vec2 mxy )
+{
+  vec2 maxPos = vec2( float( pc.mw - 1 ), float( pc.mh - 1 ) );
+  vec2 c = clamp( mxy, vec2( 0.0 ), maxPos );
+  vec2 b = floor( c );
+  vec2 f = c - b;
+  int x0 = int( b.x );
+  int y0 = int( b.y );
+  int x1 = int( min( b.x + 1.0, maxPos.x ) );
+  int y1 = int( min( b.y + 1.0, maxPos.y ) );
+
+  uint perPix = 2u;
+  uint i00 = uint( y0 * pc.mw + x0 ) * perPix + uint( ch );
+  uint i10 = uint( y0 * pc.mw + x1 ) * perPix + uint( ch );
+  uint i01 = uint( y1 * pc.mw + x0 ) * perPix + uint( ch );
+  uint i11 = uint( y1 * pc.mw + x1 ) * perPix + uint( ch );
+
+  float a = float( flowByte( which, i00 ) );
+  float b2 = float( flowByte( which, i10 ) );
+  float c2 = float( flowByte( which, i01 ) );
+  float d = float( flowByte( which, i11 ) );
+  return mix( mix( a, b2, f.x ), mix( c2, d, f.x ), f.y );
+}
+
+void main()
+{
+  ivec2 coord = ivec2( gl_GlobalInvocationID.xy );
+  if ( coord.x >= pc.W || coord.y >= pc.H )
+    return;
+
+  const float kx = float( pc.W ) / float( pc.mw );
+  const float ky = float( pc.H ) / float( pc.mh );
+  vec2 mxy = ( vec2( coord ) + 0.5 ) * vec2( float( pc.mw ) / float( pc.W ),
+                                             float( pc.mh ) / float( pc.H ) ) - 0.5;
+
+  const uint NP = uint( pc.mw ) * uint( pc.mh );
+  const float maxFx = 0.25 * float( pc.W );
+  const float maxFy = 0.25 * float( pc.H );
+
+  float fx0 = clamp( ( sampleFlow( 0, 0, mxy ) + float( pc.qF0o ) ) * pc.qF0s * kx, -maxFx, maxFx ) * pc.flowSign;
+  float fy0 = clamp( ( sampleFlow( 0, 1, mxy ) + float( pc.qF0o ) ) * pc.qF0s * ky, -maxFy, maxFy ) * pc.flowSign;
+  float fx1 = clamp( ( sampleFlow( 1, 0, mxy ) + float( pc.qF1o ) ) * pc.qF1s * kx, -maxFx, maxFx ) * pc.flowSign;
+  float fy1 = clamp( ( sampleFlow( 1, 1, mxy ) + float( pc.qF1o ) ) * pc.qF1s * ky, -maxFy, maxFy ) * pc.flowSign;
+
+  float m = sampleModel( 2, 0, 0u, mxy ) * pc.qMs;
+  if ( pc.maskInv != 0 )
+    m = 1.0 - m;
+  m = clamp( m, 0.0, 1.0 ) * pc.bias;
+
+  vec3 resid;
+  resid.r = ( sampleModel( 3, 0, 0u,        mxy ) + float( pc.qRo ) ) * pc.qRs;
+  resid.g = ( sampleModel( 3, 1, NP,       mxy ) + float( pc.qRo ) ) * pc.qRs;
+  resid.b = ( sampleModel( 3, 2, 2u * NP,  mxy ) + float( pc.qRo ) ) * pc.qRs;
+
+  vec3 w0 = fetchBilinear( 0, vec2( coord ) + vec2( fx0, fy0 ) );
+  vec3 w1 = fetchBilinear( 1, vec2( coord ) + vec2( fx1, fy1 ) );
+
+  vec3 merged = clamp( m * w0 + ( 1.0 - m ) * w1 + resid, vec3( 0.0 ), vec3( 1.0 ) ) * pc.gain;
+  merged = clamp( merged, vec3( 0.0 ), vec3( 1.0 ) );
+
+  int p = coord.y * pc.W + coord.x;
+  uint r = uint( merged.r * 255.0 + 0.5 );
+  uint g = uint( merged.g * 255.0 + 0.5 );
+  uint b = uint( merged.b * 255.0 + 0.5 );
+  outbuf[ p ] = r | ( g << 8 ) | ( b << 16 ) | ( 255u << 24 );
+}

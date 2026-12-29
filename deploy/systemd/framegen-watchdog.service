@@ -1,0 +1,6 @@
+[Unit]
+Description=FrameGen sidecar watchdog
+
+[Service]
+Type=oneshot
+ExecStart=/var/home/armada/npu-fg/bin/framegen-watchdog.sh
