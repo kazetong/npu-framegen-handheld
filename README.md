@@ -53,15 +53,10 @@ cd npu-fg/src/build && ./build.sh
 
 设置 `QNN_SDK_ROOT` 指向解包的 SDK 根目录（含 `include/QNN`）再编译。
 
-## 原始完整归档
-
-GitHub Release `archive-20261219` 提供 2026-12-19 从掌机打出的原始归档（含构建产物、旧版本、日志、inc247 厂商头文件等完整设备目录）：
-
-- `npu-fg-handheld-20261219.tar.gz` — 主归档，1,614 个文件 / 解压后约 279 MB
-- `npu-fg-leftovers-20261219.tar.gz` — 补充归档（研究文档、小备份）
-
 ## 说明
 
+- 本仓库是 2026-12-19 掌机归档的清理版：只保留源码、文档、部署清单和必要模型文件。
+- 未包含：QNN / QAIRT 厂商头文件（`npu-fg/inc247/`）、`src/archive-old/` 历史 tarball、`build/` 构建产物、日志、旧版本目录。
 - 仓库已做脱敏：文档里的本地 Windows 用户名、Steam 用户目录 ID 已替换。
-- 未包含：QNN / QAIRT 厂商头文件（`npu-fg/inc247/`）、`src/archive-old/` 历史 tarball、`build/` 构建产物、日志。
-- 代码按原样（as-is）保留为研究参考；未添加 LICENSE。第三方组件（QNN SDK、IFRNet 等）遵循各自许可。
+- 代码按原样（as-is）保留为研究参考；未添加 LICENSE。第三方组件（QNN SDK、IFRNet、gamescope、vkShade 等）遵循各自许可，相关 patch 的版权归原作者所有。
+- `research/npu-framegen-20261205/frames-*` 里的游戏截图（Devil May Cry 5）仅作画质对比证据。
